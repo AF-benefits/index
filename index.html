@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Air Force MATTERSSS | Full Benefits Resource Hub</title>
+  <style>
+    :root{
+      --bg:#06101f;
+      --bg2:#0b1730;
+      --text:#eef5ff;
+      --muted:#c1d1e8;
+      --gold:#ffd34d;
+      --line:rgba(255,255,255,.10);
+      --shadow:0 18px 38px rgba(0,0,0,.35);
+      --money:#b8d89c;
+      --adv:#c2b7ea;
+      --travel:#a9c3e5;
+      --training:#efabab;
+      --education:#e3b1e1;
+      --recreation:#b2c4d7;
+      --satisfaction:#ecd88f;
+      --security:#9ed8de;
+      --support:#95e89a;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,Segoe UI,Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(255,211,77,.12), transparent 18%),
+        linear-gradient(180deg, #040b16 0%, #081327 45%, #06101f 100%);
+    }
+    .hero{
+      padding:52px 18px 32px;
+      border-bottom:1px solid var(--line);
+      background:
+        radial-gradient(circle at top right, rgba(255,211,77,.15), transparent 25%),
+        linear-gradient(180deg, rgba(4,11,22,.88), rgba(4,11,22,.94));
+    }
+    .hero-inner{
+      max-width:1200px;
+      margin:0 auto;
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:24px;
+      align-items:start;
+    }
+    .eyebrow{
+      display:inline-block;
+      padding:8px 14px;
+      border-radius:999px;
+      border:1px solid rgba(255,211,77,.45);
+      background:rgba(255,211,77,.09);
+      color:#ffe692;
+      text-transform:uppercase;
+      font-size:.78rem;
+      letter-spacing:.08em;
+      font-weight:800;
+    }
+    h1{
+      margin:14px 0 10px;
+      font-size:clamp(2.1rem, 4.8vw, 4.4rem);
+      line-height:.98;
+      letter-spacing:-.04em;
+    }
+    .lead{
+      color:var(--muted);
+      font-size:1.02rem;
+      line-height:1.7;
+      margin:0 0 18px;
+      max-width:760px;
+    }
+    .hero-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:18px;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      text-decoration:none;
+      padding:13px 18px;
+      border-radius:999px;
+      font-weight:800;
+      border:1px solid var(--line);
+      transition:transform .2s ease, background .2s ease;
+      box-shadow:var(--shadow);
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{
+      color:#09101d;
+      background:linear-gradient(135deg, #ffd34d, #ffb931);
+      border-color:rgba(255,211,77,.7);
+    }
+    .btn-secondary{
+      color:#fff;
+      background:rgba(255,255,255,.06);
+    }
+    .hero-card{
+      background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.025));
+      border:1px solid var(--line);
+      border-radius:24px;
+      padding:22px;
+      box-shadow:var(--shadow);
+    }
+    .hero-card h3{margin-top:0}
+    .hero-card p{
+      color:var(--muted);
+      line-height:1.7;
+    }
+    .contact-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+      margin-top:12px;
+    }
+    .contact-box{
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:14px;
+      background:rgba(255,255,255,.04);
+    }
+    .contact-box strong{
+      display:block;
+      color:#ffe58e;
+      margin-bottom:6px;
+    }
+    .contact-box a{
+      color:white;
+      text-decoration:none;
+      word-break:break-word;
+    }
+
+    .toolbar{
+      position:sticky;
+      top:0;
+      z-index:70;
+      background:rgba(6,16,31,.92);
+      border-bottom:1px solid var(--line);
+      backdrop-filter:blur(14px);
+    }
+    .toolbar-inner{
+      max-width:1200px;
+      margin:0 auto;
+      padding:12px 14px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+    .chip{
+      text-decoration:none;
+      color:white;
+      padding:10px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.05);
+      border:1px solid var(--line);
+      font-size:.92rem;
+      font-weight:800;
+      transition:transform .18s ease, background .18s ease, border-color .18s ease;
+    }
+    .chip:hover{
+      transform:translateY(-2px);
+      background:rgba(255,255,255,.08);
+      border-color:rgba(255,211,77,.45);
+    }
+
+    main{
+      max-width:1200px;
+      margin:0 auto;
+      padding:24px 16px 80px;
+    }
+    .note{
+      margin-top:20px;
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:16px 18px;
+      background:rgba(255,255,255,.04);
+      color:var(--muted);
+      line-height:1.7;
+    }
+
+    .section{
+      margin-top:30px;
+      scroll-margin-top:86px;
+    }
+    .section-head{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      margin-bottom:14px;
+    }
+    .letter{
+      width:58px;
+      height:58px;
+      border-radius:20px;
+      display:grid;
+      place-items:center;
+      color:#06101f;
+      font-weight:900;
+      font-size:1.55rem;
+      box-shadow:var(--shadow);
+    }
+    .section-head h2{
+      margin:0;
+      font-size:1.8rem;
+    }
+    .section-head p{
+      margin:4px 0 0;
+      color:var(--muted);
+    }
+
+    .accordion{
+      display:grid;
+      gap:14px;
+    }
+    details{
+      border:1px solid var(--line);
+      border-radius:22px;
+      overflow:hidden;
+      background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.025));
+      box-shadow:var(--shadow);
+      transition:transform .18s ease, border-color .18s ease;
+    }
+    details:hover{
+      transform:translateY(-3px);
+      border-color:rgba(255,255,255,.16);
+    }
+    details[open]{
+      border-color:rgba(255,211,77,.25);
+    }
+    summary{
+      list-style:none;
+      cursor:pointer;
+      padding:16px 18px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:14px;
+      font-weight:800;
+    }
+    summary::-webkit-details-marker{display:none}
+    .summary-left{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width:0;
+    }
+    .icon-badge{
+      width:42px;
+      height:42px;
+      border-radius:14px;
+      display:grid;
+      place-items:center;
+      color:#06101f;
+      font-size:1.15rem;
+      font-weight:900;
+      flex:0 0 auto;
+    }
+    .summary-copy strong{
+      display:block;
+      font-size:1rem;
+    }
+    .summary-copy span{
+      display:block;
+      color:var(--muted);
+      font-size:.9rem;
+      margin-top:4px;
+      line-height:1.4;
+      font-weight:600;
+    }
+    .plus{
+      width:34px;
+      height:34px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      display:grid;
+      place-items:center;
+      font-size:1.2rem;
+      background:rgba(255,255,255,.04);
+      flex:0 0 auto;
+      transition:transform .2s ease;
+    }
+    details[open] .plus{transform:rotate(45deg)}
+    .card-body{
+      border-top:1px solid var(--line);
+      padding:0 18px 18px;
+      color:var(--muted);
+      line-height:1.7;
+    }
+    .sublist{
+      margin:14px 0 0;
+      padding-left:18px;
+    }
+    .sublist li{
+      margin:6px 0;
+    }
+    .resource-links{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:14px;
+    }
+    .resource-link{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:12px;
+      text-decoration:none;
+      font-weight:800;
+      background:#ffd34d;
+      color:#06101f;
+      border:1px solid rgba(255,211,77,.7);
+      transition:transform .18s ease, filter .18s ease;
+    }
+    .resource-link:hover{
+      transform:translateY(-2px);
+      filter:brightness(.98);
+    }
+    .footer{
+      margin-top:38px;
+      text-align:center;
+      color:var(--muted);
+      line-height:1.7;
+      padding:8px 0 30px;
+    }
+
+    .c-money{background:var(--money)}
+    .c-adv{background:var(--adv)}
+    .c-travel{background:var(--travel)}
+    .c-training{background:var(--training)}
+    .c-education{background:var(--education)}
+    .c-recreation{background:var(--recreation)}
+    .c-satisfaction{background:var(--satisfaction)}
+    .c-security{background:var(--security)}
+    .c-support{background:var(--support)}
+
+    @media (max-width: 960px){
+      .hero-inner,.contact-grid{grid-template-columns:1fr}
+    }
+    @media (max-width: 680px){
+      .toolbar-inner{justify-content:flex-start;overflow:auto;white-space:nowrap;flex-wrap:nowrap}
+      .chip{flex:0 0 auto}
+      .hero{padding:28px 12px 24px}
+      main{padding:18px 12px 70px}
+      .section-head h2{font-size:1.45rem}
+      summary{padding:14px 16px}
+      .card-body{padding:0 16px 16px}
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow">✈ Full MATTERSSS Resource Hub</span>
+      <h1>Air Force Benefits<br>with More Official Links</h1>
+      <p class="lead">
+        This version keeps the dropdown style and adds the rest of the benefits from your chart.
+        Where a benefit really needs follow-up or requirement info, there are direct official links built in.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#money">Start Exploring</a>
+        <a class="btn btn-secondary" href="https://aha.cce.af.mil/lead/recruiter/e492382f-145b-4b06-9f2a-87aa5242f6a1">Email TSgt Allen</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <h3>Contact Your Recruiter</h3>
+      <p>Use this page during events, briefings, school visits, or follow-up conversations. Open a benefit, read the summary, then tap an official link for more details.</p>
+      <div class="contact-grid">
+        <div class="contact-box">
+          <strong>Recruiter</strong>
+          TSgt Allen
+        </div>
+        <div class="contact-box">
+          <strong>Email</strong>
+          <a href="https://aha.cce.af.mil/lead/recruiter/e492382f-145b-4b06-9f2a-87aa5242f6a1">Click here to connect</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="toolbar">
+  <div class="toolbar-inner">
+    <a class="chip" href="#money">Money</a>
+    <a class="chip" href="#advancement">Advancement</a>
+    <a class="chip" href="#travel">Travel</a>
+    <a class="chip" href="#training">Training</a>
+    <a class="chip" href="#education">Education</a>
+    <a class="chip" href="#recreation">Recreation</a>
+    <a class="chip" href="#satisfaction">Satisfaction</a>
+    <a class="chip" href="#security">Security</a>
+    <a class="chip" href="#support">Support</a>
+  </div>
+</nav>
+
+<main>
+  <div class="note">
+    Some items on your chart are broad quality-of-life or culture benefits, so those sections are explained in plain language and linked only where an official info page really helps.
+    Component-specific items such as TRICARE Reserve Select, drill pay, and some dental options may depend on whether the person is Active Duty, Guard, or Reserve.
+  </div>
+
+  <section id="money" class="section">
+    <div class="section-head">
+      <div class="letter c-money">M</div>
+      <div>
+        <h2>Money</h2>
+        <p>Monthly income, pay growth, and membership perks.</p>
+      </div>
+    </div>
+    <div class="accordion">
+      <details open>
+        <summary><div class="summary-left"><div class="icon-badge c-money">💵</div><div class="summary-copy"><strong>Monthly Income</strong><span>Base pay, BAH, BAS, and drill pay from your chart.</span></div></div><div class="plus">+</div></summary>
+        <div class="card-body">
+          <p>This is the “what do I actually make?” section. It combines core pay with tax-advantaged allowances and, for some components, drill income.</p>
+          <ul class="sublist">
+            <li>Base Pay</li>
+            <li>Basic Allowance for Housing (BAH)</li>
+            <li>Basic Allowance for Subsistence (BAS)</li>
+            <li>Drill Pay</li>
+          </ul>
+          <div class="resource-links">
+            <a class="resource-link" href="https://www.airforce.com/pay-and-benefits/air-force-benefits" target="_blank" rel="noopener noreferrer">Air Force pay and benefits</a>
+            <a class="resource-link" href="https://www.airforce.com/pay-and-benefits/pay-calculator" target="_blank" rel="noopener noreferrer">Pay calculator</a>
+            <a class="resource-link" href="https://www.airforce.com/pay-and-benefits/air-national-guard-benefits" target="_blank" rel="noopener noreferrer">Guard and Reserve pay info</a>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary><div class="summary-left"><div class="icon-badge c-money">📈</div><div class="summary-copy"><strong>Pay Increases</strong><span>Annual increases, promotion increases, and time in service growth.</span></div></div><div class="plus">+</div></summary>
+        <div class="card-body">
+          <ul class="sublist">
+            <li>Annual Cost of Living Increase</li>
+            <li>Promotion Increase</li>
+            <li>Time in Service Increase</li>
+          </ul>
+          <p>This section helps explain that Air Force compensation can grow in multiple ways over time instead of staying flat.</p>
+          <div class="resource-links">
+            <a class="resource-link" href="https://www.airforce.com/pay-and-benefits/air-force-benefits" target="_blank" rel="noopener noreferrer">Current enlisted pay</a>
+            <a class="resource-link" href="https://www.airforce.com/pay-and-benefits/pay-calculator" target="_blank" rel="noopener noreferrer">Estimate earnings</a>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary><div class="summary-left"><div class="icon-badge c-money">🎟️</div><div class="summary-copy"><strong>Membership Perks</strong><span>Home loans, exchange, commissary, discounts, and clothing-related value.</span></div></div><div class="plus">+</div></summary>
+        <div class="card-body">
+          <ul class="sublist">
+            <li>VA Home Loans</li>
+            <li>Base Exchange</li>
+            <li>Commissary</li>
+            <li>Civilian Business Discounts</li>
+            <li>Clothing Allowance</li>
+          </ul>
+          <div class="resource-links">
+            <a class="resource-link" href="https://www.va.gov/housing-assistance/home-loans/" target="_blank" rel="noopener noreferrer">VA home loans</a>
+            <a class="resource-link" href="https://www.shopmyexchange.com/" target="_blank" rel="noopener noreferrer">Exchange shopping</a>
+            <a class="resource-link" href="https://corp.commissaries.com/" target="_blank" rel="noopener noreferrer">Commissary</a>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="advancement" class="section">
+    <div class="section-head">
+      <div class="letter c-adv">A</div>
+      <div>
+        <h2>Advancement</h2>
+        <p>Promotion tiers, scholarships, and enlisted commissioning paths.</p>
+      </div>
+    </div>
+    <div class="accordion">
+      <details open>
+        <summary><div class="summary-left"><div class="icon-badge c-adv">⬆️</div><div class="summary-copy"><strong>Promotions</strong><span>Airman, NCO, and SNCO growth stages from your chart.</span></div></div><div class="plus">+</div></summary>
+        <div class="card-body">
+          <ul class="sublist">
+            <li>Airman Tier</li>
+            <li>Non Commissioned Officer (NCO) Tier</li>
+            <li>Senior Non Commissioned Officer (SNCO) Tier</li>
+          </ul>
+          <p>These tiers show how Airmen move from learning the job to leading people and then to leading at a higher organizational level.</p>
+          <div class="resource-links">
+            <a class="resource-link" href="https://www.airforce.com/how-to-join/process/enlisted" target="_blank" rel="noopener noreferrer">Enlisted path</a>
+            <a class="resource-link" href="https://www.airforce.com/careers" target="_blank" rel="noopener noreferrer">Career options</a>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary><div class="summary-left"><div class="icon-badge c-adv">🏅</div><div class="summary-copy"><strong>Scholarships and Development Programs</strong><span>LEAD, SOAR, NECP, and EMDP2 from your chart.</span></div></div><div class="plus">+</div></summary>
+        <div class="card-body">
+          <ul class="sublist">
+            <li>Leaders Encouraging Airmen Development (LEAD)</li>
+            <li>Scholarships for Outstanding Airmen to ROTC (SOAR)</li>
+            <li>Nurse Enlisted Commissioning Program (NECP)</li>
+            <li>Enlisted to Medical Degree Preparatory Program (EMDP2)</li>
+          </ul>
+          <p>These programs show that outstanding enlisted Airmen can compete for bigger academic and professional opportunities.</p>
+          <div class="resource-links">
+            <a class="resource-link" href="https://www.airuniversity.af.edu/Holm-Center/AFROTC/" target="_blank" rel="noopener noreferrer">AFROTC information</a>
+            <a class="resource-link" href="https://www.academyadmissions.com/" target="_blank" rel="noopener noreferrer">Air Force Academy admissions</a>
+            <a class="resource-link" href="https://myairforcebenefits.us.af.mil/Benefit-Library/Federal-Benefits?type=A+to+Z" target="_blank" rel="noopener noreferrer">MyAirForceBenefits A–Z</a>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary><div class="summary-left"><div class="icon-badge c-adv">🎖️</div><div class="summary-copy"><strong>Enlisted Commissioning Programs</strong><span>Routes from enlisted service toward an officer future.</span></div></div><div class="plus">+</div></summary>
+        <div class="card-body">
+          <p>This is the bigger picture benefit: enlisted service can become a launch point into officer opportunities for qualified Airmen.</p>
+          <div class="resource-links">
+            <a class="resource-link" href="https://www.airforce.com/how-to-join/process/officer" target="_blank" rel="noopener noreferrer">Officer path</a>
+            <a class="resource-link" href="https://www.airforce.com/how-to-join/process/enlisted" target="_blank" rel="noopener noreferrer">Enlisted overview</a>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="travel" class="section">
+    <div class="section-head">
+      <div class="letter c-travel">T</div>
+      <div>
+        <h2>Travel</h2>
+        <p>PCS, TDY, travel expenses, and Space-A opportunities.</p>
+      </div>
+    </div>
+    <div class="accordion">
+      <details open>
+        <summary><div class="summary-left"><div class="icon-badge c-travel">🌍</div><div class="summary-copy"><strong>Permanent Change of Station</strong><span>Bases in the U.S. and overseas plus relocation support.</span></div></div><div class="plus">+</div></summary>
+        <div class="card-body">
+          <ul class="sublist">
+            <li>Permanent Change of Duty Station</li>
+            <li>Bases in the U.S. and Overseas</li>
+            <li>Authorized Relocation Expenses Paid by the USAF</li>
+          </ul>
+          <div class="resource-links">
+            <a class="resource-link" href="https://www.militaryonesource.mil/moving-pcs/" target="_blank" rel="noopener noreferrer">PCS and moving help</a>
+            <a class="resource-link" href="https://www.militaryonesource.mil/moving-pcs/moving-personal-property/" target="_blank" rel="noopener noreferrer">Moving personal property</a>
+            <a class="resource-link" href="https://www.airforce.com/lifestyle" target="_blank" rel="noopener noreferrer">Air Force lifestyle</a>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary><div class="summary-left"><div class="icon-badge c-travel">🧳</div><div class="summary-copy"><strong>Temporary Duty and Work Travel</strong><span>TDY, travel expenses, and working outside the office.</span></div></div><div class="plus">+</div></summary>
+        <div class="card-body">
+          <ul class="sublist">
+            <li>Temporary Duty (TDY)</li>
+            <li>Authorized Travel Expenses Paid by AF</li>
+            <li>Opportunity to Work and Learn Outside the Office</li>
+          </ul>
+          <div class="resource-links">
+            <a class="resource-link" href="https://www.airforce.com/lifestyle" target="_blank" rel="noopener noreferrer">Travel and lifestyle</a>
+            <a class="resource-link" href="https://www.militaryonesource.mil/moving-pcs/plan-to-move/" target="_blank" rel="noopener noreferrer">Travel and move planning</a>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary><div class="summary-left"><div class="icon-badge c-travel">✈️</div><div class="summary-copy"><strong>Space Available Travel</strong><span>Low-cost flights and travel flexibility perks.</span></div></div><div class="plus">+</div></summary>
+        <div class="card-body">
+          <ul class="sublist">
+            <li>Space Available Travel</li>
+            <li>Free-to-Low Cost Flights on AF Aircraft</li>
+          </ul>
+          <div class="resource-links">
+            <a class="resource-link" href="https://www.amc.af.mil/AMC-Travel-Site/" target="_blank" rel="noopener noreferrer">AMC travel site</a>
+            <a class="resource-link" href="https://www.militaryonesource.mil/recreation-travel-shopping/" target="_blank" rel="noopener noreferrer">Travel resources</a>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="training" class="section">
+    <div class="section-head">
+      <div class="letter c-training">T</div>
+      <div>
+        <h2>Training</h2>
+        <p>Basic Military Training, technical training, and upgrade training.</p>
+      </div>
+    </div>
+    <div class="accordion">
+      <details open>
+        <summary><div class="summary-left"><div class="icon-badge c-training">🪖</div><div class="summary-copy"><strong>Basic Military Training</strong><span>Foundation, discipline, confidence, and college credit value.</span></div></div><div class="plus">+</div></summary>
+        <div class="card-body">
+          <ul class="sublist">
+            <li>Earn 4 Semester Hours toward an AAS Degree</li>
+            <li>Provides Foundation for AF</li>
+            <li>Instills Independence, Discipline, and Confidence</li>
+          </ul>
+          <div class="resource-links">
+            <a class="resource-link" href="https://www.airforce.com/training/military-training/bmt/overview" target="_blank" rel="noopener noreferrer">BMT overview</a>
+            <a class="resource-link" href="https://www.airforce.com/training/military-training/bmt/preparation" target="_blank" rel="noopener noreferrer">BMT preparation</a>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary><div class="summary-left"><div class="icon-badge c-training">🛠️</div><div class="summary-copy"><strong>Technical Training</strong><span>Career-field instruction and transferable skill development.</span></div></div><div class="plus">+</div></summary>
+        <div class="card-body">
+          <ul class="sublist">
+            <li>Similar to Vo-Tech schools but FREE</li>
+            <li>Applicable College Credits</li>
+            <li>Offers over 120+ Career Options</li>
+          </ul>
+          <div class="resource-links">
+            <a class="resource-link" href="https://www.airforce.com/training" target="_blank" rel="noopener noreferrer">Training overview</a>
+            <a class="resource-link" href="https://www.airforce.com/careers" target="_blank" rel="noopener noreferrer">Career fields</a>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary><div class="summary-left"><div class="icon-badge c-training">🚀</div><div class="summary-copy"><strong>Upgrade Training</strong><span>OJT, career requirements, and continued growth in the field.</span></div></div><div class="plus">+</div></summary>
+        <div class="card-body">
+          <ul class="sublist">
+            <li>OJT available in all Careers</li>
+            <li>All Career Requirements Funded by AF</li>
+          </ul>
+          <div class="resource-links">
+            <a class="resource-link" href="https://www.airforce.com/training" target="_blank" rel="noopener noreferrer">Training path</a>
+            <a class="resource-link" href="https://afvec.us.af.mil/afvec/" target="_blank" rel="noopener noreferrer">AFVEC portal</a>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="education" class="section">
+    <div class="section-head">
+      <div class="letter c-education">E</div>
+      <div>
+        <h2>Education</h2>
+        <p>Air University, tuition assistance, professional development, GI Bill options, and AF COOL.</p>
+      </div>
+    </div>
+    <div class="accordion">
+      <details open>
+        <summary><div class="summary-left"><div class="icon-badge c-education">🏫</div><div class="summary-copy"><strong>Air University and CCAF</strong><span>Academic structure, CCAF, and college foundation.</span></div></div><div class="plus">+</div></summary>
+        <div class="card-body">
+          <ul class="sublist">
+            <li>Air University</li>
+            <li>Community College of the Air Force (CCAF)</li>
+            <li>Accredited by the Southern Association of Colleges & Schools</li>
+            <li>Most careers award Associate of Applied Science Degree</li>
+          </ul>
+          <div class="resource-links">
+            <a class="resource-link" href="https://www.airuniversity.af.edu/" target="_blank" rel="noopener noreferrer">Air University</a>
+            <a class="resource-link" href="https://www.airuniversity.af.edu/Barnes/CCAF/" target="_blank" rel="noopener noreferrer">CCAF overview</a>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary><div class="summary-left"><div class="icon-badge c-education">💳</div><div class="summary-copy"><strong>Tuition Assistance Program</strong><span>Annual tuition support while serving.</span></div></div><div class="plus">+</div></summary>
+        <div class="card-body">
+          <ul class="sublist">
+            <li>Annual Tuition Assistance of max $4500 (ADAF/Reserve)</li>
+            <li>ANG State determines Tuition</li>
+          </ul>
+          <div class="resource-links">
+            <a class="resource-link" href="https://myairforcebenefits.us.af.mil/Benefit-Library/Federal-Benefits/Military-Tuition-Assistance-%28MilTA%29" target="_blank" rel="noopener noreferrer">Military Tuition Assistance</a>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary><div class="summary-left"><div class="icon-badge c-education">📚</div><div class="summary-copy"><strong>Professional Development</strong><span>PME and professional growth beyond the classroom.</span></div></div><div class="plus">+</div></summary>
+        <div class="card-body">
+          <ul class="sublist">
+            <li>Professional Development</li>
+            <li>Professional Military Education (PME)</li>
+          </ul>
+          <div class="resource-links">
+            <a class="resource-link" href="https://www.airuniversity.af.edu/" target="_blank" rel="noopener noreferrer">Professional military education</a>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary><div class="summary-left"><div class="icon-badge c-education">📝</div><div class="summary-copy"><strong>CLEP and DSST</strong><span>Test out of college courses at no cost in many cases.</span></div></div><div class="plus">+</div></summary>
+        <div class="card-body">
+          <ul class="sublist">
+            <li>Test out of College Course at NO cost</li>
+          </ul>
+          <div class="resource-links">
+            <a class="resource-link" href="https://clep.collegeboard.org/" target="_blank" rel="noopener noreferrer">CLEP exams</a>
+            <a class="resource-link" href="https://getcollegecredit.com/" target="_blank" rel="noopener noreferrer">DSST exams</a>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary><div class="summary-left"><div class="icon-badge c-education">🎓</div><div class="summary-copy"><strong>MGIB</strong><span>Montgomery GI Bill educational support.</span></div></div><div class="plus">+</div></summary>
+        <div class="card-body">
+          <ul class="sublist">
+            <li>MGIB (AD-Chapter 30) / (SR-Chapter 1606)</li>
+            <li>36 mos of financial assistance for educational pursuits</li>
+            <li>Can be used at a variety of institutions</li>
+          </ul>
+          <div class="resource-links">
+            <a class="resource-link" href="https://www.va.gov/education/" target="_blank" rel="noopener noreferrer">VA education benefits</a>
+            <a class="resource-link" href="https://www.va.gov/education/about-gi-bill-benefits/" target="_blank" rel="noopener noreferrer">About the GI Bill</a>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary><div class="summary-left"><div class="icon-badge c-education">🎒</div><div class="summary-copy"><strong>Post 9/11 GI Bill</strong><span>Education, housing, books, and possible transferability.</span></div></div><div class="plus">+</div></summary>
+        <div class="card-body">
+          <ul class="sublist">
+            <li>Post 9/11 GI Bill Chapter 33</li>
+            <li>36 mos of financial assistance for educational pursuits</li>
+            <li>Monthly Housing Allowance</li>
+            <li>Money for books and supplies</li>
+            <li>Money to help move from a rural area to school</li>
+            <li>May be transferred to spouse and child(ren)</li>
+          </ul>
+          <div class="resource-links">
+            <a class="resource-link" href="https://www.va.gov/education/eligibility/" target="_blank" rel="noopener noreferrer">GI Bill eligibility</a>
+            <a class="resource-link" href="https://www.va.gov/education/about-gi-bill-benefits/post-9-11/" target="_blank" rel="noopener noreferrer">Post 9/11 GI Bill</a>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary><div class="summary-left"><div class="icon-badge c-education">💸</div><div class="summary-copy"><strong>College Loan Repayment Program</strong><span>Potential student loan repayment help for eligible applicants.</span></div></div><div class="plus">+</div></summary>
+        <div class="card-body">
+          <ul class="sublist">
+            <li>College Loan Repayment Program</li>
+            <li>*Pay up to $20,000 in Federal Student Loans</li>
+            <li>*Pay up to $65,000 in Federal Student Loans</li>
+          </ul>
+          <div class="resource-links">
+            <a class="resource-link" href="https://www.airforce.com/pay-and-benefits/air-force-benefits" target="_blank" rel="noopener noreferrer">Air Force education benefits</a>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary><div class="summary-left"><div class="icon-badge c-education">🏅</div><div class="summary-copy"><strong>AF COOL Program</strong><span>Certifications and credentialing support.</span></div></div><div class="plus">+</div></summary>
+        <div class="card-body">
+          <ul class="sublist">
+            <li>AF COOL program</li>
+            <li>Unlimited Certifications up to $4,500</li>
+          </ul>
+          <div class="resource-links">
+            <a class="resource-link" href="https://afvec.us.af.mil/afvec/af-cool/resources" target="_blank" rel="noopener noreferrer">AF COOL resources</a>
+            <a class="resource-link" href="https://afvec.us.af.mil/afvec/af-cool/how-to-apply?ref=themerge" target="_blank" rel="noopener noreferrer">How to apply</a>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="recreation" class="section">
+    <div class="section-head">
+      <div class="letter c-recreation">R</div>
+      <div>
+        <h2>Recreation</h2>
+        <p>Fitness, sports, outdoor recreation, equipment rentals, tickets, and time off.</p>
+      </div>
+    </div>
+    <div class="accordion">
+      <details open>
+        <summary><div class="summary-left"><div class="icon-badge c-recreation">🏋️</div><div class="summary-copy"><strong>Physical Recreation</strong><span>Sports, gym access, classes, and athlete programs.</span></div></div><div class="plus">+</div></summary>
+        <div class="card-body">
+          <ul class="sublist">
+            <li>Intramural Sports available</li>
+            <li>Fitness/Gym Facilities available for FREE</li>
+            <li>Free-to-Low cost Fitness classes</li>
+            <li>World Class Athlete Program (WCAP)</li>
+          </ul>
+          <div class="resource-links">
+            <a class="resource-link" href="https://www.militaryonesource.mil/recreation-travel-shopping/" target="_blank" rel="noopener noreferrer">MWR and recreation</a>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary><div class="summary-left"><div class="icon-badge c-recreation">🏟️</div><div class="summary-copy"><strong>Base Recreation</strong><span>Amenities, reduced-cost facilities, and equipment rentals.</span></div></div><div class="plus">+</div></summary>
+        <div class="card-body">
+          <ul class="sublist">
+            <li>Free-to-Low Cost Amenities available</li>
+            <li>Reduced rate Recreation areas owned or leased by AF</li>
+            <li>Quality Equipment Rentals at Low Cost</li>
+          </ul>
+          <div class="resource-links">
+            <a class="resource-link" href="https://www.militaryonesource.mil/recreation-travel-shopping/" target="_blank" rel="noopener noreferrer">Base recreation resources</a>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary><div class="summary-left"><div class="icon-badge c-recreation">🌲</div><div class="summary-copy"><strong>Outdoor Recreation</strong><span>Time away from work, adventure, and discounted experiences.</span></div></div><div class="plus">+</div></summary>
+        <div class="card-body">
+          <ul class="sublist">
+            <li>Average 40-45 hours work week</li>
+            <li>30 days of paid time off (PTO) annually</li>
+            <li>Extra Time Off</li>
+          </ul>
+          <div class="resource-links">
+            <a class="resource-link" href="https://www.militaryonesource.mil/recreation-travel-shopping/" target="_blank" rel="noopener noreferrer">Outdoor recreation resources</a>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary><div class="summary-left"><div class="icon-badge c-recreation">🎟️</div><div class="summary-copy"><strong>Information, Tickets and Travel</strong><span>Discounted events, travel packages, and low-cost trips.</span></div></div><div class="plus">+</div></summary>
+        <div class="card-body">
+          <ul class="sublist">
+            <li>Low Cost Travel/Vacation Packages</li>
+            <li>Discounted Event tickets</li>
+          </ul>
+          <div class="resource-links">
+            <a class="resource-link" href="https://www.militaryonesource.mil/recreation-travel-shopping/" target="_blank" rel="noopener noreferrer">Tickets and leisure resources</a>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary><div class="summary-left"><div class="icon-badge c-recreation">🏞️</div><div class="summary-copy"><strong>State and National Park Recreation</strong><span>Park access and low-cost admission opportunities.</span></div></div><div class="plus">+</div></summary>
+        <div class="card-body">
+          <ul class="sublist">
+            <li>Free-to-Low Cost Park Admission</li>
+            <li>Free-to-Low Cost Hunting and Fishing Licenses</li>
+          </ul>
+          <div class="resource-links">
+            <a class="resource-link" href="https://www.militaryonesource.mil/recreation-travel-shopping/" target="_blank" rel="noopener noreferrer">Park and outdoor resources</a>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="satisfaction" class="section">
+    <div class="section-head">
+      <div class="letter c-satisfaction">S</div>
+      <div>
+        <h2>Satisfaction</h2>
+        <p>Recognition, service, pride, belonging, teamwork, and meaning.</p>
+      </div>
+    </div>
+    <div class="accordion">
+      <details open>
+        <summary><div class="summary-left"><div class="icon-badge c-satisfaction">🏅</div><div class="summary-copy"><strong>Recognition</strong><span>Awards, decorations, and pride in work.</span></div></div><div class="plus">+</div></summary>
+        <div class="card-body">
+          <ul class="sublist">
+            <li>Awards/Decorations</li>
+            <li>Wear of the Uniform</li>
+          </ul>
+          <div class="resource-links">
+            <a class="resource-link" href="https://www.airforce.com/mission" target="_blank" rel="noopener noreferrer">Air Force mission</a>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary><div class="summary-left"><div class="icon-badge c-satisfaction">🇺🇸</div><div class="summary-copy"><strong>Service to Country</strong><span>Patriotism, tradition, and humanitarian work.</span></div></div><div class="plus">+</div></summary>
+        <div class="card-body">
+          <ul class="sublist">
+            <li>Service to Country</li>
+            <li>Pride/Patriotism</li>
+            <li>Tradition</li>
+            <li>Humanitarian work</li>
+          </ul>
+          <div class="resource-links">
+            <a class="resource-link" href="https://www.airforce.com/mission" target="_blank" rel="noopener noreferrer">Why serve</a>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary><div class="summary-left"><div class="icon-badge c-satisfaction">🤝</div><div class="summary-copy"><strong>Belonging</strong><span>Teamwork, making friends, and shared mission.</span></div></div><div class="plus">+</div></summary>
+        <div class="card-body">
+          <ul class="sublist">
+            <li>Belonging</li>
+            <li>Teamwork</li>
+            <li>Making New Friends</li>
+          </ul>
+          <div class="resource-links">
+            <a class="resource-link" href="https://www.airforce.com/lifestyle" target="_blank" rel="noopener noreferrer">Air Force lifestyle</a>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="security" class="section">
+    <div class="section-head">
+      <div class="letter c-security">S</div>
+      <div>
+        <h2>Security</h2>
+        <p>Job stability, health care, dental care, post-service benefits, and hometown service.</p>
+      </div>
+    </div>
+    <div class="accordion">
+      <details open>
+        <summary><div class="summary-left"><div class="icon-badge c-security">🧱</div><div class="summary-copy"><strong>Job Security</strong><span>Stable employment and legal reemployment protections.</span></div></div><div class="plus">+</div></summary>
+        <div class="card-body">
+          <ul class="sublist">
+            <li>*4 or 6 year Commitment</li>
+            <li>**6 year Commitment</li>
+            <li>No Strikes or Layoffs</li>
+            <li>Uniformed Services Employment and Reemployment Rights Act</li>
+          </ul>
+          <div class="resource-links">
+            <a class="resource-link" href="https://www.airforce.com/pay-and-benefits" target="_blank" rel="noopener noreferrer">Benefits overview</a>
+            <a class="resource-link" href="https://www.dol.gov/agencies/vets/programs/userra" target="_blank" rel="noopener noreferrer">USERRA</a>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary><div class="summary-left"><div class="icon-badge c-security">🏥</div><div class="summary-copy"><strong>Health Care</strong><span>TRICARE Prime and TRICARE Reserve Select.</span></div></div><div class="plus">+</div></summary>
+        <div class="card-body">
+          <ul class="sublist">
+            <li>TRICARE Prime</li>
+            <li>TRICARE Reserve Select</li>
+          </ul>
+          <div class="resource-links">
+            <a class="resource-link" href="https://tricare.mil/" target="_blank" rel="noopener noreferrer">TRICARE home</a>
+            <a class="resource-link" href="https://tricare.mil/TRS" target="_blank" rel="noopener noreferrer">TRICARE Reserve Select</a>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary><div class="summary-left"><div class="icon-badge c-security">🦷</div><div class="summary-copy"><strong>Dental Care</strong><span>Active duty dental benefits and TRICARE Dental Program.</span></div></div><div class="plus">+</div></summary>
+        <div class="card-body">
+          <ul class="sublist">
+            <li>Dental care</li>
+            <li>Active Duty Dental Program</li>
+            <li>TRICARE Dental Program (TDP)</li>
+          </ul>
+          <div class="resource-links">
+            <a class="resource-link" href="https://tricare.mil/CoveredServices/Dental" target="_blank" rel="noopener noreferrer">Dental care overview</a>
+            <a class="resource-link" href="https://tricare.mil/CoveredServices/Dental/TDP" target="_blank" rel="noopener noreferrer">TRICARE Dental Program</a>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary><div class="summary-left"><div class="icon-badge c-security">🏁</div><div class="summary-copy"><strong>Post Service Benefits</strong><span>Retirement systems and transition tools.</span></div></div><div class="plus">+</div></summary>
+        <div class="card-body">
+          <ul class="sublist">
+            <li>Blended Retirement System</li>
+            <li>Legacy Retirement (Prior Service Only)</li>
+            <li>Boots to Business</li>
+            <li>DOD SkillBridge program</li>
+          </ul>
+          <div class="resource-links">
+            <a class="resource-link" href="https://militarypay.defense.gov/BlendedRetirement/" target="_blank" rel="noopener noreferrer">Blended Retirement System</a>
+            <a class="resource-link" href="https://skillbridge.osd.mil/" target="_blank" rel="noopener noreferrer">SkillBridge</a>
+            <a class="resource-link" href="https://www.sba.gov/sbo-learning-platform/boots-business" target="_blank" rel="noopener noreferrer">Boots to Business</a>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary><div class="summary-left"><div class="icon-badge c-security">🏠</div><div class="summary-copy"><strong>Hometown Service</strong><span>Serve locally near home when available.</span></div></div><div class="plus">+</div></summary>
+        <div class="card-body">
+          <ul class="sublist">
+            <li>Hometown Service</li>
+            <li>Serve Locally near Home</li>
+          </ul>
+          <div class="resource-links">
+            <a class="resource-link" href="https://www.airforce.com/ways-to-serve/air-national-guard" target="_blank" rel="noopener noreferrer">Air National Guard</a>
+            <a class="resource-link" href="https://www.airforce.com/ways-to-serve/air-force-reserve" target="_blank" rel="noopener noreferrer">Air Force Reserve</a>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="support" class="section">
+    <div class="section-head">
+      <div class="letter c-support">S</div>
+      <div>
+        <h2>Support</h2>
+        <p>Family services, self-help, legal services, and life insurance support.</p>
+      </div>
+    </div>
+    <div class="accordion">
+      <details open>
+        <summary><div class="summary-left"><div class="icon-badge c-support">👨‍👩‍👧</div><div class="summary-copy"><strong>Family Services</strong><span>Programs for children, parenting, EFMP, leave, and advocacy.</span></div></div><div class="plus">+</div></summary>
+        <div class="card-body">
+          <ul class="sublist">
+            <li>Child Development Centers</li>
+            <li>Child & Youth Programs</li>
+            <li>Child Care Aware of America</li>
+            <li>Exceptional Family Member Program</li>
+            <li>Military Parental Leave Program (MPLP)</li>
+            <li>Family Advocacy Programs</li>
+            <li>Adoption Assistance</li>
+            <li>Military OneSource</li>
+          </ul>
+          <div class="resource-links">
+            <a class="resource-link" href="https://www.militaryonesource.mil/programs/military-family-readiness-programs/" target="_blank" rel="noopener noreferrer">Family readiness programs</a>
+            <a class="resource-link" href="https://www.childcareaware.org/fee-assistancerespite/military-families/" target="_blank" rel="noopener noreferrer">Child Care Aware military support</a>
+            <a class="resource-link" href="https://myairforcebenefits.us.af.mil/Benefit-Library/Federal-Benefits?type=A+to+Z" target="_blank" rel="noopener noreferrer">Family-related benefits A–Z</a>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary><div class="summary-left"><div class="icon-badge c-support">🧠</div><div class="summary-copy"><strong>Self Help</strong><span>Mental health, chaplain support, and financial advising.</span></div></div><div class="plus">+</div></summary>
+        <div class="card-body">
+          <ul class="sublist">
+            <li>Mental Health Services</li>
+            <li>Chaplain Corps</li>
+            <li>Financial Advising</li>
+          </ul>
+          <div class="resource-links">
+            <a class="resource-link" href="https://www.militaryonesource.mil/" target="_blank" rel="noopener noreferrer">Military OneSource</a>
+            <a class="resource-link" href="https://www.militaryonesource.mil/benefits/military-family-life-counseling-program/" target="_blank" rel="noopener noreferrer">Confidential counseling</a>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary><div class="summary-left"><div class="icon-badge c-support">⚖️</div><div class="summary-copy"><strong>Legal Services</strong><span>SCRA-related help, assistance services, and naturalization support.</span></div></div><div class="plus">+</div></summary>
+        <div class="card-body">
+          <ul class="sublist">
+            <li>Servicemembers Civil Relief Act (SCRA)</li>
+            <li>Legal Assistance Services</li>
+            <li>Naturalization Through Military Service</li>
+          </ul>
+          <div class="resource-links">
+            <a class="resource-link" href="https://www.militaryonesource.mil/financial-legal/legal/" target="_blank" rel="noopener noreferrer">Military OneSource legal</a>
+            <a class="resource-link" href="https://www.uscis.gov/military/naturalization-through-military-service" target="_blank" rel="noopener noreferrer">Naturalization through military service</a>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary><div class="summary-left"><div class="icon-badge c-support">🛡️</div><div class="summary-copy"><strong>Servicemembers Group Life Insurance</strong><span>SGLI and family protection support.</span></div></div><div class="plus">+</div></summary>
+        <div class="card-body">
+          <ul class="sublist">
+            <li>Servicemember's Group Life Insurance</li>
+            <li>Up to $500,000 of coverage</li>
+          </ul>
+          <div class="resource-links">
+            <a class="resource-link" href="https://www.va.gov/life-insurance/options-eligibility/sgli/" target="_blank" rel="noopener noreferrer">SGLI details</a>
+            <a class="resource-link" href="https://www.va.gov/life-insurance/options-eligibility/fsgli/" target="_blank" rel="noopener noreferrer">Family SGLI</a>
+            <a class="resource-link" href="https://www.va.gov/life-insurance/manage-your-policy/" target="_blank" rel="noopener noreferrer">Manage policy</a>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <div class="footer">
+    Built for TSgt Allen. This version adds the rest of the benefits from your MATTERSSS chart and keeps official follow-up links where they are most useful.
+  </div>
+</main>
+</body>
+</html>
