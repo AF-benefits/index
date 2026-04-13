@@ -5,7 +5,7 @@ import {
   DollarSign, TrendingUp, Plane, Globe,
   GraduationCap, Dumbbell, Heart, Shield, Users, Calculator,
   Mail, ExternalLink, Medal, ChevronDown, Play, Star,
-  Search, X, Printer
+  Search, X
 } from "lucide-react";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
@@ -620,7 +620,6 @@ function App() {
 
   const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
-  const handlePrint = () => window.print();
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white" data-testid="app-container">
@@ -746,33 +745,24 @@ function App() {
 
       {/* Search Bar + Print Button */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-6 no-print" data-testid="search-print-bar">
-        <div className="flex flex-col sm:flex-row gap-3">
-          <div className="relative flex-1">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={e => setSearchQuery(e.target.value)}
-              placeholder="Search benefits... (e.g. TRICARE, GI Bill, BAH, tuition)"
-              className="w-full pl-12 pr-10 py-3.5 rounded-xl bg-white border border-slate-200 shadow-sm text-slate-800 placeholder:text-slate-400 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
-              data-testid="search-input"
-            />
-            {searchQuery && (
-              <button onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center hover:bg-slate-200 transition-colors"
-                data-testid="search-clear-btn"
-              >
-                <X className="w-4 h-4 text-slate-500" />
-              </button>
-            )}
-          </div>
-          <button onClick={handlePrint}
-            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-gradient-to-r from-slate-800 to-slate-900 text-white font-semibold rounded-xl hover:shadow-lg hover:-translate-y-0.5 transition-all whitespace-nowrap"
-            data-testid="print-btn"
-          >
-            <Printer className="w-5 h-5" />
-            Print Handout
-          </button>
+        <div className="relative">
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={e => setSearchQuery(e.target.value)}
+            placeholder="Search benefits... (e.g. TRICARE, GI Bill, BAH, tuition)"
+            className="w-full pl-12 pr-10 py-3.5 rounded-xl bg-white border border-slate-200 shadow-sm text-slate-800 placeholder:text-slate-400 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+            data-testid="search-input"
+          />
+          {searchQuery && (
+            <button onClick={() => setSearchQuery('')}
+              className="absolute right-3 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center hover:bg-slate-200 transition-colors"
+              data-testid="search-clear-btn"
+            >
+              <X className="w-4 h-4 text-slate-500" />
+            </button>
+          )}
         </div>
         {searchResults !== null && (
           <p className="mt-3 text-sm text-slate-500" data-testid="search-result-count">
