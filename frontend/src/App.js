@@ -2,28 +2,40 @@ import { useState, useEffect } from "react";
 import "@/App.css";
 import axios from "axios";
 import {
-  DollarSign, TrendingUp, Gift, ChevronUp, Plane, MapPin,
+  DollarSign, TrendingUp, Plane, Globe,
   GraduationCap, Dumbbell, Heart, Shield, Users, Calculator,
-  Mail, Phone, ExternalLink, Briefcase, Medal, Globe,
-  BookOpen, Award, Home, Scale, ChevronDown, Play
+  Mail, ExternalLink, Medal, ChevronDown, Play, Star
 } from "lucide-react";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
+// Thunderbirds images
+const TB_HERO = "https://images.unsplash.com/photo-1750526997059-7ad806d66411?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzB8MHwxfHNlYXJjaHwyfHxVU0FGJTIwVGh1bmRlcmJpcmRzJTIwZm9ybWF0aW9uJTIwZmx5aW5nfGVufDB8fHx8MTc3NjEwODU2NXww&ixlib=rb-4.1.0&q=85";
+const TB_IMG_2 = "https://images.unsplash.com/photo-1690164812770-3201ed3b0069?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzB8MHwxfHNlYXJjaHwzfHxVU0FGJTIwVGh1bmRlcmJpcmRzJTIwZm9ybWF0aW9uJTIwZmx5aW5nfGVufDB8fHx8MTc3NjEwODU2NXww&ixlib=rb-4.1.0&q=85";
+const TB_IMG_3 = "https://images.unsplash.com/photo-1690164810120-5a6f73cfa2f3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzB8MHwxfHNlYXJjaHw0fHxVU0FGJTIwVGh1bmRlcmJpcmRzJTIwZm9ybWF0aW9uJTIwZmx5aW5nfGVufDB8fHx8MTc3NjEwODU2NXww&ixlib=rb-4.1.0&q=85";
+
+// Section color configs
+const sectionStyles = [
+  { bg: 'bg-gradient-to-br from-red-50 via-white to-blue-50', accent: 'from-red-500 to-red-600', badge: 'bg-red-500' },
+  { bg: 'bg-gradient-to-br from-indigo-50 via-white to-purple-50', accent: 'from-indigo-500 to-violet-600', badge: 'bg-indigo-500' },
+  { bg: 'bg-gradient-to-br from-sky-50 via-white to-cyan-50', accent: 'from-sky-500 to-blue-600', badge: 'bg-sky-500' },
+  { bg: 'bg-gradient-to-br from-rose-50 via-white to-pink-50', accent: 'from-rose-500 to-pink-600', badge: 'bg-rose-500' },
+  { bg: 'bg-gradient-to-br from-fuchsia-50 via-white to-violet-50', accent: 'from-fuchsia-500 to-purple-600', badge: 'bg-fuchsia-500' },
+  { bg: 'bg-gradient-to-br from-teal-50 via-white to-emerald-50', accent: 'from-teal-500 to-emerald-600', badge: 'bg-teal-500' },
+  { bg: 'bg-gradient-to-br from-amber-50 via-white to-orange-50', accent: 'from-amber-500 to-orange-600', badge: 'bg-amber-500' },
+  { bg: 'bg-gradient-to-br from-cyan-50 via-white to-blue-50', accent: 'from-cyan-500 to-blue-600', badge: 'bg-cyan-500' },
+  { bg: 'bg-gradient-to-br from-emerald-50 via-white to-lime-50', accent: 'from-emerald-500 to-green-600', badge: 'bg-emerald-500' },
+];
+
 // MATTERSSS Benefits Data
 const benefitsData = {
   money: {
-    id: "money",
-    title: "Money",
-    description: "Monthly income, pay growth, and membership perks.",
-    letter: "M",
-    color: "bg-emerald-500",
-    icon: DollarSign,
+    id: "money", title: "Money", description: "Monthly income, pay growth, and membership perks.",
+    letter: "M", icon: DollarSign,
     items: [
       {
-        title: "Monthly Income",
-        subtitle: "Base pay, BAH, BAS, and drill pay from your chart.",
+        title: "Monthly Income", subtitle: "Base pay, BAH, BAS, and drill pay from your chart.",
         content: "This is the \"what do I actually make?\" section. It combines core pay with tax-advantaged allowances and, for some components, drill income.",
         bullets: ["Base Pay", "Basic Allowance for Housing (BAH)", "Basic Allowance for Subsistence (BAS)", "Drill Pay"],
         links: [
@@ -33,8 +45,7 @@ const benefitsData = {
         ]
       },
       {
-        title: "Pay Increases",
-        subtitle: "Annual increases, promotion increases, and time in service growth.",
+        title: "Pay Increases", subtitle: "Annual increases, promotion increases, and time in service growth.",
         content: "This section helps explain that Air Force compensation can grow in multiple ways over time instead of staying flat.",
         bullets: ["Annual Cost of Living Increase", "Promotion Increase", "Time in Service Increase"],
         links: [
@@ -43,8 +54,7 @@ const benefitsData = {
         ]
       },
       {
-        title: "Membership Perks",
-        subtitle: "Home loans, exchange, commissary, discounts, and clothing-related value.",
+        title: "Membership Perks", subtitle: "Home loans, exchange, commissary, discounts, and clothing-related value.",
         content: "",
         bullets: ["VA Home Loans", "Base Exchange", "Commissary", "Civilian Business Discounts", "Clothing Allowance"],
         links: [
@@ -56,16 +66,11 @@ const benefitsData = {
     ]
   },
   advancement: {
-    id: "advancement",
-    title: "Advancement",
-    description: "Promotion tiers, scholarships, and enlisted commissioning paths.",
-    letter: "A",
-    color: "bg-violet-500",
-    icon: TrendingUp,
+    id: "advancement", title: "Advancement", description: "Promotion tiers, scholarships, and enlisted commissioning paths.",
+    letter: "A", icon: TrendingUp,
     items: [
       {
-        title: "Promotions",
-        subtitle: "Airman, NCO, and SNCO growth stages from your chart.",
+        title: "Promotions", subtitle: "Airman, NCO, and SNCO growth stages.",
         content: "These tiers show how Airmen move from learning the job to leading people and then to leading at a higher organizational level.",
         bullets: ["Airman Tier", "Non Commissioned Officer (NCO) Tier", "Senior Non Commissioned Officer (SNCO) Tier"],
         links: [
@@ -74,19 +79,17 @@ const benefitsData = {
         ]
       },
       {
-        title: "Scholarships and Development Programs",
-        subtitle: "LEAD, SOAR, NECP, and EMDP2 from your chart.",
+        title: "Scholarships and Development Programs", subtitle: "LEAD, SOAR, NECP, and EMDP2.",
         content: "These programs show that outstanding enlisted Airmen can compete for bigger academic and professional opportunities.",
         bullets: ["Leaders Encouraging Airmen Development (LEAD)", "Scholarships for Outstanding Airmen to ROTC (SOAR)", "Nurse Enlisted Commissioning Program (NECP)", "Enlisted to Medical Degree Preparatory Program (EMDP2)"],
         links: [
           { text: "AFROTC information", url: "https://www.airuniversity.af.edu/Holm-Center/AFROTC/" },
           { text: "Air Force Academy admissions", url: "https://www.academyadmissions.com/" },
-          { text: "MyAirForceBenefits A–Z", url: "https://myairforcebenefits.us.af.mil/Benefit-Library/Federal-Benefits?type=A+to+Z" }
+          { text: "MyAirForceBenefits A-Z", url: "https://myairforcebenefits.us.af.mil/Benefit-Library/Federal-Benefits?type=A+to+Z" }
         ]
       },
       {
-        title: "Enlisted Commissioning Programs",
-        subtitle: "Routes from enlisted service toward an officer future.",
+        title: "Enlisted Commissioning Programs", subtitle: "Routes from enlisted service toward an officer future.",
         content: "This is the bigger picture benefit: enlisted service can become a launch point into officer opportunities for qualified Airmen.",
         bullets: [],
         links: [
@@ -97,16 +100,11 @@ const benefitsData = {
     ]
   },
   travel: {
-    id: "travel",
-    title: "Travel",
-    description: "PCS, TDY, travel expenses, and Space-A opportunities.",
-    letter: "T",
-    color: "bg-sky-500",
-    icon: Globe,
+    id: "travel", title: "Travel", description: "PCS, TDY, travel expenses, and Space-A opportunities.",
+    letter: "T", icon: Globe,
     items: [
       {
-        title: "Permanent Change of Station",
-        subtitle: "Bases in the U.S. and overseas plus relocation support.",
+        title: "Permanent Change of Station", subtitle: "Bases in the U.S. and overseas plus relocation support.",
         content: "",
         bullets: ["Permanent Change of Duty Station", "Bases in the U.S. and Overseas", "Authorized Relocation Expenses Paid by the USAF"],
         links: [
@@ -116,8 +114,7 @@ const benefitsData = {
         ]
       },
       {
-        title: "Temporary Duty and Work Travel",
-        subtitle: "TDY, travel expenses, and working outside the office.",
+        title: "Temporary Duty and Work Travel", subtitle: "TDY, travel expenses, and working outside the office.",
         content: "",
         bullets: ["Temporary Duty (TDY)", "Authorized Travel Expenses Paid by AF", "Opportunity to Work and Learn Outside the Office"],
         links: [
@@ -126,8 +123,7 @@ const benefitsData = {
         ]
       },
       {
-        title: "Space Available Travel",
-        subtitle: "Low-cost flights and travel flexibility perks.",
+        title: "Space Available Travel", subtitle: "Low-cost flights and travel flexibility perks.",
         content: "",
         bullets: ["Space Available Travel", "Free-to-Low Cost Flights on AF Aircraft"],
         links: [
@@ -138,16 +134,11 @@ const benefitsData = {
     ]
   },
   training: {
-    id: "training",
-    title: "Training",
-    description: "Basic Military Training, technical training, and upgrade training.",
-    letter: "T",
-    color: "bg-rose-500",
-    icon: Medal,
+    id: "training", title: "Training", description: "Basic Military Training, technical training, and upgrade training.",
+    letter: "T", icon: Medal,
     items: [
       {
-        title: "Basic Military Training",
-        subtitle: "Foundation, discipline, confidence, and college credit value.",
+        title: "Basic Military Training", subtitle: "Foundation, discipline, confidence, and college credit value.",
         content: "",
         bullets: ["Earn 4 Semester Hours toward an AAS Degree", "Provides Foundation for AF", "Instills Independence, Discipline, and Confidence"],
         links: [
@@ -156,8 +147,7 @@ const benefitsData = {
         ]
       },
       {
-        title: "Technical Training",
-        subtitle: "Career-field instruction and transferable skill development.",
+        title: "Technical Training", subtitle: "Career-field instruction and transferable skill development.",
         content: "",
         bullets: ["Similar to Vo-Tech schools but FREE", "Applicable College Credits", "Offers over 120+ Career Options"],
         links: [
@@ -166,8 +156,7 @@ const benefitsData = {
         ]
       },
       {
-        title: "Upgrade Training",
-        subtitle: "OJT, career requirements, and continued growth in the field.",
+        title: "Upgrade Training", subtitle: "OJT, career requirements, and continued growth in the field.",
         content: "",
         bullets: ["OJT available in all Careers", "All Career Requirements Funded by AF"],
         links: [
@@ -178,16 +167,11 @@ const benefitsData = {
     ]
   },
   education: {
-    id: "education",
-    title: "Education",
-    description: "Air University, tuition assistance, professional development, GI Bill options, and AF COOL.",
-    letter: "E",
-    color: "bg-fuchsia-500",
-    icon: GraduationCap,
+    id: "education", title: "Education", description: "Air University, tuition assistance, GI Bill, and AF COOL.",
+    letter: "E", icon: GraduationCap,
     items: [
       {
-        title: "Air University and CCAF",
-        subtitle: "Academic structure, CCAF, and college foundation.",
+        title: "Air University and CCAF", subtitle: "Academic structure, CCAF, and college foundation.",
         content: "",
         bullets: ["Air University", "Community College of the Air Force (CCAF)", "Accredited by the Southern Association of Colleges & Schools", "Most careers award Associate of Applied Science Degree"],
         links: [
@@ -196,26 +180,19 @@ const benefitsData = {
         ]
       },
       {
-        title: "Tuition Assistance Program",
-        subtitle: "Annual tuition support while serving.",
+        title: "Tuition Assistance Program", subtitle: "Annual tuition support while serving.",
         content: "",
         bullets: ["Annual Tuition Assistance of max $4500 (ADAF/Reserve)", "ANG State determines Tuition"],
-        links: [
-          { text: "Military Tuition Assistance", url: "https://myairforcebenefits.us.af.mil/Benefit-Library/Federal-Benefits/Military-Tuition-Assistance-%28MilTA%29" }
-        ]
+        links: [{ text: "Military Tuition Assistance", url: "https://myairforcebenefits.us.af.mil/Benefit-Library/Federal-Benefits/Military-Tuition-Assistance-%28MilTA%29" }]
       },
       {
-        title: "Professional Development",
-        subtitle: "PME and professional growth beyond the classroom.",
+        title: "Professional Development", subtitle: "PME and professional growth beyond the classroom.",
         content: "",
         bullets: ["Professional Development", "Professional Military Education (PME)"],
-        links: [
-          { text: "Professional military education", url: "https://www.airuniversity.af.edu/" }
-        ]
+        links: [{ text: "Professional military education", url: "https://www.airuniversity.af.edu/" }]
       },
       {
-        title: "CLEP and DSST",
-        subtitle: "Test out of college courses at no cost in many cases.",
+        title: "CLEP and DSST", subtitle: "Test out of college courses at no cost.",
         content: "",
         bullets: ["Test out of College Course at NO cost"],
         links: [
@@ -224,8 +201,7 @@ const benefitsData = {
         ]
       },
       {
-        title: "MGIB",
-        subtitle: "Montgomery GI Bill educational support.",
+        title: "MGIB", subtitle: "Montgomery GI Bill educational support.",
         content: "",
         bullets: ["MGIB (AD-Chapter 30) / (SR-Chapter 1606)", "36 mos of financial assistance for educational pursuits", "Can be used at a variety of institutions"],
         links: [
@@ -234,8 +210,7 @@ const benefitsData = {
         ]
       },
       {
-        title: "Post 9/11 GI Bill",
-        subtitle: "Education, housing, books, and possible transferability.",
+        title: "Post 9/11 GI Bill", subtitle: "Education, housing, books, and possible transferability.",
         content: "",
         bullets: ["Post 9/11 GI Bill Chapter 33", "36 mos of financial assistance for educational pursuits", "Monthly Housing Allowance", "Money for books and supplies", "Money to help move from a rural area to school", "May be transferred to spouse and child(ren)"],
         links: [
@@ -244,17 +219,13 @@ const benefitsData = {
         ]
       },
       {
-        title: "College Loan Repayment Program",
-        subtitle: "Potential student loan repayment help for eligible applicants.",
+        title: "College Loan Repayment Program", subtitle: "Potential student loan repayment help.",
         content: "",
         bullets: ["College Loan Repayment Program", "*Pay up to $20,000 in Federal Student Loans", "*Pay up to $65,000 in Federal Student Loans"],
-        links: [
-          { text: "Air Force education benefits", url: "https://www.airforce.com/pay-and-benefits/air-force-benefits" }
-        ]
+        links: [{ text: "Air Force education benefits", url: "https://www.airforce.com/pay-and-benefits/air-force-benefits" }]
       },
       {
-        title: "AF COOL Program",
-        subtitle: "Certifications and credentialing support.",
+        title: "AF COOL Program", subtitle: "Certifications and credentialing support.",
         content: "",
         bullets: ["AF COOL program", "Unlimited Certifications up to $4,500"],
         links: [
@@ -265,108 +236,71 @@ const benefitsData = {
     ]
   },
   recreation: {
-    id: "recreation",
-    title: "Recreation",
-    description: "Fitness, sports, outdoor recreation, equipment rentals, tickets, and time off.",
-    letter: "R",
-    color: "bg-slate-500",
-    icon: Dumbbell,
+    id: "recreation", title: "Recreation", description: "Fitness, sports, outdoor recreation, tickets, and time off.",
+    letter: "R", icon: Dumbbell,
     items: [
       {
-        title: "Physical Recreation",
-        subtitle: "Sports, gym access, classes, and athlete programs.",
+        title: "Physical Recreation", subtitle: "Sports, gym access, classes, and athlete programs.",
         content: "",
         bullets: ["Intramural Sports available", "Fitness/Gym Facilities available for FREE", "Free-to-Low cost Fitness classes", "World Class Athlete Program (WCAP)"],
-        links: [
-          { text: "MWR and recreation", url: "https://www.militaryonesource.mil/recreation-travel-shopping/" }
-        ]
+        links: [{ text: "MWR and recreation", url: "https://www.militaryonesource.mil/recreation-travel-shopping/" }]
       },
       {
-        title: "Base Recreation",
-        subtitle: "Amenities, reduced-cost facilities, and equipment rentals.",
+        title: "Base Recreation", subtitle: "Amenities, reduced-cost facilities, and equipment rentals.",
         content: "",
         bullets: ["Free-to-Low Cost Amenities available", "Reduced rate Recreation areas owned or leased by AF", "Quality Equipment Rentals at Low Cost"],
-        links: [
-          { text: "Base recreation resources", url: "https://www.militaryonesource.mil/recreation-travel-shopping/" }
-        ]
+        links: [{ text: "Base recreation resources", url: "https://www.militaryonesource.mil/recreation-travel-shopping/" }]
       },
       {
-        title: "Outdoor Recreation",
-        subtitle: "Time away from work, adventure, and discounted experiences.",
+        title: "Outdoor Recreation", subtitle: "Time away from work, adventure, and discounted experiences.",
         content: "",
         bullets: ["Average 40-45 hours work week", "30 days of paid time off (PTO) annually", "Extra Time Off"],
-        links: [
-          { text: "Outdoor recreation resources", url: "https://www.militaryonesource.mil/recreation-travel-shopping/" }
-        ]
+        links: [{ text: "Outdoor recreation resources", url: "https://www.militaryonesource.mil/recreation-travel-shopping/" }]
       },
       {
-        title: "Information, Tickets and Travel",
-        subtitle: "Discounted events, travel packages, and low-cost trips.",
+        title: "Information, Tickets and Travel", subtitle: "Discounted events, travel packages, and low-cost trips.",
         content: "",
         bullets: ["Low Cost Travel/Vacation Packages", "Discounted Event tickets"],
-        links: [
-          { text: "Tickets and leisure resources", url: "https://www.militaryonesource.mil/recreation-travel-shopping/" }
-        ]
+        links: [{ text: "Tickets and leisure resources", url: "https://www.militaryonesource.mil/recreation-travel-shopping/" }]
       },
       {
-        title: "State and National Park Recreation",
-        subtitle: "Park access and low-cost admission opportunities.",
+        title: "State and National Park Recreation", subtitle: "Park access and low-cost admission.",
         content: "",
         bullets: ["Free-to-Low Cost Park Admission", "Free-to-Low Cost Hunting and Fishing Licenses"],
-        links: [
-          { text: "Park and outdoor resources", url: "https://www.militaryonesource.mil/recreation-travel-shopping/" }
-        ]
+        links: [{ text: "Park and outdoor resources", url: "https://www.militaryonesource.mil/recreation-travel-shopping/" }]
       }
     ]
   },
   satisfaction: {
-    id: "satisfaction",
-    title: "Satisfaction",
-    description: "Recognition, service, pride, belonging, teamwork, and meaning.",
-    letter: "S",
-    color: "bg-amber-500",
-    icon: Heart,
+    id: "satisfaction", title: "Satisfaction", description: "Recognition, service, pride, belonging, and teamwork.",
+    letter: "S", icon: Heart,
     items: [
       {
-        title: "Recognition",
-        subtitle: "Awards, decorations, and pride in work.",
+        title: "Recognition", subtitle: "Awards, decorations, and pride in work.",
         content: "",
         bullets: ["Awards/Decorations", "Wear of the Uniform"],
-        links: [
-          { text: "Air Force mission", url: "https://www.airforce.com/mission" }
-        ]
+        links: [{ text: "Air Force mission", url: "https://www.airforce.com/mission" }]
       },
       {
-        title: "Service to Country",
-        subtitle: "Patriotism, tradition, and humanitarian work.",
+        title: "Service to Country", subtitle: "Patriotism, tradition, and humanitarian work.",
         content: "",
         bullets: ["Service to Country", "Pride/Patriotism", "Tradition", "Humanitarian work"],
-        links: [
-          { text: "Why serve", url: "https://www.airforce.com/mission" }
-        ]
+        links: [{ text: "Why serve", url: "https://www.airforce.com/mission" }]
       },
       {
-        title: "Belonging",
-        subtitle: "Teamwork, making friends, and shared mission.",
+        title: "Belonging", subtitle: "Teamwork, making friends, and shared mission.",
         content: "",
         bullets: ["Belonging", "Teamwork", "Making New Friends"],
-        links: [
-          { text: "Air Force lifestyle", url: "https://www.airforce.com/lifestyle" }
-        ]
+        links: [{ text: "Air Force lifestyle", url: "https://www.airforce.com/lifestyle" }]
       }
     ]
   },
   security: {
-    id: "security",
-    title: "Security",
-    description: "Job stability, health care, dental care, post-service benefits, and hometown service.",
-    letter: "S",
-    color: "bg-cyan-500",
-    icon: Shield,
+    id: "security", title: "Security", description: "Job stability, health care, dental, post-service, and hometown service.",
+    letter: "S", icon: Shield,
     items: [
       {
-        title: "Job Security",
-        subtitle: "Stable employment and legal reemployment protections.",
+        title: "Job Security", subtitle: "Stable employment and legal reemployment protections.",
         content: "",
         bullets: ["*4 or 6 year Commitment", "**6 year Commitment", "No Strikes or Layoffs", "Uniformed Services Employment and Reemployment Rights Act"],
         links: [
@@ -375,8 +309,7 @@ const benefitsData = {
         ]
       },
       {
-        title: "Health Care",
-        subtitle: "TRICARE Prime and TRICARE Reserve Select.",
+        title: "Health Care", subtitle: "TRICARE Prime and TRICARE Reserve Select.",
         content: "",
         bullets: ["TRICARE Prime", "TRICARE Reserve Select"],
         links: [
@@ -385,8 +318,7 @@ const benefitsData = {
         ]
       },
       {
-        title: "Dental Care",
-        subtitle: "Active duty dental benefits and TRICARE Dental Program.",
+        title: "Dental Care", subtitle: "Active duty dental benefits and TRICARE Dental Program.",
         content: "",
         bullets: ["Dental care", "Active Duty Dental Program", "TRICARE Dental Program (TDP)"],
         links: [
@@ -395,8 +327,7 @@ const benefitsData = {
         ]
       },
       {
-        title: "Post Service Benefits",
-        subtitle: "Retirement systems and transition tools.",
+        title: "Post Service Benefits", subtitle: "Retirement systems and transition tools.",
         content: "",
         bullets: ["Blended Retirement System", "Legacy Retirement (Prior Service Only)", "Boots to Business", "DOD SkillBridge program"],
         links: [
@@ -406,8 +337,7 @@ const benefitsData = {
         ]
       },
       {
-        title: "Hometown Service",
-        subtitle: "Serve locally near home when available.",
+        title: "Hometown Service", subtitle: "Serve locally near home when available.",
         content: "",
         bullets: ["Hometown Service", "Serve Locally near Home"],
         links: [
@@ -418,27 +348,21 @@ const benefitsData = {
     ]
   },
   support: {
-    id: "support",
-    title: "Support",
-    description: "Family services, self-help, legal services, and life insurance support.",
-    letter: "S",
-    color: "bg-green-500",
-    icon: Users,
+    id: "support", title: "Support", description: "Family services, self-help, legal services, and life insurance.",
+    letter: "S", icon: Users,
     items: [
       {
-        title: "Family Services",
-        subtitle: "Programs for children, parenting, EFMP, leave, and advocacy.",
+        title: "Family Services", subtitle: "Programs for children, parenting, EFMP, leave, and advocacy.",
         content: "",
         bullets: ["Child Development Centers", "Child & Youth Programs", "Child Care Aware of America", "Exceptional Family Member Program", "Military Parental Leave Program (MPLP)", "Family Advocacy Programs", "Adoption Assistance", "Military OneSource"],
         links: [
           { text: "Family readiness programs", url: "https://www.militaryonesource.mil/programs/military-family-readiness-programs/" },
           { text: "Child Care Aware military support", url: "https://www.childcareaware.org/fee-assistancerespite/military-families/" },
-          { text: "Family-related benefits A–Z", url: "https://myairforcebenefits.us.af.mil/Benefit-Library/Federal-Benefits?type=A+to+Z" }
+          { text: "Family-related benefits A-Z", url: "https://myairforcebenefits.us.af.mil/Benefit-Library/Federal-Benefits?type=A+to+Z" }
         ]
       },
       {
-        title: "Self Help",
-        subtitle: "Mental health, chaplain support, and financial advising.",
+        title: "Self Help", subtitle: "Mental health, chaplain support, and financial advising.",
         content: "",
         bullets: ["Mental Health Services", "Chaplain Corps", "Financial Advising"],
         links: [
@@ -447,8 +371,7 @@ const benefitsData = {
         ]
       },
       {
-        title: "Legal Services",
-        subtitle: "SCRA-related help, assistance services, and naturalization support.",
+        title: "Legal Services", subtitle: "SCRA-related help, assistance services, and naturalization support.",
         content: "",
         bullets: ["Servicemembers Civil Relief Act (SCRA)", "Legal Assistance Services", "Naturalization Through Military Service"],
         links: [
@@ -457,8 +380,7 @@ const benefitsData = {
         ]
       },
       {
-        title: "Servicemembers Group Life Insurance",
-        subtitle: "SGLI and family protection support.",
+        title: "Servicemembers Group Life Insurance", subtitle: "SGLI and family protection support.",
         content: "",
         bullets: ["Servicemember's Group Life Insurance", "Up to $500,000 of coverage"],
         links: [
@@ -474,97 +396,75 @@ const benefitsData = {
 const categories = Object.values(benefitsData);
 
 // Accordion Component
-const AccordionItem = ({ item, isOpen, onToggle }) => {
-  return (
-    <div className="border-b border-slate-200" data-testid={`accordion-item-${item.title.toLowerCase().replace(/\s+/g, '-')}`}>
-      <button
-        onClick={onToggle}
-        className="w-full py-5 px-1 flex items-center justify-between text-left hover:bg-slate-50 transition-colors"
-        data-testid={`accordion-trigger-${item.title.toLowerCase().replace(/\s+/g, '-')}`}
-      >
-        <div className="flex-1 pr-4">
-          <h4 className="font-semibold text-slate-900 text-lg">{item.title}</h4>
-          <p className="text-slate-500 text-sm mt-1">{item.subtitle}</p>
-        </div>
-        <div className={`w-8 h-8 rounded-md bg-slate-100 flex items-center justify-center transition-transform ${isOpen ? 'rotate-180' : ''}`}>
-          <ChevronDown className="w-5 h-5 text-slate-600" />
-        </div>
-      </button>
-      
-      {isOpen && (
-        <div className="pb-6 px-1 animate-fadeIn" data-testid={`accordion-content-${item.title.toLowerCase().replace(/\s+/g, '-')}`}>
-          {item.content && <p className="text-slate-600 mb-4">{item.content}</p>}
-          
-          {item.bullets.length > 0 && (
-            <ul className="space-y-2 mb-5">
-              {item.bullets.map((bullet, i) => (
-                <li key={i} className="flex items-start gap-2 text-slate-600">
-                  <span className="w-1.5 h-1.5 rounded-full bg-blue-600 mt-2 shrink-0"></span>
-                  <span>{bullet}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-          
-          <div className="flex flex-wrap gap-2">
-            {item.links.map((link, i) => (
-              <a
-                key={i}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-blue-800 text-white text-sm font-semibold rounded hover:bg-slate-900 transition-colors"
-                data-testid={`resource-link-${link.text.toLowerCase().replace(/\s+/g, '-')}`}
-              >
-                {link.text}
-                <ExternalLink className="w-4 h-4" />
-              </a>
+const AccordionItem = ({ item, isOpen, onToggle, accentColor }) => (
+  <div className="border-b border-slate-200/80" data-testid={`accordion-item-${item.title.toLowerCase().replace(/\s+/g, '-')}`}>
+    <button
+      onClick={onToggle}
+      className="w-full py-5 px-2 flex items-center justify-between text-left hover:bg-white/60 transition-colors rounded-lg"
+      data-testid={`accordion-trigger-${item.title.toLowerCase().replace(/\s+/g, '-')}`}
+    >
+      <div className="flex-1 pr-4">
+        <h4 className="font-semibold text-slate-900 text-lg">{item.title}</h4>
+        <p className="text-slate-500 text-sm mt-1">{item.subtitle}</p>
+      </div>
+      <div className={`w-8 h-8 rounded-full bg-gradient-to-br ${accentColor} flex items-center justify-center transition-transform ${isOpen ? 'rotate-180' : ''}`}>
+        <ChevronDown className="w-4 h-4 text-white" />
+      </div>
+    </button>
+    {isOpen && (
+      <div className="pb-6 px-2 animate-fadeIn" data-testid={`accordion-content-${item.title.toLowerCase().replace(/\s+/g, '-')}`}>
+        {item.content && <p className="text-slate-600 mb-4">{item.content}</p>}
+        {item.bullets.length > 0 && (
+          <ul className="space-y-2 mb-5">
+            {item.bullets.map((bullet, i) => (
+              <li key={i} className="flex items-start gap-3 text-slate-600">
+                <Star className="w-4 h-4 text-amber-500 mt-0.5 shrink-0 fill-amber-500" />
+                <span>{bullet}</span>
+              </li>
             ))}
-          </div>
+          </ul>
+        )}
+        <div className="flex flex-wrap gap-2">
+          {item.links.map((link, i) => (
+            <a key={i} href={link.url} target="_blank" rel="noopener noreferrer"
+              className={`inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r ${accentColor} text-white text-sm font-semibold rounded-full hover:shadow-lg hover:-translate-y-0.5 transition-all`}
+              data-testid={`resource-link-${link.text.toLowerCase().replace(/\s+/g, '-')}`}
+            >
+              {link.text}
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          ))}
         </div>
-      )}
-    </div>
-  );
-};
+      </div>
+    )}
+  </div>
+);
 
 // Category Section Component
 const CategorySection = ({ category, index }) => {
-  const [openItems, setOpenItems] = useState([0]); // First item open by default
+  const [openItems, setOpenItems] = useState([0]);
   const Icon = category.icon;
-  
+  const style = sectionStyles[index % sectionStyles.length];
+
   const toggleItem = (itemIndex) => {
-    setOpenItems(prev => 
-      prev.includes(itemIndex) 
-        ? prev.filter(i => i !== itemIndex)
-        : [...prev, itemIndex]
-    );
+    setOpenItems(prev => prev.includes(itemIndex) ? prev.filter(i => i !== itemIndex) : [...prev, itemIndex]);
   };
-  
+
   return (
-    <section
-      id={category.id}
-      className={`py-16 scroll-mt-20 ${index % 2 === 0 ? 'bg-white' : 'bg-slate-50'}`}
-      data-testid={`section-${category.id}`}
-    >
+    <section id={category.id} className={`py-16 scroll-mt-20 ${style.bg}`} data-testid={`section-${category.id}`}>
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-4 mb-8">
-          <div className={`w-14 h-14 rounded-xl ${category.color} flex items-center justify-center shadow-lg`}>
-            <span className="text-white font-bold text-2xl">{category.letter}</span>
+          <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${style.accent} flex items-center justify-center shadow-lg`}>
+            <Icon className="w-7 h-7 text-white" />
           </div>
           <div>
             <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">{category.title}</h2>
             <p className="text-slate-500 mt-1">{category.description}</p>
           </div>
         </div>
-        
-        <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <div className="bg-white/70 backdrop-blur-sm rounded-2xl shadow-sm border border-white/80 overflow-hidden px-4">
           {category.items.map((item, i) => (
-            <AccordionItem
-              key={i}
-              item={item}
-              isOpen={openItems.includes(i)}
-              onToggle={() => toggleItem(i)}
-            />
+            <AccordionItem key={i} item={item} isOpen={openItems.includes(i)} onToggle={() => toggleItem(i)} accentColor={style.accent} />
           ))}
         </div>
       </div>
@@ -577,78 +477,54 @@ const PayCalculator = () => {
   const [rank, setRank] = useState("E-4");
   const [years, setYears] = useState(2);
   const [result, setResult] = useState(null);
-  const [loading, setLoading] = useState(false);
   const [ranks, setRanks] = useState({ enlisted: [], officers: [] });
 
   useEffect(() => {
-    // Fetch available ranks
-    axios.get(`${API}/ranks`).then(res => {
-      setRanks(res.data);
-    }).catch(err => console.error(err));
+    axios.get(`${API}/ranks`).then(res => setRanks(res.data)).catch(err => console.error(err));
   }, []);
 
   useEffect(() => {
-    calculatePay();
+    axios.post(`${API}/calculate-pay`, { rank, years_of_service: years })
+      .then(res => setResult(res.data))
+      .catch(err => console.error(err));
   }, [rank, years]);
 
-  const calculatePay = async () => {
-    setLoading(true);
-    try {
-      const response = await axios.post(`${API}/calculate-pay`, {
-        rank,
-        years_of_service: years
-      });
-      setResult(response.data);
-    } catch (error) {
-      console.error("Error calculating pay:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
   return (
-    <section id="calculator" className="py-20 bg-slate-900 scroll-mt-20" data-testid="pay-calculator-section">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="calculator" className="py-20 bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 scroll-mt-20 relative overflow-hidden" data-testid="pay-calculator-section">
+      {/* Decorative elements */}
+      <div className="absolute top-0 left-0 w-96 h-96 bg-red-500/10 rounded-full blur-3xl"></div>
+      <div className="absolute bottom-0 right-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"></div>
+
+      <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-600/20 text-blue-300 text-sm font-semibold mb-4">
+          <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-red-500/20 to-blue-500/20 border border-white/10 text-white text-sm font-semibold mb-4">
             <Calculator className="w-4 h-4" />
             Pay Calculator
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">Calculate Your Base Pay</h2>
-          <p className="text-slate-400 mt-3 max-w-2xl mx-auto">
-            Select your rank and years of service to see your estimated monthly and annual base pay.
-          </p>
+          <p className="text-slate-400 mt-3 max-w-2xl mx-auto">Select your rank and years of service to see your estimated compensation.</p>
         </div>
 
-        <div className="bg-slate-800/50 backdrop-blur rounded-2xl border border-slate-700 p-8">
+        <div className="bg-white/5 backdrop-blur-lg rounded-2xl border border-white/10 p-8">
           <div className="grid md:grid-cols-2 gap-6 mb-8">
             <div>
               <label className="block text-slate-300 text-sm font-medium mb-2">Select Rank</label>
-              <select
-                value={rank}
-                onChange={(e) => setRank(e.target.value)}
-                className="w-full px-4 py-3 bg-slate-900 border border-slate-600 rounded-lg text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              <select value={rank} onChange={e => setRank(e.target.value)}
+                className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white focus:ring-2 focus:ring-red-500 focus:border-transparent"
                 data-testid="rank-select"
               >
                 <optgroup label="Enlisted">
-                  {ranks.enlisted.map(r => (
-                    <option key={r.rank} value={r.rank}>{r.rank} - {r.title}</option>
-                  ))}
+                  {ranks.enlisted.map(r => <option key={r.rank} value={r.rank}>{r.rank} - {r.title}</option>)}
                 </optgroup>
                 <optgroup label="Officers">
-                  {ranks.officers.map(r => (
-                    <option key={r.rank} value={r.rank}>{r.rank} - {r.title}</option>
-                  ))}
+                  {ranks.officers.map(r => <option key={r.rank} value={r.rank}>{r.rank} - {r.title}</option>)}
                 </optgroup>
               </select>
             </div>
-            
             <div>
               <label className="block text-slate-300 text-sm font-medium mb-2">Years of Service</label>
-              <select
-                value={years}
-                onChange={(e) => setYears(parseInt(e.target.value))}
-                className="w-full px-4 py-3 bg-slate-900 border border-slate-600 rounded-lg text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              <select value={years} onChange={e => setYears(parseInt(e.target.value))}
+                className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white focus:ring-2 focus:ring-red-500 focus:border-transparent"
                 data-testid="years-select"
               >
                 {[0, 2, 3, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26].map(y => (
@@ -659,30 +535,26 @@ const PayCalculator = () => {
           </div>
 
           {result && (
-            <div className="bg-slate-900 rounded-xl p-6 border border-slate-700" data-testid="pay-result">
+            <div className="bg-gradient-to-br from-white/10 to-white/5 rounded-xl p-6 border border-white/10" data-testid="pay-result">
               <div className="text-center mb-6">
                 <p className="text-slate-400 text-sm mb-1">{result.rank_title}</p>
                 <p className="text-slate-300">{years === 0 ? 'Less than 2' : `${years}+`} years of service</p>
               </div>
-              
               <div className="grid sm:grid-cols-2 gap-6">
-                <div className="text-center p-6 bg-slate-800 rounded-xl">
-                  <p className="text-slate-400 text-sm mb-2">Monthly Base Pay</p>
-                  <p className="text-4xl font-bold text-green-400 font-mono" data-testid="monthly-pay">
+                <div className="text-center p-6 bg-gradient-to-br from-red-500/20 to-red-600/10 rounded-xl border border-red-500/20">
+                  <p className="text-slate-300 text-sm mb-2">Monthly Base Pay</p>
+                  <p className="text-4xl font-bold text-red-400 font-mono" data-testid="monthly-pay">
                     ${result.monthly_base_pay.toLocaleString('en-US', { minimumFractionDigits: 2 })}
                   </p>
                 </div>
-                <div className="text-center p-6 bg-slate-800 rounded-xl">
-                  <p className="text-slate-400 text-sm mb-2">Annual Base Pay</p>
+                <div className="text-center p-6 bg-gradient-to-br from-blue-500/20 to-blue-600/10 rounded-xl border border-blue-500/20">
+                  <p className="text-slate-300 text-sm mb-2">Annual Base Pay</p>
                   <p className="text-4xl font-bold text-blue-400 font-mono" data-testid="annual-pay">
                     ${result.annual_base_pay.toLocaleString('en-US', { minimumFractionDigits: 2 })}
                   </p>
                 </div>
               </div>
-              
-              <p className="text-slate-500 text-xs text-center mt-6">
-                * Based on 2024 military pay tables. Actual pay may vary based on allowances (BAH, BAS) and special pay.
-              </p>
+              <p className="text-slate-500 text-xs text-center mt-6">* Based on 2024 military pay tables. Actual pay may vary based on allowances (BAH, BAS) and special pay.</p>
             </div>
           )}
         </div>
@@ -691,76 +563,70 @@ const PayCalculator = () => {
   );
 };
 
-// Main App Component
+// Videos data
+const videosData = [
+  { id: "eHWfOVineJc", title: "Air Force Benefits Overview", desc: "A comprehensive look at the benefits package including healthcare, housing, education, and quality of life.", testId: "video-benefits" },
+  { id: "CuVrt1YEFr4", title: "Real Careers, Real Journeys", desc: "Hear from real Airmen about their career paths, daily work, and skills developed through service.", testId: "video-careers" },
+  { id: "inzhCwQy9oI", title: "Thunderbirds Air Show Performance", desc: "Watch the USAF Thunderbirds demonstrate precision flying and the excellence of the Air Force.", testId: "video-thunderbirds" },
+  { id: "j8mCrAqy_vQ", title: "BMT Graduation Ceremony", desc: "Watch an official Air Force Basic Military Training graduation at Lackland AFB.", testId: "video-bmt" },
+  { id: "fLIvJC4JOSY", title: "Life in the Air Force", desc: "A firsthand look at what daily life is really like, career growth, and mentorship in the Air Force.", testId: "video-life" },
+  { id: "HoFysUmQhsM", title: "Thunderbirds Low Show", desc: "The full six-ship low show featuring F-16 Fighting Falcons in breathtaking formation.", testId: "video-thunderbirds-show" },
+];
+
+// Main App
 function App() {
   const [activeSection, setActiveSection] = useState('money');
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = categories.map(c => document.getElementById(c.id));
       const scrollPosition = window.scrollY + 150;
-
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const section = sections[i];
+      for (let i = categories.length - 1; i >= 0; i--) {
+        const section = document.getElementById(categories[i].id);
         if (section && section.offsetTop <= scrollPosition) {
           setActiveSection(categories[i].id);
           break;
         }
       }
     };
-
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const scrollToSection = (id) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+  const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
   return (
-    <div className="min-h-screen bg-white" data-testid="app-container">
-      {/* Hero Section */}
-      <header className="relative min-h-[600px] flex items-center overflow-hidden" data-testid="hero-section">
-        {/* Background Image */}
-        <div 
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ 
-            backgroundImage: `url('https://images.unsplash.com/photo-1756024241621-2a2579f71bbe?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTZ8MHwxfHNlYXJjaHwyfHxmaWdodGVyJTIwamV0JTIwZmx5aW5nJTIwaW4lMjBza3l8ZW58MHx8fHwxNzc2MTA3MTMyfDA&ixlib=rb-4.1.0&q=85')`
-          }}
-        />
-        <div className="absolute inset-0 bg-slate-900/75"></div>
-        
+    <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white" data-testid="app-container">
+      {/* Thunderbirds Hero */}
+      <header className="relative min-h-[620px] flex items-center overflow-hidden" data-testid="hero-section">
+        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url('${TB_HERO}')` }} />
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-950/80 via-slate-900/70 to-red-950/60"></div>
+        {/* Red-white-blue stripe at bottom */}
+        <div className="absolute bottom-0 left-0 right-0 h-1.5" style={{ background: 'linear-gradient(90deg, #BF0A30 0%, #BF0A30 33%, #FFFFFF 33%, #FFFFFF 66%, #002868 66%, #002868 100%)' }}></div>
+
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-amber-500/40 bg-amber-500/10 text-amber-300 text-sm font-bold mb-6">
+              <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-amber-400/40 bg-amber-500/15 text-amber-300 text-sm font-bold mb-6 animate-float">
                 <Plane className="w-4 h-4" />
                 Full MATTERSSS Resource Hub
               </div>
-              
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-tight">
-                Air Force Benefits<br />
-                <span className="text-blue-400">Official Links</span>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
+                Air Force Benefits
+                <br />
+                <span className="bg-gradient-to-r from-red-400 via-white to-blue-400 bg-clip-text text-transparent">Official Links</span>
               </h1>
-              
               <p className="text-slate-300 text-lg mt-6 max-w-xl leading-relaxed">
                 Where a benefit really needs follow-up or requirement info, there are direct official links built in.
               </p>
-              
               <div className="flex flex-wrap gap-4 mt-8">
-                <button
-                  onClick={() => scrollToSection('money')}
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-amber-500 to-amber-400 text-slate-900 font-bold rounded-md hover:from-amber-400 hover:to-amber-300 transition-all shadow-lg"
+                <button onClick={() => scrollTo('money')}
+                  className="inline-flex items-center gap-2 px-7 py-3.5 bg-gradient-to-r from-red-600 to-red-500 text-white font-bold rounded-full hover:shadow-xl hover:shadow-red-500/30 hover:-translate-y-0.5 transition-all"
                   data-testid="start-exploring-btn"
                 >
                   Start Exploring
                 </button>
-                <button
-                  onClick={() => scrollToSection('calculator')}
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-white/10 backdrop-blur border border-white/20 text-white font-bold rounded-md hover:bg-white/20 transition-all"
+                <button onClick={() => scrollTo('calculator')}
+                  className="inline-flex items-center gap-2 px-7 py-3.5 bg-white/10 backdrop-blur border border-white/25 text-white font-bold rounded-full hover:bg-white/20 transition-all"
                   data-testid="pay-calculator-btn"
                 >
                   <Calculator className="w-5 h-5" />
@@ -768,24 +634,22 @@ function App() {
                 </button>
               </div>
             </div>
-            
+
             {/* Recruiter Card */}
-            <div className="bg-white/10 backdrop-blur-lg border border-white/20 rounded-2xl p-8" data-testid="recruiter-card">
+            <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl p-8 shadow-2xl" data-testid="recruiter-card">
               <h3 className="text-xl font-bold text-white mb-4">Contact Your Recruiter</h3>
               <p className="text-slate-300 text-sm mb-6">
-                Use this page during events, briefings, school visits, or follow-up conversations. Open a benefit, read the summary, then tap an official link for more details.
+                Use this page during events, briefings, school visits, or follow-up conversations.
               </p>
-              
               <div className="grid sm:grid-cols-2 gap-4">
-                <div className="bg-white/10 rounded-xl p-4">
-                  <p className="text-amber-400 text-sm font-bold mb-2">Recruiter</p>
+                <div className="bg-gradient-to-br from-red-500/20 to-red-600/10 border border-red-500/20 rounded-xl p-4">
+                  <p className="text-red-300 text-sm font-bold mb-2">Recruiter</p>
                   <p className="text-white font-medium">SrA Efrain Cruz</p>
                 </div>
-                <div className="bg-white/10 rounded-xl p-4">
-                  <p className="text-amber-400 text-sm font-bold mb-2">Email</p>
-                  <a 
-                    href="mailto:Efrain.cruz_torres@us.af.mil" 
-                    className="text-white font-medium hover:text-blue-300 transition-colors text-sm break-all"
+                <div className="bg-gradient-to-br from-blue-500/20 to-blue-600/10 border border-blue-500/20 rounded-xl p-4">
+                  <p className="text-blue-300 text-sm font-bold mb-2">Email</p>
+                  <a href="mailto:Efrain.cruz_torres@us.af.mil"
+                    className="text-white font-medium hover:text-amber-300 transition-colors text-sm break-all"
                     data-testid="recruiter-email"
                   >
                     Efrain.cruz_torres@us.af.mil
@@ -797,19 +661,31 @@ function App() {
         </div>
       </header>
 
-      {/* Sticky Navigation */}
-      <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm" data-testid="sticky-nav">
+      {/* Thunderbirds Photo Strip */}
+      <div className="grid grid-cols-3 gap-0" data-testid="thunderbirds-strip">
+        <div className="h-48 overflow-hidden">
+          <img src={TB_HERO} alt="Thunderbirds formation" className="w-full h-full object-cover hover:scale-110 transition-transform duration-700" />
+        </div>
+        <div className="h-48 overflow-hidden">
+          <img src={TB_IMG_2} alt="Thunderbirds flyover" className="w-full h-full object-cover hover:scale-110 transition-transform duration-700" />
+        </div>
+        <div className="h-48 overflow-hidden">
+          <img src={TB_IMG_3} alt="Thunderbirds in flight" className="w-full h-full object-cover hover:scale-110 transition-transform duration-700" />
+        </div>
+      </div>
+
+      {/* Sticky Nav */}
+      <nav className="sticky top-0 z-50 bg-white/90 backdrop-blur-lg border-b border-slate-200 shadow-sm" data-testid="sticky-nav">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex gap-2 py-3 overflow-x-auto scrollbar-hide">
-            {categories.map((cat) => {
+            {categories.map((cat, i) => {
               const Icon = cat.icon;
+              const s = sectionStyles[i % sectionStyles.length];
               return (
-                <button
-                  key={cat.id}
-                  onClick={() => scrollToSection(cat.id)}
-                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all ${
+                <button key={cat.id} onClick={() => scrollTo(cat.id)}
+                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-all ${
                     activeSection === cat.id
-                      ? 'bg-blue-800 text-white shadow-md'
+                      ? `bg-gradient-to-r ${s.accent} text-white shadow-md`
                       : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                   }`}
                   data-testid={`nav-chip-${cat.id}`}
@@ -819,9 +695,8 @@ function App() {
                 </button>
               );
             })}
-            <button
-              onClick={() => scrollToSection('calculator')}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all bg-slate-900 text-white hover:bg-slate-800`}
+            <button onClick={() => scrollTo('calculator')}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap bg-gradient-to-r from-slate-800 to-slate-900 text-white hover:shadow-md transition-all"
               data-testid="nav-chip-calculator"
             >
               <Calculator className="w-4 h-4" />
@@ -831,9 +706,9 @@ function App() {
         </div>
       </nav>
 
-      {/* Note Section */}
+      {/* Note */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="bg-blue-50 border border-blue-200 rounded-xl p-6 text-slate-700" data-testid="note-section">
+        <div className="bg-gradient-to-r from-blue-50 to-red-50 border border-blue-200/50 rounded-2xl p-6 text-slate-700" data-testid="note-section">
           <p className="text-sm leading-relaxed">
             Some items on your chart are broad quality-of-life or culture benefits, so those sections are explained in plain language and linked only where an official info page really helps.
             Component-specific items such as TRICARE Reserve Select, drill pay, and some dental options may depend on whether the person is Active Duty, Guard, or Reserve.
@@ -849,95 +724,37 @@ function App() {
       {/* Pay Calculator */}
       <PayCalculator />
 
-      {/* Helpful Videos Section */}
-      <section className="py-20 bg-slate-50" data-testid="videos-section">
+      {/* Videos Section */}
+      <section className="py-20 bg-gradient-to-br from-amber-50 via-white to-sky-50" data-testid="videos-section">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-100 text-blue-800 text-sm font-semibold mb-4">
+            <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-red-100 to-blue-100 text-blue-800 text-sm font-semibold mb-4">
               <Play className="w-4 h-4" />
               Helpful Videos
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Watch & Learn</h2>
-            <p className="text-slate-500 mt-2 max-w-2xl mx-auto">Get a firsthand look at Basic Military Training and learn what to expect when joining the Air Force.</p>
-          </div>
-          
-          <div className="grid lg:grid-cols-2 gap-8">
-            {/* BMT Graduation Video */}
-            <div className="bg-white rounded-2xl shadow-lg overflow-hidden" data-testid="video-bmt-overview">
-              <div className="aspect-video">
-                <iframe
-                  className="w-full h-full"
-                  src="https://www.youtube.com/embed/j8mCrAqy_vQ"
-                  title="Air Force BMT Graduation Ceremony"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                ></iframe>
-              </div>
-              <div className="p-5">
-                <h3 className="font-bold text-lg text-slate-900">BMT Graduation Ceremony</h3>
-                <p className="text-slate-500 text-sm mt-2">Watch an official Air Force Basic Military Training graduation ceremony at Lackland AFB.</p>
-              </div>
-            </div>
-
-            {/* Airman's Run Video */}
-            <div className="bg-white rounded-2xl shadow-lg overflow-hidden" data-testid="video-day-in-life">
-              <div className="aspect-video">
-                <iframe
-                  className="w-full h-full"
-                  src="https://www.youtube.com/embed/jQ-96Wm4ehU"
-                  title="BMT Airman's Run"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                ></iframe>
-              </div>
-              <div className="p-5">
-                <h3 className="font-bold text-lg text-slate-900">Airman's Run at BMT</h3>
-                <p className="text-slate-500 text-sm mt-2">Experience the iconic 1.5-mile celebratory run that marks a major milestone in Basic Training.</p>
-              </div>
-            </div>
-
-            {/* Coin Ceremony Video */}
-            <div className="bg-white rounded-2xl shadow-lg overflow-hidden" data-testid="video-why-join">
-              <div className="aspect-video">
-                <iframe
-                  className="w-full h-full"
-                  src="https://www.youtube.com/embed/YDa73XJSXcU"
-                  title="Airman's Coin Ceremony"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                ></iframe>
-              </div>
-              <div className="p-5">
-                <h3 className="font-bold text-lg text-slate-900">Airman's Coin Ceremony</h3>
-                <p className="text-slate-500 text-sm mt-2">The ceremony that officially transitions trainees to Airmen in the United States Air Force.</p>
-              </div>
-            </div>
-
-            {/* Another Graduation Video */}
-            <div className="bg-white rounded-2xl shadow-lg overflow-hidden" data-testid="video-careers">
-              <div className="aspect-video">
-                <iframe
-                  className="w-full h-full"
-                  src="https://www.youtube.com/embed/W3FlUwB0zSw"
-                  title="BMT Graduation"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                ></iframe>
-              </div>
-              <div className="p-5">
-                <h3 className="font-bold text-lg text-slate-900">BMT Graduation Parade</h3>
-                <p className="text-slate-500 text-sm mt-2">Over 600 Airmen march in this graduation parade ceremony at Joint Base San Antonio-Lackland.</p>
-              </div>
-            </div>
+            <p className="text-slate-500 mt-2 max-w-2xl mx-auto">Explore Air Force careers, benefits, Thunderbirds performances, and what life in the Air Force is really like.</p>
           </div>
 
-          {/* Additional Resources */}
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {videosData.map(video => (
+              <div key={video.id} className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all" data-testid={video.testId}>
+                <div className="aspect-video">
+                  <iframe className="w-full h-full" src={`https://www.youtube.com/embed/${video.id}`}
+                    title={video.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen
+                  ></iframe>
+                </div>
+                <div className="p-5">
+                  <h3 className="font-bold text-slate-900">{video.title}</h3>
+                  <p className="text-slate-500 text-sm mt-2">{video.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
           <div className="mt-12 text-center">
-            <a 
-              href="https://www.youtube.com/@USAirForceRecruiting" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 transition-colors"
+            <a href="https://www.youtube.com/@USAirForceRecruiting" target="_blank" rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-7 py-3.5 bg-gradient-to-r from-red-600 to-red-500 text-white font-bold rounded-full hover:shadow-xl hover:shadow-red-500/30 hover:-translate-y-0.5 transition-all"
               data-testid="youtube-channel-link"
             >
               <Play className="w-5 h-5" />
@@ -949,15 +766,18 @@ function App() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-slate-900 text-white py-12" data-testid="footer">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-slate-400">
-            Built for SrA Cruz. This version adds the rest of the benefits from your MATTERSSS chart and keeps official follow-up links where they are most useful.
-          </p>
-          <div className="flex justify-center gap-6 mt-6">
-            <a href="mailto:Efrain.cruz_torres@us.af.mil" className="text-slate-400 hover:text-white transition-colors">
-              <Mail className="w-5 h-5" />
-            </a>
+      <footer className="relative overflow-hidden" data-testid="footer">
+        <div className="h-1.5" style={{ background: 'linear-gradient(90deg, #BF0A30 0%, #BF0A30 33%, #FFFFFF 33%, #FFFFFF 66%, #002868 66%, #002868 100%)' }}></div>
+        <div className="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white py-12">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p className="text-slate-400">
+              Built for SrA Cruz. This version adds the rest of the benefits from your MATTERSSS chart and keeps official follow-up links where they are most useful.
+            </p>
+            <div className="flex justify-center gap-6 mt-6">
+              <a href="mailto:Efrain.cruz_torres@us.af.mil" className="text-slate-400 hover:text-red-400 transition-colors">
+                <Mail className="w-5 h-5" />
+              </a>
+            </div>
           </div>
         </div>
       </footer>

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
 * {
   box-sizing: border-box;
@@ -46,7 +46,37 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .animate-fadeIn {
-  animation: fadeIn 0.2s ease-out forwards;
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.animate-shimmer {
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
+}
+
+/* Thunderbirds stripe accent */
+.tb-stripe {
+  background: linear-gradient(90deg, #BF0A30, #FFFFFF, #002868);
+  height: 4px;
+}
+
+.tb-stripe-thick {
+  background: linear-gradient(90deg, #BF0A30 0%, #BF0A30 33%, #FFFFFF 33%, #FFFFFF 66%, #002868 66%, #002868 100%);
+  height: 6px;
 }
 
 /* Custom link styles */
@@ -56,24 +86,31 @@ a {
 
 /* Button active states */
 button:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 /* Focus states */
 button:focus-visible,
 select:focus-visible,
 input:focus-visible {
-  outline: 2px solid #3b82f6;
+  outline: 2px solid #002868;
   outline-offset: 2px;
-}
-
-/* Smooth image hover */
-img {
-  transition: transform 0.5s ease;
 }
 
 /* Selection color */
 ::selection {
-  background-color: #1e3a8a;
+  background-color: #BF0A30;
   color: white;
+}
+
+/* Fun colorful scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #BF0A30, #002868);
+  border-radius: 4px;
 }
