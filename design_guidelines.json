@@ -1,0 +1,55 @@
+{
+  "theme": "light",
+  "archetype": "Archetype 4: Swiss & High-Contrast",
+  "colors": {
+    "background": "#FFFFFF",
+    "foreground": "#0A1128",
+    "primary": "#00308F",
+    "primary_foreground": "#FFFFFF",
+    "secondary": "#F1F5F9",
+    "secondary_foreground": "#0F172A",
+    "accent": "#C8102E",
+    "accent_foreground": "#FFFFFF",
+    "muted": "#F8FAFC",
+    "muted_foreground": "#64748B",
+    "border": "#E2E8F0"
+  },
+  "typography": {
+    "headings_font": "Outfit",
+    "body_font": "IBM Plex Sans",
+    "mono_font": "JetBrains Mono",
+    "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tight font-bold text-slate-900",
+    "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight font-semibold text-slate-800",
+    "h3": "text-xl sm:text-2xl font-semibold text-slate-800",
+    "body": "text-base leading-relaxed text-slate-600",
+    "overline": "uppercase text-xs tracking-[0.2em] font-bold text-primary"
+  },
+  "layout_and_spacing": {
+    "spacing_scale": "p-4, p-8, p-12, p-24",
+    "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "grid_strategy": "Strict Grid for Sections, Bento Grid elements for high impact areas"
+  },
+  "components": {
+    "buttons": "Rounded-sm, sharp, high contrast. Primary blue with white text. Hover states must darken to slate-900.",
+    "accordions": "Clean, list-style accordions with 1px border-b border-border. No enclosing cards. High contrast text.",
+    "calculator": "High-contrast dark section (bg-slate-900 text-white) to break up the flow. Sharp inputs, glowing accent. Use Select component for Rank.",
+    "chips": "Rounded-full px-5 py-2 border border-border bg-white hover:bg-slate-50 text-sm font-medium transition-colors cursor-pointer inline-flex items-center gap-2 whitespace-nowrap"
+  },
+  "images": {
+    "hero_jet_primary": "https://images.unsplash.com/photo-1756024241621-2a2579f71bbe?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTZ8MHwxfHNlYXJjaHwyfHxmaWdodGVyJTIwamV0JTIwZmx5aW5nJTIwaW4lMjBza3l8ZW58MHx8fHwxNzc2MTA3MTMyfDA&ixlib=rb-4.1.0&q=85",
+    "hero_jet_alt": "https://images.unsplash.com/photo-1698119847450-e10eaf462fb7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTZ8MHwxfHNlYXJjaHwxfHxmaWdodGVyJTIwamV0JTIwZmx5aW5nJTIwaW4lMjBza3l8ZW58MHx8fHwxNzc2MTA3MTMyfDA&ixlib=rb-4.1.0&q=85",
+    "recruiter_portrait": "https://images.pexels.com/photos/7467860/pexels-photo-7467860.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "calculator_bg": "https://images.unsplash.com/photo-1516570161787-2fd917215a3d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzh8MHwxfHNlYXJjaHw0fHxtb25leSUyMHNhbGFyeSUyMG1pbGl0YXJ5fGVufDB8fHx8MTc3NjEwNzEzNnww&ixlib=rb-4.1.0&q=85"
+  },
+  "icons_library": "lucide-react",
+  "instructions_to_main_agent": [
+    "HERO SECTION: Use the `hero_jet_primary` image as a full-width background. CRITICAL: Add a heavy overlay (bg-slate-900/70) so white text and recruiter contact details pop perfectly. Do not use generic gradient.",
+    "RECRUITER PROFILE: In the hero or an immediate section below, feature SrA Efrain Cruz. Use the `recruiter_portrait` image in a sharp square or circle crop, alongside his direct contact info.",
+    "STICKY NAV: Implement a sticky header/nav underneath the hero that contains the 9 MATTERSSS categories as scrollable 'chips'. Clicking a chip should smooth-scroll to its section.",
+    "MATTERSSS SECTIONS: Iterate through the 9 categories (Money, Advancement, Travel, Training, Education, Recreation, Satisfaction, Security, Support). Alternate section backgrounds between white and slate-50 to create visual rhythm.",
+    "ACCORDIONS: Inside each category, use Shadcn Accordion to list benefits. Keep it cardless (no thick borders around the whole list), just simple bottom borders between items. Add bullet points and resource links inside the expanded content.",
+    "CALCULATOR: Build a Base Pay Calculator. Use a dark theme (bg-slate-900) specifically for this section to stand out. Implement a Select component for 'Rank' (E-1 to E-9, O-1 to O-10) and an Input/Select for 'Years of Service'. Render the output dynamically using JetBrains Mono font.",
+    "TYPOGRAPHY: Import and use 'Outfit' for headings, 'IBM Plex Sans' for body text, and 'JetBrains Mono' for numbers in the calculator. Enforce tracking-tight on headings.",
+    "Ensure all interactive elements have the `data-testid` attribute."
+  ]
+}
