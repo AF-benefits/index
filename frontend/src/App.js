@@ -5,7 +5,7 @@ import {
   DollarSign, TrendingUp, Gift, ChevronUp, Plane, MapPin,
   GraduationCap, Dumbbell, Heart, Shield, Users, Calculator,
   Mail, Phone, ExternalLink, Briefcase, Medal, Globe,
-  BookOpen, Award, Home, Scale, ChevronDown
+  BookOpen, Award, Home, Scale, ChevronDown, Play
 } from "lucide-react";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
@@ -849,35 +849,101 @@ function App() {
       {/* Pay Calculator */}
       <PayCalculator />
 
-      {/* Aircraft Gallery */}
-      <section className="py-16 bg-slate-50" data-testid="aircraft-gallery">
+      {/* Helpful Videos Section */}
+      <section className="py-20 bg-slate-50" data-testid="videos-section">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10">
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Air Force Aircraft</h2>
-            <p className="text-slate-500 mt-2">The finest aircraft in the world</p>
+          <div className="text-center mb-12">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-100 text-blue-800 text-sm font-semibold mb-4">
+              <Play className="w-4 h-4" />
+              Helpful Videos
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Watch & Learn</h2>
+            <p className="text-slate-500 mt-2 max-w-2xl mx-auto">Get a firsthand look at Basic Military Training and learn what to expect when joining the Air Force.</p>
           </div>
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="rounded-2xl overflow-hidden shadow-lg">
-              <img 
-                src="https://images.unsplash.com/photo-1698119847450-e10eaf462fb7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTZ8MHwxfHNlYXJjaHwxfHxmaWdodGVyJTIwamV0JTIwZmx5aW5nJTIwaW4lMjBza3l8ZW58MHx8fHwxNzc2MTA3MTMyfDA&ixlib=rb-4.1.0&q=85"
-                alt="Fighter Jet"
-                className="w-full h-64 object-cover hover:scale-105 transition-transform duration-500"
-              />
+          
+          <div className="grid lg:grid-cols-2 gap-8">
+            {/* BMT Graduation Video */}
+            <div className="bg-white rounded-2xl shadow-lg overflow-hidden" data-testid="video-bmt-overview">
+              <div className="aspect-video">
+                <iframe
+                  className="w-full h-full"
+                  src="https://www.youtube.com/embed/j8mCrAqy_vQ"
+                  title="Air Force BMT Graduation Ceremony"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                ></iframe>
+              </div>
+              <div className="p-5">
+                <h3 className="font-bold text-lg text-slate-900">BMT Graduation Ceremony</h3>
+                <p className="text-slate-500 text-sm mt-2">Watch an official Air Force Basic Military Training graduation ceremony at Lackland AFB.</p>
+              </div>
             </div>
-            <div className="rounded-2xl overflow-hidden shadow-lg">
-              <img 
-                src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&auto=format&fit=crop&q=60"
-                alt="Military Aircraft"
-                className="w-full h-64 object-cover hover:scale-105 transition-transform duration-500"
-              />
+
+            {/* Airman's Run Video */}
+            <div className="bg-white rounded-2xl shadow-lg overflow-hidden" data-testid="video-day-in-life">
+              <div className="aspect-video">
+                <iframe
+                  className="w-full h-full"
+                  src="https://www.youtube.com/embed/jQ-96Wm4ehU"
+                  title="BMT Airman's Run"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                ></iframe>
+              </div>
+              <div className="p-5">
+                <h3 className="font-bold text-lg text-slate-900">Airman's Run at BMT</h3>
+                <p className="text-slate-500 text-sm mt-2">Experience the iconic 1.5-mile celebratory run that marks a major milestone in Basic Training.</p>
+              </div>
             </div>
-            <div className="rounded-2xl overflow-hidden shadow-lg">
-              <img 
-                src="https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?w=800&auto=format&fit=crop&q=60"
-                alt="Air Force"
-                className="w-full h-64 object-cover hover:scale-105 transition-transform duration-500"
-              />
+
+            {/* Coin Ceremony Video */}
+            <div className="bg-white rounded-2xl shadow-lg overflow-hidden" data-testid="video-why-join">
+              <div className="aspect-video">
+                <iframe
+                  className="w-full h-full"
+                  src="https://www.youtube.com/embed/YDa73XJSXcU"
+                  title="Airman's Coin Ceremony"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                ></iframe>
+              </div>
+              <div className="p-5">
+                <h3 className="font-bold text-lg text-slate-900">Airman's Coin Ceremony</h3>
+                <p className="text-slate-500 text-sm mt-2">The ceremony that officially transitions trainees to Airmen in the United States Air Force.</p>
+              </div>
             </div>
+
+            {/* Another Graduation Video */}
+            <div className="bg-white rounded-2xl shadow-lg overflow-hidden" data-testid="video-careers">
+              <div className="aspect-video">
+                <iframe
+                  className="w-full h-full"
+                  src="https://www.youtube.com/embed/W3FlUwB0zSw"
+                  title="BMT Graduation"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                ></iframe>
+              </div>
+              <div className="p-5">
+                <h3 className="font-bold text-lg text-slate-900">BMT Graduation Parade</h3>
+                <p className="text-slate-500 text-sm mt-2">Over 600 Airmen march in this graduation parade ceremony at Joint Base San Antonio-Lackland.</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Additional Resources */}
+          <div className="mt-12 text-center">
+            <a 
+              href="https://www.youtube.com/@USAirForceRecruiting" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 transition-colors"
+              data-testid="youtube-channel-link"
+            >
+              <Play className="w-5 h-5" />
+              Visit Official Air Force YouTube Channel
+              <ExternalLink className="w-4 h-4" />
+            </a>
           </div>
         </div>
       </section>
