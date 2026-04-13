@@ -4,7 +4,8 @@ import axios from "axios";
 import {
   DollarSign, TrendingUp, Plane, Globe,
   GraduationCap, Dumbbell, Heart, Shield, Users, Calculator,
-  Mail, ExternalLink, Medal, ChevronDown, Play, Star
+  Mail, ExternalLink, Medal, ChevronDown, Play, Star,
+  Search, X, Printer
 } from "lucide-react";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
@@ -576,6 +577,8 @@ const videosData = [
 // Main App
 function App() {
   const [activeSection, setActiveSection] = useState('money');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [searchResults, setSearchResults] = useState(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -592,7 +595,32 @@ function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Search filtering
+  useEffect(() => {
+    if (!searchQuery.trim()) {
+      setSearchResults(null);
+      return;
+    }
+    const q = searchQuery.toLowerCase();
+    const results = [];
+    categories.forEach((cat, catIdx) => {
+      const matchingItems = cat.items.filter(item =>
+        item.title.toLowerCase().includes(q) ||
+        item.subtitle.toLowerCase().includes(q) ||
+        item.content.toLowerCase().includes(q) ||
+        item.bullets.some(b => b.toLowerCase().includes(q)) ||
+        item.links.some(l => l.text.toLowerCase().includes(q))
+      );
+      if (matchingItems.length > 0) {
+        results.push({ ...cat, items: matchingItems, originalIndex: catIdx });
+      }
+    });
+    setSearchResults(results);
+  }, [searchQuery]);
+
   const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+
+  const handlePrint = () => window.print();
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white" data-testid="app-container">
@@ -708,7 +736,7 @@ function App() {
 
       {/* Note */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="bg-gradient-to-r from-blue-50 to-red-50 border border-blue-200/50 rounded-2xl p-6 text-slate-700" data-testid="note-section">
+        <div className="bg-gradient-to-r from-blue-50 to-red-50 border border-blue-200/50 rounded-2xl p-6 text-slate-700 print-note" data-testid="note-section">
           <p className="text-sm leading-relaxed">
             Some items on your chart are broad quality-of-life or culture benefits, so those sections are explained in plain language and linked only where an official info page really helps.
             Component-specific items such as TRICARE Reserve Select, drill pay, and some dental options may depend on whether the person is Active Duty, Guard, or Reserve.
@@ -716,10 +744,64 @@ function App() {
         </div>
       </div>
 
+      {/* Search Bar + Print Button */}
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-6 no-print" data-testid="search-print-bar">
+        <div className="flex flex-col sm:flex-row gap-3">
+          <div className="relative flex-1">
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={e => setSearchQuery(e.target.value)}
+              placeholder="Search benefits... (e.g. TRICARE, GI Bill, BAH, tuition)"
+              className="w-full pl-12 pr-10 py-3.5 rounded-xl bg-white border border-slate-200 shadow-sm text-slate-800 placeholder:text-slate-400 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+              data-testid="search-input"
+            />
+            {searchQuery && (
+              <button onClick={() => setSearchQuery('')}
+                className="absolute right-3 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center hover:bg-slate-200 transition-colors"
+                data-testid="search-clear-btn"
+              >
+                <X className="w-4 h-4 text-slate-500" />
+              </button>
+            )}
+          </div>
+          <button onClick={handlePrint}
+            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-gradient-to-r from-slate-800 to-slate-900 text-white font-semibold rounded-xl hover:shadow-lg hover:-translate-y-0.5 transition-all whitespace-nowrap"
+            data-testid="print-btn"
+          >
+            <Printer className="w-5 h-5" />
+            Print Handout
+          </button>
+        </div>
+        {searchResults !== null && (
+          <p className="mt-3 text-sm text-slate-500" data-testid="search-result-count">
+            {searchResults.length === 0
+              ? `No benefits found for "${searchQuery}"`
+              : `Found ${searchResults.reduce((sum, r) => sum + r.items.length, 0)} benefit(s) in ${searchResults.length} category(ies)`
+            }
+          </p>
+        )}
+      </div>
+
       {/* Benefit Sections */}
-      {categories.map((category, index) => (
-        <CategorySection key={category.id} category={category} index={index} />
-      ))}
+      {searchResults !== null ? (
+        searchResults.length > 0 ? (
+          searchResults.map((cat) => (
+            <CategorySection key={cat.id} category={cat} index={cat.originalIndex} />
+          ))
+        ) : (
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center no-print" data-testid="no-results">
+            <Search className="w-12 h-12 text-slate-300 mx-auto mb-4" />
+            <h3 className="text-xl font-bold text-slate-700">No matching benefits</h3>
+            <p className="text-slate-500 mt-2">Try a different search term like "pay", "health", "education", or "GI Bill"</p>
+          </div>
+        )
+      ) : (
+        categories.map((category, index) => (
+          <CategorySection key={category.id} category={category} index={index} />
+        ))
+      )}
 
       {/* Pay Calculator */}
       <PayCalculator />

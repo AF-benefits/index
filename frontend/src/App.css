@@ -114,3 +114,174 @@ input:focus-visible {
   background: linear-gradient(180deg, #BF0A30, #002868);
   border-radius: 4px;
 }
+
+/* ============================================
+   PRINT STYLES - Clean handout for events
+   ============================================ */
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  body {
+    background: white !important;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #1e293b !important;
+  }
+
+  /* Hide elements not needed in print */
+  .no-print,
+  [data-testid="sticky-nav"],
+  [data-testid="thunderbirds-strip"],
+  [data-testid="videos-section"],
+  [data-testid="search-print-bar"],
+  [data-testid="youtube-channel-link"],
+  .animate-float,
+  iframe,
+  .scrollbar-hide {
+    display: none !important;
+  }
+
+  /* Hero simplified for print */
+  [data-testid="hero-section"] {
+    min-height: auto !important;
+    background: #002868 !important;
+    padding: 24pt 20pt !important;
+    page-break-after: avoid;
+  }
+
+  [data-testid="hero-section"] * {
+    color: white !important;
+  }
+
+  [data-testid="hero-section"] h1 {
+    font-size: 28pt !important;
+    line-height: 1.1 !important;
+  }
+
+  [data-testid="hero-section"] h1 span {
+    -webkit-text-fill-color: white !important;
+    color: white !important;
+    background: none !important;
+  }
+
+  [data-testid="hero-section"] button {
+    display: none !important;
+  }
+
+  [data-testid="recruiter-card"] {
+    background: rgba(255,255,255,0.15) !important;
+    border: 1pt solid rgba(255,255,255,0.3) !important;
+    backdrop-filter: none !important;
+  }
+
+  /* Clean note area */
+  .print-note {
+    background: #f1f5f9 !important;
+    border: 1pt solid #cbd5e1 !important;
+    border-radius: 8pt !important;
+    margin-top: 12pt;
+  }
+
+  /* Sections */
+  section {
+    background: white !important;
+    padding: 12pt 0 !important;
+    page-break-inside: avoid;
+  }
+
+  /* Section headers */
+  section h2 {
+    font-size: 16pt !important;
+    color: #0f172a !important;
+    border-bottom: 2pt solid #002868;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+  }
+
+  /* Force all accordions open for print */
+  [data-testid^="accordion-content-"] {
+    display: block !important;
+  }
+
+  /* Accordion items */
+  [data-testid^="accordion-item-"] {
+    border-bottom: 0.5pt solid #e2e8f0 !important;
+    page-break-inside: avoid;
+  }
+
+  [data-testid^="accordion-item-"] h4 {
+    font-size: 12pt !important;
+    color: #0f172a !important;
+  }
+
+  /* Chevron buttons hidden */
+  [data-testid^="accordion-trigger-"] > div:last-child {
+    display: none !important;
+  }
+
+  /* Resource links as text */
+  [data-testid^="resource-link-"] {
+    background: none !important;
+    color: #002868 !important;
+    border: 1pt solid #002868 !important;
+    font-size: 9pt !important;
+    padding: 3pt 8pt !important;
+    border-radius: 4pt !important;
+  }
+
+  /* Bullet stars */
+  .fill-amber-500 {
+    fill: #002868 !important;
+    color: #002868 !important;
+  }
+
+  /* Category icons */
+  section > div > div:first-child > div:first-child {
+    -webkit-print-color-adjust: exact !important;
+  }
+
+  /* Calculator section */
+  [data-testid="pay-calculator-section"] {
+    background: #0f172a !important;
+    color: white !important;
+    padding: 20pt !important;
+    page-break-before: always;
+  }
+
+  [data-testid="pay-calculator-section"] * {
+    color: white !important;
+  }
+
+  [data-testid="pay-calculator-section"] select {
+    background: white !important;
+    color: #0f172a !important;
+    border: 1pt solid #94a3b8 !important;
+  }
+
+  /* Footer */
+  [data-testid="footer"] {
+    background: #0f172a !important;
+    padding: 12pt !important;
+  }
+
+  [data-testid="footer"] * {
+    color: #94a3b8 !important;
+  }
+
+  /* Page margins */
+  @page {
+    margin: 0.5in;
+    size: letter;
+  }
+
+  /* Container max widths for print */
+  .max-w-5xl, .max-w-7xl {
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+}
