@@ -11,10 +11,10 @@ import {
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
-// Thunderbirds images
-const TB_HERO = "https://images.unsplash.com/photo-1750526997059-7ad806d66411?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzB8MHwxfHNlYXJjaHwyfHxVU0FGJTIwVGh1bmRlcmJpcmRzJTIwZm9ybWF0aW9uJTIwZmx5aW5nfGVufDB8fHx8MTc3NjEwODU2NXww&ixlib=rb-4.1.0&q=85";
-const TB_IMG_2 = "https://images.unsplash.com/photo-1690164812770-3201ed3b0069?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzB8MHwxfHNlYXJjaHwzfHxVU0FGJTIwVGh1bmRlcmJpcmRzJTIwZm9ybWF0aW9uJTIwZmx5aW5nfGVufDB8fHx8MTc3NjEwODU2NXww&ixlib=rb-4.1.0&q=85";
-const TB_IMG_3 = "https://images.unsplash.com/photo-1690164810120-5a6f73cfa2f3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzB8MHwxfHNlYXJjaHw0fHxVU0FGJTIwVGh1bmRlcmJpcmRzJTIwZm9ybWF0aW9uJTIwZmx5aW5nfGVufDB8fHx8MTc3NjEwODU2NXww&ixlib=rb-4.1.0&q=85";
+// Aircraft images
+const IMG_B2 = "https://images.unsplash.com/photo-1511114130783-0662d162e457?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzOTB8MHwxfHNlYXJjaHwxfHxCLTIlMjBTcGlyaXQlMjBzdGVhbHRoJTIwYm9tYmVyJTIwZmx5aW5nfGVufDB8fHx8MTc3NjM0NDY2Mnww&ixlib=rb-4.1.0&q=85";
+const IMG_A10 = "https://images.unsplash.com/photo-1748529860555-cdaead1b82af?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTJ8MHwxfHNlYXJjaHwzfHxBLTEwJTIwVGh1bmRlcmJvbHQlMjBXYXJ0aG9nJTIwbWlsaXRhcnklMjBhaXJjcmFmdHxlbnwwfHx8fDE3NzYzNDQ2NjJ8MA&ixlib=rb-4.1.0&q=85";
+const IMG_F22 = "https://images.unsplash.com/photo-1691413067263-3f237f13ddcd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTF8MHwxfHNlYXJjaHwyfHxGLTIyJTIwUmFwdG9yJTIwZmlnaHRlciUyMGpldHxlbnwwfHx8fDE3NzYzNDQ2NjJ8MA&ixlib=rb-4.1.0&q=85";
 
 // Section color configs
 const sectionStyles = [
@@ -566,12 +566,12 @@ const PayCalculator = () => {
 
 // Videos data
 const videosData = [
-  { id: "eHWfOVineJc", title: "Air Force Benefits Overview", desc: "A comprehensive look at the benefits package including healthcare, housing, education, and quality of life.", testId: "video-benefits" },
-  { id: "CuVrt1YEFr4", title: "Real Careers, Real Journeys", desc: "Hear from real Airmen about their career paths, daily work, and skills developed through service.", testId: "video-careers" },
-  { id: "inzhCwQy9oI", title: "Thunderbirds Air Show Performance", desc: "Watch the USAF Thunderbirds demonstrate precision flying and the excellence of the Air Force.", testId: "video-thunderbirds" },
-  { id: "j8mCrAqy_vQ", title: "BMT Graduation Ceremony", desc: "Watch an official Air Force Basic Military Training graduation at Lackland AFB.", testId: "video-bmt" },
-  { id: "fLIvJC4JOSY", title: "Life in the Air Force", desc: "A firsthand look at what daily life is really like, career growth, and mentorship in the Air Force.", testId: "video-life" },
-  { id: "HoFysUmQhsM", title: "Thunderbirds Low Show", desc: "The full six-ship low show featuring F-16 Fighting Falcons in breathtaking formation.", testId: "video-thunderbirds-show" },
+  { id: "jMxODcBeh5Y", title: "3 MUST KNOW Tips for BMT", desc: "JodywithaWhy shares three essential tips to succeed at Air Force Basic Military Training.", testId: "video-bmt-tips" },
+  { id: "j8mCrAqy_vQ", title: "BMT Graduation Ceremony", desc: "Watch an official Air Force Basic Military Training graduation ceremony at Lackland AFB.", testId: "video-bmt-grad" },
+  { id: "qLS7AbiFch8", title: "Make BMT a Breeze", desc: "JodywithaWhy on teamwork, attention to detail, and owning mistakes to thrive at Basic Training.", testId: "video-bmt-breeze" },
+  { id: "jQ-96Wm4ehU", title: "Airman's Run at BMT", desc: "Experience the iconic 1.5-mile celebratory run that marks a major milestone in Basic Training.", testId: "video-bmt-run" },
+  { id: "zRaQyVnqv4Y", title: "BMT Prep Tips", desc: "JodywithaWhy recommends the best ways to prepare for Basic Training including the Aim High app.", testId: "video-bmt-prep" },
+  { id: "Z2wdnjPa-08", title: "Things You Don't Know About BMT", desc: "JodywithaWhy reveals insider knowledge about Air Force BMT that most people don't know.", testId: "video-bmt-secrets" },
 ];
 
 // Main App
@@ -625,7 +625,7 @@ function App() {
     <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white" data-testid="app-container">
       {/* Thunderbirds Hero */}
       <header className="relative min-h-[620px] flex items-center overflow-hidden" data-testid="hero-section">
-        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url('${TB_HERO}')` }} />
+        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url('${IMG_F22}')` }} />
         <div className="absolute inset-0 bg-gradient-to-br from-blue-950/80 via-slate-900/70 to-red-950/60"></div>
         {/* Red-white-blue stripe at bottom */}
         <div className="absolute bottom-0 left-0 right-0 h-1.5" style={{ background: 'linear-gradient(90deg, #BF0A30 0%, #BF0A30 33%, #FFFFFF 33%, #FFFFFF 66%, #002868 66%, #002868 100%)' }}></div>
@@ -688,16 +688,25 @@ function App() {
         </div>
       </header>
 
-      {/* Thunderbirds Photo Strip */}
-      <div className="grid grid-cols-3 gap-0" data-testid="thunderbirds-strip">
-        <div className="h-48 overflow-hidden">
-          <img src={TB_HERO} alt="Thunderbirds formation" className="w-full h-full object-cover hover:scale-110 transition-transform duration-700" />
+      {/* Aircraft Photo Strip */}
+      <div className="grid grid-cols-3 gap-0" data-testid="aircraft-strip">
+        <div className="h-48 overflow-hidden relative group">
+          <img src={IMG_B2} alt="B-2 Spirit Stealth Bomber" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+          <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-3">
+            <p className="text-white text-sm font-bold">B-2 Spirit</p>
+          </div>
         </div>
-        <div className="h-48 overflow-hidden">
-          <img src={TB_IMG_2} alt="Thunderbirds flyover" className="w-full h-full object-cover hover:scale-110 transition-transform duration-700" />
+        <div className="h-48 overflow-hidden relative group">
+          <img src={IMG_A10} alt="A-10 Thunderbolt II Warthog" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+          <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-3">
+            <p className="text-white text-sm font-bold">A-10 Thunderbolt II</p>
+          </div>
         </div>
-        <div className="h-48 overflow-hidden">
-          <img src={TB_IMG_3} alt="Thunderbirds in flight" className="w-full h-full object-cover hover:scale-110 transition-transform duration-700" />
+        <div className="h-48 overflow-hidden relative group">
+          <img src={IMG_F22} alt="F-22 Raptor" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+          <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-3">
+            <p className="text-white text-sm font-bold">F-22 Raptor</p>
+          </div>
         </div>
       </div>
 
@@ -805,7 +814,7 @@ function App() {
               Helpful Videos
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Watch & Learn</h2>
-            <p className="text-slate-500 mt-2 max-w-2xl mx-auto">Explore Air Force careers, benefits, Thunderbirds performances, and what life in the Air Force is really like.</p>
+            <p className="text-slate-500 mt-2 max-w-2xl mx-auto">BMT preparation tips from JodywithaWhy, official graduation footage, and everything you need to know about Basic Training.</p>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -824,13 +833,21 @@ function App() {
             ))}
           </div>
 
-          <div className="mt-12 text-center">
-            <a href="https://www.youtube.com/@USAirForceRecruiting" target="_blank" rel="noopener noreferrer"
+          <div className="mt-12 flex flex-wrap justify-center gap-4">
+            <a href="https://www.youtube.com/c/jodywithawhy" target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-7 py-3.5 bg-gradient-to-r from-red-600 to-red-500 text-white font-bold rounded-full hover:shadow-xl hover:shadow-red-500/30 hover:-translate-y-0.5 transition-all"
+              data-testid="youtube-jody-link"
+            >
+              <Play className="w-5 h-5" />
+              JodywithaWhy Channel
+              <ExternalLink className="w-4 h-4" />
+            </a>
+            <a href="https://www.youtube.com/@USAirForceRecruiting" target="_blank" rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-7 py-3.5 bg-gradient-to-r from-blue-700 to-blue-600 text-white font-bold rounded-full hover:shadow-xl hover:shadow-blue-500/30 hover:-translate-y-0.5 transition-all"
               data-testid="youtube-channel-link"
             >
               <Play className="w-5 h-5" />
-              Visit Official Air Force YouTube Channel
+              Official AF Recruiting
               <ExternalLink className="w-4 h-4" />
             </a>
           </div>
