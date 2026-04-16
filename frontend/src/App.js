@@ -262,13 +262,27 @@ function PayCalculator({ lang }) {
   );
 }
 
-function HeroSection({ scrollTo, lang }) {
+function HeroSection({ scrollTo, lang, toggleLang, darkMode, toggleDarkMode }) {
   const t = ui[lang];
+  const dm = darkMode;
   return (
     <header className="relative min-h-[620px] flex items-center overflow-hidden" data-testid="hero-section">
       <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url('${IMG_F22}')` }} />
       <div className="absolute inset-0 bg-gradient-to-br from-blue-950/80 via-slate-900/70 to-red-950/60"></div>
       <div className="absolute bottom-0 left-0 right-0 h-1.5" style={{ background: RWB_STRIPE }}></div>
+      {/* Top bar with language and dark mode */}
+      <div className="absolute top-0 left-0 right-0 z-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-end gap-3">
+          <button onClick={toggleLang}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold bg-white/15 backdrop-blur border border-white/20 text-white hover:bg-white/25 transition-all"
+            data-testid="lang-toggle"
+          ><Languages className="w-4 h-4" />{lang === 'en' ? 'Espanol' : 'English'}</button>
+          <button onClick={toggleDarkMode}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold bg-white/15 backdrop-blur border border-white/20 text-white hover:bg-white/25 transition-all"
+            data-testid="dark-mode-toggle"
+          >{dm ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}{dm ? t.light : t.dark}</button>
+        </div>
+      </div>
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div>
@@ -546,7 +560,7 @@ function useLanguage() {
 
 // --- Extracted: Nav, SearchBar, BenefitSections ---
 
-function StickyNav({ dm, activeSection, scrollTo, toggleDarkMode, lang, toggleLang }) {
+function StickyNav({ dm, activeSection, scrollTo, lang }) {
   const t = ui[lang];
   return (
     <nav className={`sticky top-0 z-50 backdrop-blur-lg border-b shadow-sm transition-colors duration-300 ${dm ? 'bg-slate-900/95 border-slate-700' : 'bg-white/90 border-slate-200'}`} data-testid="sticky-nav">
@@ -570,14 +584,6 @@ function StickyNav({ dm, activeSection, scrollTo, toggleDarkMode, lang, toggleLa
             className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-all ${dm ? 'bg-blue-700 text-white hover:bg-blue-600' : 'bg-gradient-to-r from-slate-800 to-slate-900 text-white'} hover:shadow-md`}
             data-testid="nav-chip-calculator"
           ><Calculator className="w-4 h-4" />{t.calculator}</button>
-          <button onClick={toggleLang}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-all ${dm ? 'bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30' : 'bg-emerald-700 text-white hover:bg-emerald-600'}`}
-            data-testid="lang-toggle"
-          ><Languages className="w-4 h-4" />{lang === 'en' ? 'ES' : 'EN'}</button>
-          <button onClick={toggleDarkMode}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-all ${dm ? 'bg-amber-500/20 text-amber-400 hover:bg-amber-500/30' : 'bg-slate-800 text-amber-300 hover:bg-slate-700'}`}
-            data-testid="dark-mode-toggle"
-          >{dm ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}{dm ? t.light : t.dark}</button>
         </div>
       </div>
     </nav>
@@ -645,9 +651,9 @@ function App() {
 
   return (
     <div className={`min-h-screen transition-colors duration-300 ${darkMode ? 'bg-slate-950' : 'bg-gradient-to-b from-blue-50 to-white'}`} data-testid="app-container">
-      <HeroSection scrollTo={scrollTo} lang={lang} />
+      <HeroSection scrollTo={scrollTo} lang={lang} toggleLang={toggleLang} darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
       <AircraftStrip />
-      <StickyNav dm={darkMode} activeSection={activeSection} scrollTo={scrollTo} toggleDarkMode={toggleDarkMode} lang={lang} toggleLang={toggleLang} />
+      <StickyNav dm={darkMode} activeSection={activeSection} scrollTo={scrollTo} lang={lang} />
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className={`rounded-2xl p-6 print-note transition-colors duration-300 ${darkMode ? 'bg-slate-800/50 border border-slate-700 text-slate-300' : 'bg-gradient-to-r from-blue-50 to-red-50 border border-blue-200/50 text-slate-700'}`} data-testid="note-section">
           <p className="text-sm leading-relaxed">{t.noteText}</p>
