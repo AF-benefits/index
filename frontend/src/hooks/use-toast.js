@@ -1,5 +1,4 @@
 "use client";
-// Inspired by react-hot-toast library
 import * as React from "react"
 
 const TOAST_LIMIT = 1
@@ -37,56 +36,63 @@ const addToRemoveQueue = (toastId) => {
   toastTimeouts.set(toastId, timeout)
 }
 
+function handleAddToast(state, action) {
+  return {
+    ...state,
+    toasts: [action.toast, ...state.toasts].slice(0, TOAST_LIMIT),
+  };
+}
+
+function handleUpdateToast(state, action) {
+  return {
+    ...state,
+    toasts: state.toasts.map((t) =>
+      t.id === action.toast.id ? { ...t, ...action.toast } : t),
+  };
+}
+
+function handleDismissToast(state, action) {
+  const { toastId } = action
+
+  if (toastId) {
+    addToRemoveQueue(toastId)
+  } else {
+    state.toasts.forEach((t) => {
+      addToRemoveQueue(t.id)
+    })
+  }
+
+  return {
+    ...state,
+    toasts: state.toasts.map((t) =>
+      t.id === toastId || toastId === undefined
+        ? { ...t, open: false }
+        : t),
+  };
+}
+
+function handleRemoveToast(state, action) {
+  if (action.toastId === undefined) {
+    return { ...state, toasts: [] }
+  }
+  return {
+    ...state,
+    toasts: state.toasts.filter((t) => t.id !== action.toastId),
+  };
+}
+
 export const reducer = (state, action) => {
   switch (action.type) {
     case "ADD_TOAST":
-      return {
-        ...state,
-        toasts: [action.toast, ...state.toasts].slice(0, TOAST_LIMIT),
-      };
-
+      return handleAddToast(state, action);
     case "UPDATE_TOAST":
-      return {
-        ...state,
-        toasts: state.toasts.map((t) =>
-          t.id === action.toast.id ? { ...t, ...action.toast } : t),
-      };
-
-    case "DISMISS_TOAST": {
-      const { toastId } = action
-
-      // ! Side effects ! - This could be extracted into a dismissToast() action,
-      // but I'll keep it here for simplicity
-      if (toastId) {
-        addToRemoveQueue(toastId)
-      } else {
-        state.toasts.forEach((toast) => {
-          addToRemoveQueue(toast.id)
-        })
-      }
-
-      return {
-        ...state,
-        toasts: state.toasts.map((t) =>
-          t.id === toastId || toastId === undefined
-            ? {
-                ...t,
-                open: false,
-              }
-            : t),
-      };
-    }
+      return handleUpdateToast(state, action);
+    case "DISMISS_TOAST":
+      return handleDismissToast(state, action);
     case "REMOVE_TOAST":
-      if (action.toastId === undefined) {
-        return {
-          ...state,
-          toasts: [],
-        }
-      }
-      return {
-        ...state,
-        toasts: state.toasts.filter((t) => t.id !== action.toastId),
-      };
+      return handleRemoveToast(state, action);
+    default:
+      return state;
   }
 }
 
@@ -134,13 +140,16 @@ function toast({
 
 function useToast() {
   const [state, setState] = React.useState(memoryState)
+  const stateSetterRef = React.useRef(setState)
+  stateSetterRef.current = setState
 
   React.useEffect(() => {
-    listeners.push(setState)
+    const handler = (newState) => stateSetterRef.current(newState)
+    listeners.push(handler)
     return () => {
-      const index = listeners.indexOf(setState)
-      if (index > -1) {
-        listeners.splice(index, 1)
+      const idx = listeners.indexOf(handler)
+      if (idx > -1) {
+        listeners.splice(idx, 1)
       }
     };
   }, [])
