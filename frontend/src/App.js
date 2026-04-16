@@ -15,6 +15,9 @@ const IMG_B2 = "https://images.unsplash.com/photo-1511114130783-0662d162e457?cro
 const IMG_A10 = "https://images.unsplash.com/photo-1748529860555-cdaead1b82af?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTJ8MHwxfHNlYXJjaHwzfHxBLTEwJTIwVGh1bmRlcmJvbHQlMjBXYXJ0aG9nJTIwbWlsaXRhcnklMjBhaXJjcmFmdHxlbnwwfHx8fDE3NzYzNDQ2NjJ8MA&ixlib=rb-4.1.0&q=85";
 const IMG_F22 = "https://images.unsplash.com/photo-1691413067263-3f237f13ddcd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTF8MHwxfHNlYXJjaHwyfHxGLTIyJTIwUmFwdG9yJTIwZmlnaHRlciUyMGpldHxlbnwwfHx8fDE3NzYzNDQ2NjJ8MA&ixlib=rb-4.1.0&q=85";
 
+const IMG_CRUZ_1 = "https://customer-assets.emergentagent.com/job_af-benefits-hub/artifacts/c1gt7e87_IMG_8137.jpeg";
+const IMG_CRUZ_2 = "https://customer-assets.emergentagent.com/job_af-benefits-hub/artifacts/3yghyqid_IMG_8136.jpeg";
+
 const sectionStyles = [
   { bg: 'bg-gradient-to-br from-red-50 via-white to-blue-50', accent: 'from-red-500 to-red-600' },
   { bg: 'bg-gradient-to-br from-indigo-50 via-white to-purple-50', accent: 'from-indigo-500 to-violet-600' },
@@ -275,7 +278,11 @@ function HeroSection({ scrollTo }) {
           </div>
           <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl p-8 shadow-2xl" data-testid="recruiter-card">
             <h3 className="text-xl font-bold text-white mb-4">Contact Your Recruiter</h3>
-            <p className="text-slate-300 text-sm mb-6">Use this page during events, briefings, school visits, or follow-up conversations.</p>
+            <div className="grid grid-cols-2 gap-3 mb-6">
+              <div className="rounded-xl overflow-hidden h-40"><img src={IMG_CRUZ_2} alt="SrA Cruz Torres on aircraft" className="w-full h-full object-cover" /></div>
+              <div className="rounded-xl overflow-hidden h-40"><img src={IMG_CRUZ_1} alt="SrA Cruz Torres in the field" className="w-full h-full object-cover" /></div>
+            </div>
+            <p className="text-slate-300 text-sm mb-5">Use this page during events, briefings, school visits, or follow-up conversations.</p>
             <div className="grid sm:grid-cols-2 gap-4">
               <div className="bg-gradient-to-br from-red-500/20 to-red-600/10 border border-red-500/20 rounded-xl p-4"><p className="text-red-300 text-sm font-bold mb-2">Recruiter</p><p className="text-white font-medium">SrA Efrain Cruz</p></div>
               <div className="bg-gradient-to-br from-blue-500/20 to-blue-600/10 border border-blue-500/20 rounded-xl p-4"><p className="text-blue-300 text-sm font-bold mb-2">Email</p><a href="mailto:Efrain.cruz_torres@us.af.mil" className="text-white font-medium hover:text-amber-300 transition-colors text-sm break-all" data-testid="recruiter-email">Efrain.cruz_torres@us.af.mil</a></div>
