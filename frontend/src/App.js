@@ -382,12 +382,9 @@ const HeroSection = ({ scrollTo }) => (
 
 const AircraftStrip = () => (
   <div className="grid grid-cols-3 gap-0" data-testid="aircraft-strip">
-    {[{ src: IMG_B2, label: "B-2 Spirit", alt: "B-2 Spirit Stealth Bomber" }, { src: IMG_A10, label: "A-10 Thunderbolt II", alt: "A-10 Thunderbolt II Warthog" }, { src: IMG_F22, label: "F-22 Raptor", alt: "F-22 Raptor" }].map(ac => (
-      <div key={ac.label} className="h-48 overflow-hidden relative group">
+    {[{ src: IMG_B2, alt: "B-2 Spirit Stealth Bomber" }, { src: IMG_A10, alt: "A-10 Thunderbolt II Warthog" }, { src: IMG_F22, alt: "F-22 Raptor" }].map(ac => (
+      <div key={ac.alt} className="h-48 overflow-hidden relative group">
         <img src={ac.src} alt={ac.alt} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-        <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-3">
-          <p className="text-white text-sm font-bold">{ac.label}</p>
-        </div>
       </div>
     ))}
   </div>
