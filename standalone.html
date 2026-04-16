@@ -6,29 +6,16 @@
   <title>Air Force MATTERSSS | Full Benefits Resource Hub</title>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { theme: { extend: {} } }
-  </script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
   <style>
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{font-family:'IBM Plex Sans',sans-serif;margin:0}
-    h1,h2,h3,h4,h5,h6{font-family:'Outfit',sans-serif}
-    .font-mono{font-family:'JetBrains Mono',monospace}
-    .scrollbar-hide::-webkit-scrollbar{display:none}
-    .scrollbar-hide{-ms-overflow-style:none;scrollbar-width:none}
-    @keyframes fadeIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
-    .animate-fadeIn{animation:fadeIn .25s ease-out forwards}
-    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-    .animate-float{animation:float 4s ease-in-out infinite}
-    ::selection{background-color:#BF0A30;color:white}
-    ::-webkit-scrollbar{width:8px}
-    ::-webkit-scrollbar-track{background:#f1f5f9}
-    ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#BF0A30,#002868);border-radius:4px}
-    details summary::-webkit-details-marker{display:none}
-    details summary{list-style:none;cursor:pointer}
-    details[open] .chevron{transform:rotate(180deg)}
-    .dark-mode ::-webkit-scrollbar-track{background:#0f172a}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:'IBM Plex Sans',sans-serif;margin:0}h1,h2,h3,h4,h5,h6{font-family:'Outfit',sans-serif}.font-mono{font-family:'JetBrains Mono',monospace}.scrollbar-hide::-webkit-scrollbar{display:none}.scrollbar-hide{-ms-overflow-style:none;scrollbar-width:none}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}.animate-fadeIn{animation:fadeIn .25s ease-out forwards}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}.animate-float{animation:float 4s ease-in-out infinite}
+    ::selection{background-color:#BF0A30;color:white}::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:#f1f5f9}::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#BF0A30,#002868);border-radius:4px}
+    details summary::-webkit-details-marker{display:none}details summary{list-style:none;cursor:pointer}details[open] .chevron{transform:rotate(180deg)}
+    .chip{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:9999px;font-size:.875rem;font-weight:600;white-space:nowrap;transition:all .2s;text-decoration:none}.chip-inactive{background:#f1f5f9;color:#334155}.chip-inactive:hover{background:#e2e8f0}
+    .res-link{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;color:white;font-size:.875rem;font-weight:600;border-radius:9999px;text-decoration:none;transition:all .2s}.res-link:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(0,0,0,.15)}
+    .dark-mode{background:#020617!important}.dark-mode .benefit-section{background:linear-gradient(135deg,rgba(15,23,42,.95),rgba(15,23,42,1))!important}.dark-mode .accordion-wrap{background:rgba(255,255,255,.05)!important;border-color:rgba(255,255,255,.1)!important}.dark-mode h2,.dark-mode h4{color:#f1f5f9!important}.dark-mode .text-slate-500,.dark-mode .text-slate-600{color:#94a3b8!important}.dark-mode .note-box{background:rgba(30,41,59,.5)!important;border-color:rgba(51,65,85,1)!important;color:#cbd5e1!important}.dark-mode .search-input{background:#1e293b!important;border-color:#334155!important;color:#f1f5f9!important}.dark-mode .search-input::placeholder{color:#64748b!important}.dark-mode #sticky-nav{background:rgba(15,23,42,.95)!important;border-color:#334155!important}.dark-mode .chip-inactive{background:#1e293b!important;color:#cbd5e1!important}.dark-mode .videos-section{background:#0f172a!important}.dark-mode .videos-section .vid-card{background:#1e293b!important;border:1px solid #334155}.dark-mode .videos-section h3{color:#f1f5f9!important}.dark-mode .benefit-item{border-color:rgba(51,65,85,.5)!important}.dark-mode .qr-section{background:linear-gradient(135deg,rgba(15,23,42,.95),rgba(15,23,42,1))!important}.dark-mode .qr-card{background:#1e293b!important;border-color:#334155!important}.dark-mode .qr-card p{color:#f1f5f9!important}
   </style>
 </head>
 <body class="min-h-screen bg-gradient-to-b from-blue-50 to-white" id="body">
@@ -38,29 +25,29 @@
   <div class="absolute inset-0 bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1691413067263-3f237f13ddcd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTF8MHwxfHNlYXJjaHwyfHxGLTIyJTIwUmFwdG9yJTIwZmlnaHRlciUyMGpldHxlbnwwfHx8fDE3NzYzNDQ2NjJ8MA&ixlib=rb-4.1.0&q=85')"></div>
   <div class="absolute inset-0 bg-gradient-to-br from-blue-950/80 via-slate-900/70 to-red-950/60"></div>
   <div class="absolute bottom-0 left-0 right-0 h-1.5" style="background:linear-gradient(90deg,#BF0A30 0%,#BF0A30 33%,#FFF 33%,#FFF 66%,#002868 66%,#002868 100%)"></div>
+  <!-- Top bar -->
+  <div class="absolute top-0 left-0 right-0 z-20"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-end gap-3">
+    <button onclick="toggleLang()" id="lang-btn" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold bg-white/15 backdrop-blur border border-white/20 text-white hover:bg-white/25 transition-all">Espanol</button>
+    <button onclick="toggleDark()" id="dark-btn" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold bg-white/15 backdrop-blur border border-white/20 text-white hover:bg-white/25 transition-all">Dark</button>
+  </div></div>
   <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
     <div class="grid lg:grid-cols-2 gap-12 items-center">
       <div>
-        <div class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-amber-400/40 bg-amber-500/15 text-amber-300 text-sm font-bold mb-6 animate-float">&#9992; Full MATTERSSS Resource Hub</div>
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">Air Force Benefits<br><span class="bg-gradient-to-r from-red-400 via-white to-blue-400 bg-clip-text text-transparent">Official Links</span></h1>
-        <p class="text-slate-300 text-lg mt-6 max-w-xl leading-relaxed">Where a benefit really needs follow-up or requirement info, there are direct official links built in.</p>
+        <div class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-amber-400/40 bg-amber-500/15 text-amber-300 text-sm font-bold mb-6 animate-float" id="hero-eyebrow">Full MATTERSSS Resource Hub</div>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight"><span id="hero-t1">Air Force Benefits</span><br><span class="bg-gradient-to-r from-red-400 via-white to-blue-400 bg-clip-text text-transparent" id="hero-t2">Official Links</span></h1>
+        <p class="text-slate-300 text-lg mt-6 max-w-xl leading-relaxed" id="hero-desc">Where a benefit really needs follow-up or requirement info, there are direct official links built in.</p>
         <div class="flex flex-wrap gap-4 mt-8">
-          <a href="#money" class="inline-flex items-center gap-2 px-7 py-3.5 bg-gradient-to-r from-red-600 to-red-500 text-white font-bold rounded-full hover:shadow-xl hover:-translate-y-0.5 transition-all">Start Exploring</a>
-          <a href="#calculator" class="inline-flex items-center gap-2 px-7 py-3.5 bg-white/10 backdrop-blur border border-white/25 text-white font-bold rounded-full hover:bg-white/20 transition-all">&#128218; Pay Calculator</a>
+          <a href="#money" class="inline-flex items-center gap-2 px-7 py-3.5 bg-gradient-to-r from-red-600 to-red-500 text-white font-bold rounded-full hover:shadow-xl hover:-translate-y-0.5 transition-all" id="btn-explore">Start Exploring</a>
+          <a href="#calculator" class="inline-flex items-center gap-2 px-7 py-3.5 bg-white/10 backdrop-blur border border-white/25 text-white font-bold rounded-full hover:bg-white/20 transition-all" id="btn-calc">Pay Calculator</a>
         </div>
       </div>
       <div class="bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl p-8 shadow-2xl">
-        <h3 class="text-xl font-bold text-white mb-4">Contact Your Recruiter</h3>
-        <p class="text-slate-300 text-sm mb-6">Use this page during events, briefings, school visits, or follow-up conversations.</p>
+        <h3 class="text-xl font-bold text-white mb-4" id="contact-title">Contact Your Recruiter</h3>
+        <div class="flex justify-center mb-6"><div class="bg-white rounded-xl p-3" id="contact-qr"></div></div>
+        <p class="text-slate-400 text-xs text-center mb-5" id="scan-label">Scan to contact</p>
         <div class="grid sm:grid-cols-2 gap-4">
-          <div class="bg-gradient-to-br from-red-500/20 to-red-600/10 border border-red-500/20 rounded-xl p-4">
-            <p class="text-red-300 text-sm font-bold mb-2">Recruiter</p>
-            <p class="text-white font-medium">SrA Efrain Cruz</p>
-          </div>
-          <div class="bg-gradient-to-br from-blue-500/20 to-blue-600/10 border border-blue-500/20 rounded-xl p-4">
-            <p class="text-blue-300 text-sm font-bold mb-2">Email</p>
-            <a href="mailto:Efrain.cruz_torres@us.af.mil" class="text-white font-medium hover:text-amber-300 transition-colors text-sm break-all">Efrain.cruz_torres@us.af.mil</a>
-          </div>
+          <div class="bg-gradient-to-br from-red-500/20 to-red-600/10 border border-red-500/20 rounded-xl p-4"><p class="text-red-300 text-sm font-bold mb-2" id="lbl-recruiter">Recruiter</p><p class="text-white font-medium">SrA Efrain Cruz</p></div>
+          <div class="bg-gradient-to-br from-blue-500/20 to-blue-600/10 border border-blue-500/20 rounded-xl p-4"><p class="text-blue-300 text-sm font-bold mb-2" id="lbl-email">Email</p><a href="mailto:Efrain.cruz_torres@us.af.mil" class="text-white font-medium hover:text-amber-300 transition-colors text-sm break-all">Efrain.cruz_torres@us.af.mil</a></div>
         </div>
       </div>
     </div>
@@ -76,121 +63,18 @@
 
 <!-- STICKY NAV -->
 <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-lg border-b border-slate-200 shadow-sm" id="sticky-nav">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center gap-2 py-3 overflow-x-auto scrollbar-hide">
-      <a href="#money" class="chip bg-gradient-to-r from-red-500 to-red-600 text-white shadow-md">$ Money</a>
-      <a href="#advancement" class="chip">Advancement</a>
-      <a href="#travel" class="chip">Travel</a>
-      <a href="#training" class="chip">Training</a>
-      <a href="#education" class="chip">Education</a>
-      <a href="#recreation" class="chip">Recreation</a>
-      <a href="#satisfaction" class="chip">Satisfaction</a>
-      <a href="#security" class="chip">Security</a>
-      <a href="#support" class="chip">Support</a>
-      <a href="#calculator" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap bg-gradient-to-r from-slate-800 to-slate-900 text-white hover:shadow-md transition-all">Calculator</a>
-      <button onclick="toggleDark()" id="dark-btn" class="ml-auto inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap bg-slate-800 text-amber-300 hover:bg-slate-700 transition-all">&#127769; Dark</button>
-    </div>
-  </div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="flex items-center gap-2 py-3 overflow-x-auto scrollbar-hide" id="nav-chips"></div></div>
 </nav>
-<style>
-  .chip{display:inline-flex;align-items:center;gap:0.5rem;padding:0.5rem 1rem;border-radius:9999px;font-size:0.875rem;font-weight:600;white-space:nowrap;transition:all .2s;background:#f1f5f9;color:#334155;text-decoration:none}
-  .chip:hover{background:#e2e8f0}
-</style>
-
-<!-- NOTE -->
-<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-  <div class="bg-gradient-to-r from-blue-50 to-red-50 border border-blue-200/50 rounded-2xl p-6 text-slate-700 note-box">
-    <p class="text-sm leading-relaxed">Some items on your chart are broad quality-of-life or culture benefits, so those sections are explained in plain language and linked only where an official info page really helps. Component-specific items such as TRICARE Reserve Select, drill pay, and some dental options may depend on whether the person is Active Duty, Guard, or Reserve.</p>
-  </div>
-</div>
 
 <!-- SEARCH -->
-<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-6">
-  <div class="relative">
-    <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-    <input type="text" id="search-input" oninput="filterBenefits(this.value)" placeholder="Search benefits... (e.g. TRICARE, GI Bill, BAH, tuition)" class="search-input w-full pl-12 pr-10 py-3.5 rounded-xl bg-white border border-slate-200 shadow-sm text-slate-800 placeholder:text-slate-400 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all focus:outline-none">
-  </div>
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+  <div class="bg-gradient-to-r from-blue-50 to-red-50 border border-blue-200/50 rounded-2xl p-6 text-slate-700 note-box mb-6"><p class="text-sm leading-relaxed" id="note-text"></p></div>
+  <div class="relative"><svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg><input type="text" id="search-input" oninput="filterBenefits(this.value)" class="search-input w-full pl-12 pr-10 py-3.5 rounded-xl bg-white border border-slate-200 shadow-sm text-slate-800 placeholder:text-slate-400 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all focus:outline-none"></div>
   <p id="search-count" class="mt-3 text-sm text-slate-500 hidden"></p>
 </div>
 
-<!-- SECTIONS -->
-<div id="sections-container">
-
-<!-- MONEY -->
-<section id="money" class="py-16 scroll-mt-20 bg-gradient-to-br from-red-50 via-white to-blue-50 benefit-section" data-category="money">
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center gap-4 mb-8">
-      <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-red-500 to-red-600 flex items-center justify-center shadow-lg"><span class="text-white text-2xl font-bold">$</span></div>
-      <div><h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Money</h2><p class="mt-1 text-slate-500">Monthly income, pay growth, and membership perks.</p></div>
-    </div>
-    <div class="bg-white/70 backdrop-blur-sm rounded-2xl shadow-sm border border-white/80 overflow-hidden px-4 accordion-wrap">
-      <details open class="benefit-item border-b border-slate-200/80" data-search="monthly income base pay bah bas drill pay basic allowance housing subsistence">
-        <summary class="w-full py-5 px-2 flex items-center justify-between"><div class="flex-1 pr-4"><h4 class="font-semibold text-lg text-slate-900">Monthly Income</h4><p class="text-sm mt-1 text-slate-500">Base pay, BAH, BAS, and drill pay from your chart.</p></div><div class="w-8 h-8 rounded-full bg-gradient-to-br from-red-500 to-red-600 flex items-center justify-center transition-transform chevron"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></div></summary>
-        <div class="pb-6 px-2 animate-fadeIn">
-          <p class="mb-4 text-slate-600">This is the "what do I actually make?" section. It combines core pay with tax-advantaged allowances and, for some components, drill income.</p>
-          <ul class="space-y-2 mb-5"><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Base Pay</li><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Basic Allowance for Housing (BAH)</li><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Basic Allowance for Subsistence (BAS)</li><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Drill Pay</li></ul>
-          <div class="flex flex-wrap gap-2"><a href="https://www.airforce.com/pay-and-benefits/air-force-benefits" target="_blank" class="res-link from-red-500 to-red-600">Air Force pay and benefits &#8599;</a><a href="https://www.airforce.com/pay-and-benefits/pay-calculator" target="_blank" class="res-link from-red-500 to-red-600">Pay calculator &#8599;</a><a href="https://www.airforce.com/pay-and-benefits/air-national-guard-benefits" target="_blank" class="res-link from-red-500 to-red-600">Guard and Reserve pay info &#8599;</a></div>
-        </div>
-      </details>
-      <details class="benefit-item border-b border-slate-200/80" data-search="pay increases annual cost living promotion time service increase">
-        <summary class="w-full py-5 px-2 flex items-center justify-between"><div class="flex-1 pr-4"><h4 class="font-semibold text-lg text-slate-900">Pay Increases</h4><p class="text-sm mt-1 text-slate-500">Annual increases, promotion increases, and time in service growth.</p></div><div class="w-8 h-8 rounded-full bg-gradient-to-br from-red-500 to-red-600 flex items-center justify-center transition-transform chevron"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></div></summary>
-        <div class="pb-6 px-2 animate-fadeIn">
-          <p class="mb-4 text-slate-600">Air Force compensation grows in multiple ways over time.</p>
-          <ul class="space-y-2 mb-5"><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Annual Cost of Living Increase</li><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Promotion Increase</li><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Time in Service Increase</li></ul>
-          <div class="flex flex-wrap gap-2"><a href="https://www.airforce.com/pay-and-benefits/air-force-benefits" target="_blank" class="res-link from-red-500 to-red-600">Current enlisted pay &#8599;</a><a href="https://www.airforce.com/pay-and-benefits/pay-calculator" target="_blank" class="res-link from-red-500 to-red-600">Estimate earnings &#8599;</a></div>
-        </div>
-      </details>
-      <details class="benefit-item border-b border-slate-200/80" data-search="membership perks va home loans exchange commissary discounts clothing allowance">
-        <summary class="w-full py-5 px-2 flex items-center justify-between"><div class="flex-1 pr-4"><h4 class="font-semibold text-lg text-slate-900">Membership Perks</h4><p class="text-sm mt-1 text-slate-500">Home loans, exchange, commissary, discounts, and clothing-related value.</p></div><div class="w-8 h-8 rounded-full bg-gradient-to-br from-red-500 to-red-600 flex items-center justify-center transition-transform chevron"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></div></summary>
-        <div class="pb-6 px-2 animate-fadeIn">
-          <ul class="space-y-2 mb-5"><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>VA Home Loans</li><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Base Exchange</li><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Commissary</li><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Civilian Business Discounts</li><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Clothing Allowance</li></ul>
-          <div class="flex flex-wrap gap-2"><a href="https://www.va.gov/housing-assistance/home-loans/" target="_blank" class="res-link from-red-500 to-red-600">VA home loans &#8599;</a><a href="https://www.shopmyexchange.com/" target="_blank" class="res-link from-red-500 to-red-600">Exchange shopping &#8599;</a><a href="https://corp.commissaries.com/" target="_blank" class="res-link from-red-500 to-red-600">Commissary &#8599;</a></div>
-        </div>
-      </details>
-    </div>
-  </div>
-</section>
-
-<!-- ADVANCEMENT -->
-<section id="advancement" class="py-16 scroll-mt-20 bg-gradient-to-br from-indigo-50 via-white to-purple-50 benefit-section" data-category="advancement">
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center gap-4 mb-8"><div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg"><span class="text-white text-2xl font-bold">&#8593;</span></div><div><h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Advancement</h2><p class="mt-1 text-slate-500">Promotion tiers, scholarships, and enlisted commissioning paths.</p></div></div>
-    <div class="bg-white/70 backdrop-blur-sm rounded-2xl shadow-sm border border-white/80 overflow-hidden px-4 accordion-wrap">
-      <details open class="benefit-item border-b border-slate-200/80" data-search="promotions airman nco snco tier"><summary class="w-full py-5 px-2 flex items-center justify-between"><div class="flex-1 pr-4"><h4 class="font-semibold text-lg text-slate-900">Promotions</h4><p class="text-sm mt-1 text-slate-500">Airman, NCO, and SNCO growth stages.</p></div><div class="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center transition-transform chevron"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></div></summary><div class="pb-6 px-2 animate-fadeIn"><ul class="space-y-2 mb-5"><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Airman Tier</li><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Non Commissioned Officer (NCO) Tier</li><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Senior Non Commissioned Officer (SNCO) Tier</li></ul><div class="flex flex-wrap gap-2"><a href="https://www.airforce.com/how-to-join/process/enlisted" target="_blank" class="res-link from-indigo-500 to-violet-600">Enlisted path &#8599;</a><a href="https://www.airforce.com/careers" target="_blank" class="res-link from-indigo-500 to-violet-600">Career options &#8599;</a></div></div></details>
-      <details class="benefit-item border-b border-slate-200/80" data-search="scholarships lead soar necp emdp2 development programs"><summary class="w-full py-5 px-2 flex items-center justify-between"><div class="flex-1 pr-4"><h4 class="font-semibold text-lg text-slate-900">Scholarships and Development Programs</h4><p class="text-sm mt-1 text-slate-500">LEAD, SOAR, NECP, and EMDP2.</p></div><div class="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center transition-transform chevron"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></div></summary><div class="pb-6 px-2 animate-fadeIn"><ul class="space-y-2 mb-5"><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Leaders Encouraging Airmen Development (LEAD)</li><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Scholarships for Outstanding Airmen to ROTC (SOAR)</li><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Nurse Enlisted Commissioning Program (NECP)</li><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Enlisted to Medical Degree Preparatory Program (EMDP2)</li></ul><div class="flex flex-wrap gap-2"><a href="https://www.airuniversity.af.edu/Holm-Center/AFROTC/" target="_blank" class="res-link from-indigo-500 to-violet-600">AFROTC information &#8599;</a><a href="https://www.academyadmissions.com/" target="_blank" class="res-link from-indigo-500 to-violet-600">Air Force Academy &#8599;</a></div></div></details>
-      <details class="benefit-item border-b border-slate-200/80" data-search="enlisted commissioning programs officer"><summary class="w-full py-5 px-2 flex items-center justify-between"><div class="flex-1 pr-4"><h4 class="font-semibold text-lg text-slate-900">Enlisted Commissioning Programs</h4><p class="text-sm mt-1 text-slate-500">Routes from enlisted service toward an officer future.</p></div><div class="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center transition-transform chevron"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></div></summary><div class="pb-6 px-2 animate-fadeIn"><p class="mb-4 text-slate-600">Enlisted service can become a launch point into officer opportunities.</p><div class="flex flex-wrap gap-2"><a href="https://www.airforce.com/how-to-join/process/officer" target="_blank" class="res-link from-indigo-500 to-violet-600">Officer path &#8599;</a><a href="https://www.airforce.com/how-to-join/process/enlisted" target="_blank" class="res-link from-indigo-500 to-violet-600">Enlisted overview &#8599;</a></div></div></details>
-    </div>
-  </div>
-</section>
-
-<!-- TRAVEL -->
-<section id="travel" class="py-16 scroll-mt-20 bg-gradient-to-br from-sky-50 via-white to-cyan-50 benefit-section" data-category="travel">
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center gap-4 mb-8"><div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center shadow-lg"><span class="text-white text-2xl font-bold">&#127758;</span></div><div><h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Travel</h2><p class="mt-1 text-slate-500">PCS, TDY, travel expenses, and Space-A opportunities.</p></div></div>
-    <div class="bg-white/70 backdrop-blur-sm rounded-2xl shadow-sm border border-white/80 overflow-hidden px-4 accordion-wrap">
-      <details open class="benefit-item border-b border-slate-200/80" data-search="pcs permanent change station bases overseas relocation"><summary class="w-full py-5 px-2 flex items-center justify-between"><div class="flex-1 pr-4"><h4 class="font-semibold text-lg text-slate-900">Permanent Change of Station</h4><p class="text-sm mt-1 text-slate-500">Bases in the U.S. and overseas plus relocation support.</p></div><div class="w-8 h-8 rounded-full bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center transition-transform chevron"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></div></summary><div class="pb-6 px-2 animate-fadeIn"><ul class="space-y-2 mb-5"><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Permanent Change of Duty Station</li><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Bases in the U.S. and Overseas</li><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Authorized Relocation Expenses Paid by the USAF</li></ul><div class="flex flex-wrap gap-2"><a href="https://www.militaryonesource.mil/moving-pcs/" target="_blank" class="res-link from-sky-500 to-blue-600">PCS and moving help &#8599;</a><a href="https://www.airforce.com/lifestyle" target="_blank" class="res-link from-sky-500 to-blue-600">Air Force lifestyle &#8599;</a></div></div></details>
-      <details class="benefit-item border-b border-slate-200/80" data-search="tdy temporary duty work travel expenses"><summary class="w-full py-5 px-2 flex items-center justify-between"><div class="flex-1 pr-4"><h4 class="font-semibold text-lg text-slate-900">Temporary Duty and Work Travel</h4><p class="text-sm mt-1 text-slate-500">TDY, travel expenses, and working outside the office.</p></div><div class="w-8 h-8 rounded-full bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center transition-transform chevron"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></div></summary><div class="pb-6 px-2 animate-fadeIn"><ul class="space-y-2 mb-5"><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Temporary Duty (TDY)</li><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Authorized Travel Expenses Paid by AF</li><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Opportunity to Work and Learn Outside the Office</li></ul><div class="flex flex-wrap gap-2"><a href="https://www.airforce.com/lifestyle" target="_blank" class="res-link from-sky-500 to-blue-600">Travel and lifestyle &#8599;</a></div></div></details>
-      <details class="benefit-item border-b border-slate-200/80" data-search="space available travel free low cost flights"><summary class="w-full py-5 px-2 flex items-center justify-between"><div class="flex-1 pr-4"><h4 class="font-semibold text-lg text-slate-900">Space Available Travel</h4><p class="text-sm mt-1 text-slate-500">Low-cost flights and travel flexibility perks.</p></div><div class="w-8 h-8 rounded-full bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center transition-transform chevron"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></div></summary><div class="pb-6 px-2 animate-fadeIn"><ul class="space-y-2 mb-5"><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Space Available Travel</li><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Free-to-Low Cost Flights on AF Aircraft</li></ul><div class="flex flex-wrap gap-2"><a href="https://www.amc.af.mil/AMC-Travel-Site/" target="_blank" class="res-link from-sky-500 to-blue-600">AMC travel site &#8599;</a></div></div></details>
-    </div>
-  </div>
-</section>
-
-<!-- Remaining sections abbreviated for token limit - same pattern continues for Training, Education, Recreation, Satisfaction, Security, Support -->
-<!-- Full content available in the live React app -->
-
-<!-- TRAINING -->
-<section id="training" class="py-16 scroll-mt-20 bg-gradient-to-br from-rose-50 via-white to-pink-50 benefit-section" data-category="training"><div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8"><div class="flex items-center gap-4 mb-8"><div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-rose-500 to-pink-600 flex items-center justify-center shadow-lg"><span class="text-white text-2xl font-bold">&#127894;</span></div><div><h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Training</h2><p class="mt-1 text-slate-500">Basic Military Training, technical training, and upgrade training.</p></div></div><div class="bg-white/70 backdrop-blur-sm rounded-2xl shadow-sm border border-white/80 overflow-hidden px-4 accordion-wrap"><details open class="benefit-item border-b border-slate-200/80" data-search="bmt basic military training discipline confidence college credit"><summary class="w-full py-5 px-2 flex items-center justify-between"><div class="flex-1 pr-4"><h4 class="font-semibold text-lg text-slate-900">Basic Military Training</h4><p class="text-sm mt-1 text-slate-500">Foundation, discipline, confidence, and college credit value.</p></div><div class="w-8 h-8 rounded-full bg-gradient-to-br from-rose-500 to-pink-600 flex items-center justify-center transition-transform chevron"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></div></summary><div class="pb-6 px-2 animate-fadeIn"><ul class="space-y-2 mb-5"><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Earn 4 Semester Hours toward an AAS Degree</li><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Provides Foundation for AF</li><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Instills Independence, Discipline, and Confidence</li></ul><div class="flex flex-wrap gap-2"><a href="https://www.airforce.com/training/military-training/bmt/overview" target="_blank" class="res-link from-rose-500 to-pink-600">BMT overview &#8599;</a><a href="https://www.airforce.com/training/military-training/bmt/preparation" target="_blank" class="res-link from-rose-500 to-pink-600">BMT preparation &#8599;</a></div></div></details><details class="benefit-item border-b border-slate-200/80" data-search="technical training career field vo-tech college credits 120 career options"><summary class="w-full py-5 px-2 flex items-center justify-between"><div class="flex-1 pr-4"><h4 class="font-semibold text-lg text-slate-900">Technical Training</h4><p class="text-sm mt-1 text-slate-500">Career-field instruction and transferable skill development.</p></div><div class="w-8 h-8 rounded-full bg-gradient-to-br from-rose-500 to-pink-600 flex items-center justify-center transition-transform chevron"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></div></summary><div class="pb-6 px-2 animate-fadeIn"><ul class="space-y-2 mb-5"><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Similar to Vo-Tech schools but FREE</li><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Applicable College Credits</li><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Offers over 120+ Career Options</li></ul><div class="flex flex-wrap gap-2"><a href="https://www.airforce.com/training" target="_blank" class="res-link from-rose-500 to-pink-600">Training overview &#8599;</a><a href="https://www.airforce.com/careers" target="_blank" class="res-link from-rose-500 to-pink-600">Career fields &#8599;</a></div></div></details><details class="benefit-item border-b border-slate-200/80" data-search="upgrade training ojt career requirements funded"><summary class="w-full py-5 px-2 flex items-center justify-between"><div class="flex-1 pr-4"><h4 class="font-semibold text-lg text-slate-900">Upgrade Training</h4><p class="text-sm mt-1 text-slate-500">OJT, career requirements, and continued growth.</p></div><div class="w-8 h-8 rounded-full bg-gradient-to-br from-rose-500 to-pink-600 flex items-center justify-center transition-transform chevron"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></div></summary><div class="pb-6 px-2 animate-fadeIn"><ul class="space-y-2 mb-5"><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>OJT available in all Careers</li><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>All Career Requirements Funded by AF</li></ul><div class="flex flex-wrap gap-2"><a href="https://www.airforce.com/training" target="_blank" class="res-link from-rose-500 to-pink-600">Training path &#8599;</a></div></div></details></div></div></section>
-
-<!-- EDUCATION -->
-<section id="education" class="py-16 scroll-mt-20 bg-gradient-to-br from-fuchsia-50 via-white to-violet-50 benefit-section" data-category="education"><div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8"><div class="flex items-center gap-4 mb-8"><div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-fuchsia-500 to-purple-600 flex items-center justify-center shadow-lg"><span class="text-white text-2xl font-bold">&#127891;</span></div><div><h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Education</h2><p class="mt-1 text-slate-500">Air University, tuition assistance, GI Bill, and AF COOL.</p></div></div><div class="bg-white/70 backdrop-blur-sm rounded-2xl shadow-sm border border-white/80 overflow-hidden px-4 accordion-wrap"><details open class="benefit-item border-b border-slate-200/80" data-search="air university ccaf community college accredited associate degree"><summary class="w-full py-5 px-2 flex items-center justify-between"><div class="flex-1 pr-4"><h4 class="font-semibold text-lg text-slate-900">Air University and CCAF</h4><p class="text-sm mt-1 text-slate-500">Academic structure, CCAF, and college foundation.</p></div><div class="w-8 h-8 rounded-full bg-gradient-to-br from-fuchsia-500 to-purple-600 flex items-center justify-center transition-transform chevron"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></div></summary><div class="pb-6 px-2 animate-fadeIn"><ul class="space-y-2 mb-5"><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Air University</li><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Community College of the Air Force (CCAF)</li><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Accredited by the Southern Association of Colleges & Schools</li><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Most careers award Associate of Applied Science Degree</li></ul><div class="flex flex-wrap gap-2"><a href="https://www.airuniversity.af.edu/" target="_blank" class="res-link from-fuchsia-500 to-purple-600">Air University &#8599;</a><a href="https://www.airuniversity.af.edu/Barnes/CCAF/" target="_blank" class="res-link from-fuchsia-500 to-purple-600">CCAF overview &#8599;</a></div></div></details><details class="benefit-item border-b border-slate-200/80" data-search="tuition assistance 4500 annual"><summary class="w-full py-5 px-2 flex items-center justify-between"><div class="flex-1 pr-4"><h4 class="font-semibold text-lg text-slate-900">Tuition Assistance Program</h4><p class="text-sm mt-1 text-slate-500">Annual tuition support while serving.</p></div><div class="w-8 h-8 rounded-full bg-gradient-to-br from-fuchsia-500 to-purple-600 flex items-center justify-center transition-transform chevron"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></div></summary><div class="pb-6 px-2 animate-fadeIn"><ul class="space-y-2 mb-5"><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Annual Tuition Assistance of max $4500 (ADAF/Reserve)</li><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>ANG State determines Tuition</li></ul><div class="flex flex-wrap gap-2"><a href="https://myairforcebenefits.us.af.mil/Benefit-Library/Federal-Benefits/Military-Tuition-Assistance-%28MilTA%29" target="_blank" class="res-link from-fuchsia-500 to-purple-600">Military Tuition Assistance &#8599;</a></div></div></details><details class="benefit-item border-b border-slate-200/80" data-search="gi bill post 911 mgib montgomery education housing books transfer"><summary class="w-full py-5 px-2 flex items-center justify-between"><div class="flex-1 pr-4"><h4 class="font-semibold text-lg text-slate-900">Post 9/11 GI Bill</h4><p class="text-sm mt-1 text-slate-500">Education, housing, books, and possible transferability.</p></div><div class="w-8 h-8 rounded-full bg-gradient-to-br from-fuchsia-500 to-purple-600 flex items-center justify-center transition-transform chevron"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></div></summary><div class="pb-6 px-2 animate-fadeIn"><ul class="space-y-2 mb-5"><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Post 9/11 GI Bill Chapter 33</li><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>36 mos of financial assistance</li><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Monthly Housing Allowance</li><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>May be transferred to spouse and child(ren)</li></ul><div class="flex flex-wrap gap-2"><a href="https://www.va.gov/education/about-gi-bill-benefits/post-9-11/" target="_blank" class="res-link from-fuchsia-500 to-purple-600">Post 9/11 GI Bill &#8599;</a><a href="https://www.va.gov/education/eligibility/" target="_blank" class="res-link from-fuchsia-500 to-purple-600">GI Bill eligibility &#8599;</a></div></div></details><details class="benefit-item border-b border-slate-200/80" data-search="af cool certifications credentialing 4500"><summary class="w-full py-5 px-2 flex items-center justify-between"><div class="flex-1 pr-4"><h4 class="font-semibold text-lg text-slate-900">AF COOL Program</h4><p class="text-sm mt-1 text-slate-500">Certifications and credentialing support.</p></div><div class="w-8 h-8 rounded-full bg-gradient-to-br from-fuchsia-500 to-purple-600 flex items-center justify-center transition-transform chevron"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></div></summary><div class="pb-6 px-2 animate-fadeIn"><ul class="space-y-2 mb-5"><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>AF COOL program</li><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Unlimited Certifications up to $4,500</li></ul><div class="flex flex-wrap gap-2"><a href="https://afvec.us.af.mil/afvec/af-cool/resources" target="_blank" class="res-link from-fuchsia-500 to-purple-600">AF COOL resources &#8599;</a></div></div></details></div></div></section>
-
-<!-- SECURITY -->
-<section id="security" class="py-16 scroll-mt-20 bg-gradient-to-br from-cyan-50 via-white to-blue-50 benefit-section" data-category="security"><div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8"><div class="flex items-center gap-4 mb-8"><div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center shadow-lg"><span class="text-white text-2xl font-bold">&#128737;</span></div><div><h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Security</h2><p class="mt-1 text-slate-500">Job stability, health care, dental, post-service, and hometown service.</p></div></div><div class="bg-white/70 backdrop-blur-sm rounded-2xl shadow-sm border border-white/80 overflow-hidden px-4 accordion-wrap"><details open class="benefit-item border-b border-slate-200/80" data-search="tricare prime reserve select health care"><summary class="w-full py-5 px-2 flex items-center justify-between"><div class="flex-1 pr-4"><h4 class="font-semibold text-lg text-slate-900">Health Care</h4><p class="text-sm mt-1 text-slate-500">TRICARE Prime and TRICARE Reserve Select.</p></div><div class="w-8 h-8 rounded-full bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center transition-transform chevron"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></div></summary><div class="pb-6 px-2 animate-fadeIn"><ul class="space-y-2 mb-5"><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>TRICARE Prime</li><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>TRICARE Reserve Select</li></ul><div class="flex flex-wrap gap-2"><a href="https://tricare.mil/" target="_blank" class="res-link from-cyan-500 to-blue-600">TRICARE home &#8599;</a><a href="https://tricare.mil/TRS" target="_blank" class="res-link from-cyan-500 to-blue-600">TRICARE Reserve Select &#8599;</a></div></div></details><details class="benefit-item border-b border-slate-200/80" data-search="blended retirement skillbridge boots business post service"><summary class="w-full py-5 px-2 flex items-center justify-between"><div class="flex-1 pr-4"><h4 class="font-semibold text-lg text-slate-900">Post Service Benefits</h4><p class="text-sm mt-1 text-slate-500">Retirement systems and transition tools.</p></div><div class="w-8 h-8 rounded-full bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center transition-transform chevron"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></div></summary><div class="pb-6 px-2 animate-fadeIn"><ul class="space-y-2 mb-5"><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Blended Retirement System</li><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Boots to Business</li><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>DOD SkillBridge program</li></ul><div class="flex flex-wrap gap-2"><a href="https://militarypay.defense.gov/BlendedRetirement/" target="_blank" class="res-link from-cyan-500 to-blue-600">Blended Retirement &#8599;</a><a href="https://skillbridge.osd.mil/" target="_blank" class="res-link from-cyan-500 to-blue-600">SkillBridge &#8599;</a></div></div></details></div></div></section>
-
-<!-- SUPPORT -->
-<section id="support" class="py-16 scroll-mt-20 bg-gradient-to-br from-emerald-50 via-white to-lime-50 benefit-section" data-category="support"><div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8"><div class="flex items-center gap-4 mb-8"><div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500 to-green-600 flex items-center justify-center shadow-lg"><span class="text-white text-2xl font-bold">&#128101;</span></div><div><h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Support</h2><p class="mt-1 text-slate-500">Family services, self-help, legal services, and life insurance.</p></div></div><div class="bg-white/70 backdrop-blur-sm rounded-2xl shadow-sm border border-white/80 overflow-hidden px-4 accordion-wrap"><details open class="benefit-item border-b border-slate-200/80" data-search="family services child development youth programs efmp parental leave advocacy adoption military onesource"><summary class="w-full py-5 px-2 flex items-center justify-between"><div class="flex-1 pr-4"><h4 class="font-semibold text-lg text-slate-900">Family Services</h4><p class="text-sm mt-1 text-slate-500">Programs for children, parenting, EFMP, leave, and advocacy.</p></div><div class="w-8 h-8 rounded-full bg-gradient-to-br from-emerald-500 to-green-600 flex items-center justify-center transition-transform chevron"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></div></summary><div class="pb-6 px-2 animate-fadeIn"><ul class="space-y-2 mb-5"><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Child Development Centers</li><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Military Parental Leave Program (MPLP)</li><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Adoption Assistance</li><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Military OneSource</li></ul><div class="flex flex-wrap gap-2"><a href="https://www.militaryonesource.mil/programs/military-family-readiness-programs/" target="_blank" class="res-link from-emerald-500 to-green-600">Family readiness &#8599;</a></div></div></details><details class="benefit-item border-b border-slate-200/80" data-search="sgli servicemembers group life insurance 500000 coverage"><summary class="w-full py-5 px-2 flex items-center justify-between"><div class="flex-1 pr-4"><h4 class="font-semibold text-lg text-slate-900">Servicemembers Group Life Insurance</h4><p class="text-sm mt-1 text-slate-500">SGLI and family protection support.</p></div><div class="w-8 h-8 rounded-full bg-gradient-to-br from-emerald-500 to-green-600 flex items-center justify-center transition-transform chevron"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></div></summary><div class="pb-6 px-2 animate-fadeIn"><ul class="space-y-2 mb-5"><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Servicemember's Group Life Insurance</li><li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>Up to $500,000 of coverage</li></ul><div class="flex flex-wrap gap-2"><a href="https://www.va.gov/life-insurance/options-eligibility/sgli/" target="_blank" class="res-link from-emerald-500 to-green-600">SGLI details &#8599;</a><a href="https://www.va.gov/life-insurance/options-eligibility/fsgli/" target="_blank" class="res-link from-emerald-500 to-green-600">Family SGLI &#8599;</a></div></div></details></div></div></section>
-
-</div><!-- end sections-container -->
+<!-- SECTIONS CONTAINER -->
+<div id="sections-container"></div>
 
 <!-- PAY CALCULATOR -->
 <section id="calculator" class="py-20 bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 scroll-mt-20 relative overflow-hidden">
@@ -198,23 +82,39 @@
   <div class="absolute bottom-0 right-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"></div>
   <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center mb-12">
-      <div class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-red-500/20 to-blue-500/20 border border-white/10 text-white text-sm font-semibold mb-4">Pay Calculator</div>
-      <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Calculate Your Base Pay</h2>
-      <p class="text-slate-400 mt-3">Select your rank and years of service to see your estimated compensation.</p>
+      <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight" id="calc-title">Calculate Your Base Pay</h2>
+      <p class="text-slate-400 mt-3" id="calc-desc">Select your rank and years of service to see your estimated compensation.</p>
     </div>
     <div class="bg-white/5 backdrop-blur-lg rounded-2xl border border-white/10 p-8">
       <div class="grid md:grid-cols-2 gap-6 mb-8">
-        <div><label class="block text-slate-300 text-sm font-medium mb-2">Select Rank</label><select id="rank-select" onchange="calcPay()" class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white focus:ring-2 focus:ring-red-500"><optgroup label="Enlisted"><option value="E-1">E-1 - Airman Basic</option><option value="E-2">E-2 - Airman</option><option value="E-3">E-3 - Airman First Class</option><option value="E-4" selected>E-4 - Senior Airman</option><option value="E-5">E-5 - Staff Sergeant</option><option value="E-6">E-6 - Technical Sergeant</option><option value="E-7">E-7 - Master Sergeant</option><option value="E-8">E-8 - Senior Master Sergeant</option><option value="E-9">E-9 - Chief Master Sergeant</option></optgroup><optgroup label="Officers"><option value="O-1">O-1 - Second Lieutenant</option><option value="O-2">O-2 - First Lieutenant</option><option value="O-3">O-3 - Captain</option><option value="O-4">O-4 - Major</option><option value="O-5">O-5 - Lieutenant Colonel</option><option value="O-6">O-6 - Colonel</option></optgroup></select></div>
-        <div><label class="block text-slate-300 text-sm font-medium mb-2">Years of Service</label><select id="years-select" onchange="calcPay()" class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white focus:ring-2 focus:ring-red-500"><option value="0">Less than 2 years</option><option value="2" selected>2+ years</option><option value="4">4+ years</option><option value="6">6+ years</option><option value="8">8+ years</option><option value="10">10+ years</option><option value="12">12+ years</option><option value="16">16+ years</option><option value="20">20+ years</option></select></div>
+        <div><label class="block text-slate-300 text-sm font-medium mb-2" id="lbl-rank">Select Rank</label><select id="rank-select" onchange="calcPay()" class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white focus:ring-2 focus:ring-red-500"><optgroup label="Enlisted"><option value="E-1">E-1 - Airman Basic</option><option value="E-2">E-2 - Airman</option><option value="E-3">E-3 - Airman First Class</option><option value="E-4" selected>E-4 - Senior Airman</option><option value="E-5">E-5 - Staff Sergeant</option><option value="E-6">E-6 - Technical Sergeant</option><option value="E-7">E-7 - Master Sergeant</option><option value="E-8">E-8 - Senior Master Sergeant</option><option value="E-9">E-9 - Chief Master Sergeant</option></optgroup><optgroup label="Officers"><option value="O-1">O-1 - Second Lieutenant</option><option value="O-2">O-2 - First Lieutenant</option><option value="O-3">O-3 - Captain</option><option value="O-4">O-4 - Major</option><option value="O-5">O-5 - Lieutenant Colonel</option><option value="O-6">O-6 - Colonel</option></optgroup></select></div>
+        <div><label class="block text-slate-300 text-sm font-medium mb-2" id="lbl-years">Years of Service</label><select id="years-select" onchange="calcPay()" class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white focus:ring-2 focus:ring-red-500"><option value="0">Less than 2 years</option><option value="2" selected>2+ years</option><option value="4">4+ years</option><option value="6">6+ years</option><option value="8">8+ years</option><option value="10">10+ years</option><option value="12">12+ years</option><option value="16">16+ years</option><option value="20">20+ years</option></select></div>
       </div>
-      <div id="pay-result" class="bg-gradient-to-br from-white/10 to-white/5 rounded-xl p-6 border border-white/10">
+      <div class="bg-gradient-to-br from-white/10 to-white/5 rounded-xl p-6 border border-white/10">
         <div class="text-center mb-6"><p class="text-slate-400 text-sm" id="rank-title">Senior Airman (SrA)</p><p class="text-slate-300" id="years-label">2+ years of service</p></div>
         <div class="grid sm:grid-cols-2 gap-6">
-          <div class="text-center p-6 bg-gradient-to-br from-red-500/20 to-red-600/10 rounded-xl border border-red-500/20"><p class="text-slate-300 text-sm mb-2">Monthly Base Pay</p><p class="text-4xl font-bold text-red-400 font-mono" id="monthly-pay">$2,633.10</p></div>
-          <div class="text-center p-6 bg-gradient-to-br from-blue-500/20 to-blue-600/10 rounded-xl border border-blue-500/20"><p class="text-slate-300 text-sm mb-2">Annual Base Pay</p><p class="text-4xl font-bold text-blue-400 font-mono" id="annual-pay">$31,597.20</p></div>
+          <div class="text-center p-6 bg-gradient-to-br from-red-500/20 to-red-600/10 rounded-xl border border-red-500/20"><p class="text-slate-300 text-sm mb-2" id="lbl-monthly">Monthly Base Pay</p><p class="text-4xl font-bold text-red-400 font-mono" id="monthly-pay">$2,633.10</p></div>
+          <div class="text-center p-6 bg-gradient-to-br from-blue-500/20 to-blue-600/10 rounded-xl border border-blue-500/20"><p class="text-slate-300 text-sm mb-2" id="lbl-annual">Annual Base Pay</p><p class="text-4xl font-bold text-blue-400 font-mono" id="annual-pay">$31,597.20</p></div>
         </div>
-        <p class="text-slate-500 text-xs text-center mt-6">* Based on 2024 military pay tables. Actual pay may vary.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE CALCULATOR -->
+<section id="compare" class="py-20 bg-gradient-to-br from-indigo-950 via-slate-900 to-blue-950 scroll-mt-20 relative overflow-hidden">
+  <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight" id="cmp-title">Air Force vs. Civilian Job</h2>
+      <p class="text-slate-400 mt-3" id="cmp-desc">Compare total Air Force compensation against a civilian salary.</p>
+    </div>
+    <div class="bg-white/5 backdrop-blur-lg rounded-2xl border border-white/10 p-8">
+      <div class="grid md:grid-cols-3 gap-6 mb-8">
+        <div><label class="block text-slate-300 text-sm font-medium mb-2" id="lbl-civ">Civilian Annual Salary</label><input type="number" id="civ-salary" value="35000" onchange="calcCompare()" class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white focus:ring-2 focus:ring-emerald-500"></div>
+        <div><label class="block text-slate-300 text-sm font-medium mb-2" id="lbl-afrank">AF Rank</label><select id="cmp-rank" onchange="calcCompare()" class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white focus:ring-2 focus:ring-emerald-500"><option value="E-1">E-1</option><option value="E-2">E-2</option><option value="E-3">E-3</option><option value="E-4" selected>E-4</option><option value="E-5">E-5</option><option value="E-6">E-6</option><option value="E-7">E-7</option><option value="E-8">E-8</option><option value="E-9">E-9</option></select></div>
+        <div><label class="block text-slate-300 text-sm font-medium mb-2" id="lbl-afyrs">Years of Service</label><select id="cmp-years" onchange="calcCompare()" class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white focus:ring-2 focus:ring-emerald-500"><option value="0">0</option><option value="2" selected>2+</option><option value="4">4+</option><option value="6">6+</option><option value="10">10+</option><option value="16">16+</option><option value="20">20+</option></select></div>
+      </div>
+      <div id="compare-result"></div>
     </div>
   </div>
 </section>
@@ -223,22 +123,25 @@
 <section class="py-20 bg-gradient-to-br from-amber-50 via-white to-sky-50 videos-section">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center mb-12">
-      <div class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-red-100 to-blue-100 text-blue-800 text-sm font-semibold mb-4">&#9654; Helpful Videos</div>
-      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Watch & Learn</h2>
-      <p class="text-slate-500 mt-2 max-w-2xl mx-auto">BMT preparation tips from JodywithaWhy, official graduation footage, and everything you need to know about Basic Training.</p>
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight" id="vid-title">Watch & Learn</h2>
+      <p class="text-slate-500 mt-2 max-w-2xl mx-auto" id="vid-desc">BMT preparation tips from JodywithaWhy, official graduation footage, and everything you need to know about Basic Training.</p>
     </div>
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all"><div class="aspect-video"><iframe class="w-full h-full" src="https://www.youtube.com/embed/jMxODcBeh5Y" title="3 MUST KNOW Tips" allowfullscreen></iframe></div><div class="p-5"><h3 class="font-bold text-slate-900">3 MUST KNOW Tips for BMT</h3><p class="text-slate-500 text-sm mt-2">JodywithaWhy shares three essential tips to succeed at BMT.</p></div></div>
-      <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all"><div class="aspect-video"><iframe class="w-full h-full" src="https://www.youtube.com/embed/j8mCrAqy_vQ" title="BMT Graduation" allowfullscreen></iframe></div><div class="p-5"><h3 class="font-bold text-slate-900">BMT Graduation Ceremony</h3><p class="text-slate-500 text-sm mt-2">Official Air Force BMT graduation at Lackland AFB.</p></div></div>
-      <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all"><div class="aspect-video"><iframe class="w-full h-full" src="https://www.youtube.com/embed/qLS7AbiFch8" title="Make BMT a Breeze" allowfullscreen></iframe></div><div class="p-5"><h3 class="font-bold text-slate-900">Make BMT a Breeze</h3><p class="text-slate-500 text-sm mt-2">JodywithaWhy on teamwork and attention to detail.</p></div></div>
-      <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all"><div class="aspect-video"><iframe class="w-full h-full" src="https://www.youtube.com/embed/jQ-96Wm4ehU" title="Airman's Run" allowfullscreen></iframe></div><div class="p-5"><h3 class="font-bold text-slate-900">Airman's Run at BMT</h3><p class="text-slate-500 text-sm mt-2">The iconic 1.5-mile celebratory run milestone.</p></div></div>
-      <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all"><div class="aspect-video"><iframe class="w-full h-full" src="https://www.youtube.com/embed/zRaQyVnqv4Y" title="BMT Prep" allowfullscreen></iframe></div><div class="p-5"><h3 class="font-bold text-slate-900">BMT Prep Tips</h3><p class="text-slate-500 text-sm mt-2">JodywithaWhy on the best ways to prepare for Basic Training.</p></div></div>
-      <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all"><div class="aspect-video"><iframe class="w-full h-full" src="https://www.youtube.com/embed/Z2wdnjPa-08" title="BMT Secrets" allowfullscreen></iframe></div><div class="p-5"><h3 class="font-bold text-slate-900">Things You Don't Know About BMT</h3><p class="text-slate-500 text-sm mt-2">JodywithaWhy reveals insider BMT knowledge.</p></div></div>
-    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="video-grid"></div>
     <div class="mt-12 flex flex-wrap justify-center gap-4">
-      <a href="https://www.youtube.com/c/jodywithawhy" target="_blank" class="inline-flex items-center gap-2 px-7 py-3.5 bg-gradient-to-r from-red-600 to-red-500 text-white font-bold rounded-full hover:shadow-xl transition-all">&#9654; JodywithaWhy Channel &#8599;</a>
-      <a href="https://www.youtube.com/@USAirForceRecruiting" target="_blank" class="inline-flex items-center gap-2 px-7 py-3.5 bg-gradient-to-r from-blue-700 to-blue-600 text-white font-bold rounded-full hover:shadow-xl transition-all">&#9654; Official AF Recruiting &#8599;</a>
+      <a href="https://www.youtube.com/c/jodywithawhy" target="_blank" class="inline-flex items-center gap-2 px-7 py-3.5 bg-gradient-to-r from-red-600 to-red-500 text-white font-bold rounded-full hover:shadow-xl transition-all" id="lnk-jody">JodywithaWhy Channel</a>
+      <a href="https://www.youtube.com/@USAirForceRecruiting" target="_blank" class="inline-flex items-center gap-2 px-7 py-3.5 bg-gradient-to-r from-blue-700 to-blue-600 text-white font-bold rounded-full hover:shadow-xl transition-all" id="lnk-af">Official AF Recruiting</a>
     </div>
+  </div>
+</section>
+
+<!-- QR CODES -->
+<section class="py-20 bg-gradient-to-br from-violet-50 via-white to-blue-50 qr-section">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight" id="qr-title">Section QR Codes</h2>
+      <p class="text-slate-500 mt-2 max-w-2xl mx-auto" id="qr-desc">Scan or share direct links to any benefits section.</p>
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4" id="qr-grid"></div>
   </div>
 </section>
 
@@ -247,98 +150,197 @@
   <div class="h-1.5" style="background:linear-gradient(90deg,#BF0A30 0%,#BF0A30 33%,#FFF 33%,#FFF 66%,#002868 66%,#002868 100%)"></div>
   <div class="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white py-12">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <p class="text-slate-400">Built for SrA Cruz. This version adds the rest of the benefits from your MATTERSSS chart and keeps official follow-up links where they are most useful.</p>
-      <div class="mt-6"><a href="mailto:Efrain.cruz_torres@us.af.mil" class="text-slate-400 hover:text-red-400 transition-colors">&#9993; Email SrA Cruz</a></div>
+      <p class="text-slate-400" id="footer-text">Built for SrA Cruz. This version adds the rest of the benefits from your MATTERSSS chart and keeps official follow-up links where they are most useful.</p>
+      <div class="mt-6"><a href="mailto:Efrain.cruz_torres@us.af.mil" class="text-slate-400 hover:text-red-400 transition-colors">Email SrA Cruz</a></div>
     </div>
   </div>
 </footer>
 
-<style>
-  .res-link{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;background-image:linear-gradient(to right,var(--tw-gradient-stops));color:white;font-size:.875rem;font-weight:600;border-radius:9999px;text-decoration:none;transition:all .2s}
-  .res-link:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(0,0,0,.15)}
-  /* Dark mode overrides */
-  .dark-mode{background:#020617!important}
-  .dark-mode .benefit-section{background:linear-gradient(135deg,rgba(15,23,42,.95),rgba(15,23,42,1))!important}
-  .dark-mode .accordion-wrap{background:rgba(255,255,255,.05)!important;border-color:rgba(255,255,255,.1)!important}
-  .dark-mode h2,.dark-mode h4{color:#f1f5f9!important}
-  .dark-mode .text-slate-500,.dark-mode .text-slate-600{color:#94a3b8!important}
-  .dark-mode .note-box{background:rgba(30,41,59,.5)!important;border-color:rgba(51,65,85,1)!important;color:#cbd5e1!important}
-  .dark-mode .search-input{background:#1e293b!important;border-color:#334155!important;color:#f1f5f9!important}
-  .dark-mode .search-input::placeholder{color:#64748b!important}
-  .dark-mode #sticky-nav{background:rgba(15,23,42,.95)!important;border-color:#334155!important}
-  .dark-mode .chip{background:#1e293b!important;color:#cbd5e1!important}
-  .dark-mode .videos-section{background:#0f172a!important}
-  .dark-mode .videos-section .bg-white{background:#1e293b!important;border:1px solid #334155}
-  .dark-mode .videos-section h3{color:#f1f5f9!important}
-  .dark-mode .videos-section .text-slate-500{color:#94a3b8!important}
-  .dark-mode .videos-section .text-slate-900{color:#f1f5f9!important}
-  .dark-mode .benefit-item{border-color:rgba(51,65,85,.5)!important}
-  .dark-mode #search-count{color:#94a3b8!important}
-</style>
-
 <script>
-// Pay chart data
-const PAY={
-"E-1":{0:1917.60,2:1917.60,4:1917.60,6:1917.60,8:1917.60,10:1917.60,12:1917.60,16:1917.60,20:1917.60},
-"E-2":{0:2149.20,2:2149.20,4:2149.20,6:2149.20,8:2149.20,10:2149.20,12:2149.20,16:2149.20,20:2149.20},
-"E-3":{0:2259.90,2:2402.10,4:2545.80,6:2545.80,8:2545.80,10:2545.80,12:2545.80,16:2545.80,20:2545.80},
-"E-4":{0:2503.50,2:2633.10,4:2908.50,6:3030.60,8:3030.60,10:3030.60,12:3030.60,16:3030.60,20:3030.60},
-"E-5":{0:2730.30,2:2913.30,4:3186.90,6:3410.70,8:3620.70,10:3735.60,12:3832.80,16:3832.80,20:3832.80},
-"E-6":{0:2980.50,2:3280.50,4:3560.10,6:3697.50,8:4025.70,10:4145.70,12:4271.70,16:4468.80,20:4541.10},
-"E-7":{0:3445.80,2:3760.80,4:4097.40,6:4248.30,8:4503.00,10:4638.00,12:4888.20,16:5202.60,20:5448.90},
-"E-8":{0:4957.20,2:4957.20,4:5113.50,6:5260.80,8:5495.10,10:5640.00,12:5918.10,16:6270.90,20:6598.20},
-"E-9":{0:6055.50,2:6055.50,4:6055.50,6:6229.50,8:6532.80,10:6729.60,12:7004.10,16:7458.30,20:7929.30},
-"O-1":{0:3637.20,2:3785.70,4:4577.40,6:4577.40,8:4577.40,10:4577.40,12:4577.40,16:4577.40,20:4577.40},
-"O-2":{0:4193.10,2:4774.80,4:5681.70,6:5798.70,8:5798.70,10:5798.70,12:5798.70,16:5798.70,20:5798.70},
-"O-3":{0:4849.80,2:5497.20,4:6472.80,6:6784.50,8:7122.30,10:7348.80,12:7715.70,16:7903.80,20:7903.80},
-"O-4":{0:5516.10,2:6387.00,4:6903.60,6:7300.80,8:7710.60,10:8143.20,12:8545.80,16:9067.80,20:9197.70},
-"O-5":{0:6393.30,2:7201.80,4:7795.20,6:8108.40,8:8508.00,10:8949.60,12:9228.00,16:9943.20,20:10466.10},
-"O-6":{0:7668.00,2:8423.40,4:8973.90,6:9011.40,8:9403.80,10:9453.60,12:9453.60,16:10501.80,20:11454.60}
-};
-const TITLES={"E-1":"Airman Basic (AB)","E-2":"Airman (Amn)","E-3":"Airman First Class (A1C)","E-4":"Senior Airman (SrA)","E-5":"Staff Sergeant (SSgt)","E-6":"Technical Sergeant (TSgt)","E-7":"Master Sergeant (MSgt)","E-8":"Senior Master Sergeant (SMSgt)","E-9":"Chief Master Sergeant (CMSgt)","O-1":"Second Lieutenant (2d Lt)","O-2":"First Lieutenant (1st Lt)","O-3":"Captain (Capt)","O-4":"Major (Maj)","O-5":"Lieutenant Colonel (Lt Col)","O-6":"Colonel (Col)"};
+const PAY={"E-1":{0:1917.60,2:1917.60,4:1917.60,6:1917.60,8:1917.60,10:1917.60,12:1917.60,16:1917.60,20:1917.60},"E-2":{0:2149.20,2:2149.20,4:2149.20,6:2149.20,8:2149.20,10:2149.20,12:2149.20,16:2149.20,20:2149.20},"E-3":{0:2259.90,2:2402.10,4:2545.80,6:2545.80,8:2545.80,10:2545.80,12:2545.80,16:2545.80,20:2545.80},"E-4":{0:2503.50,2:2633.10,4:2908.50,6:3030.60,8:3030.60,10:3030.60,12:3030.60,16:3030.60,20:3030.60},"E-5":{0:2730.30,2:2913.30,4:3186.90,6:3410.70,8:3620.70,10:3735.60,12:3832.80,16:3832.80,20:3832.80},"E-6":{0:2980.50,2:3280.50,4:3560.10,6:3697.50,8:4025.70,10:4145.70,12:4271.70,16:4468.80,20:4541.10},"E-7":{0:3445.80,2:3760.80,4:4097.40,6:4248.30,8:4503.00,10:4638.00,12:4888.20,16:5202.60,20:5448.90},"E-8":{0:4957.20,2:4957.20,4:5113.50,6:5260.80,8:5495.10,10:5640.00,12:5918.10,16:6270.90,20:6598.20},"E-9":{0:6055.50,2:6055.50,4:6055.50,6:6229.50,8:6532.80,10:6729.60,12:7004.10,16:7458.30,20:7929.30},"O-1":{0:3637.20,2:3785.70,4:4577.40,6:4577.40,8:4577.40,10:4577.40,12:4577.40,16:4577.40,20:4577.40},"O-2":{0:4193.10,2:4774.80,4:5681.70,6:5798.70,8:5798.70,10:5798.70,12:5798.70,16:5798.70,20:5798.70},"O-3":{0:4849.80,2:5497.20,4:6472.80,6:6784.50,8:7122.30,10:7348.80,12:7715.70,16:7903.80,20:7903.80},"O-4":{0:5516.10,2:6387.00,4:6903.60,6:7300.80,8:7710.60,10:8143.20,12:8545.80,16:9067.80,20:9197.70},"O-5":{0:6393.30,2:7201.80,4:7795.20,6:8108.40,8:8508.00,10:8949.60,12:9228.00,16:9943.20,20:10466.10},"O-6":{0:7668.00,2:8423.40,4:8973.90,6:9011.40,8:9403.80,10:9453.60,12:9453.60,16:10501.80,20:11454.60}};
+const TITLES={"E-1":"Airman Basic (AB)","E-2":"Airman (Amn)","E-3":"Airman First Class (A1C)","E-4":"Senior Airman (SrA)","E-5":"Staff Sergeant (SSgt)","E-6":"Technical Sergeant (TSgt)","E-7":"Master Sergeant (MSgt)","E-8":"Senior Master Sergeant (SMSgt)","E-9":"Chief Master Sergeant (CMSgt)","O-1":"Second Lieutenant","O-2":"First Lieutenant","O-3":"Captain","O-4":"Major","O-5":"Lieutenant Colonel","O-6":"Colonel"};
+
+function getPay(r,y){const c=PAY[r];if(!c)return 0;let a=0;for(const k of Object.keys(c).map(Number).sort((a,b)=>a-b)){if(y>=k)a=k;else break;}return c[a];}
+const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+const fmtD=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2});
+
+// Translations
+const T={en:{eyebrow:"Full MATTERSSS Resource Hub",t1:"Air Force Benefits",t2:"Official Links",desc:"Where a benefit really needs follow-up or requirement info, there are direct official links built in.",explore:"Start Exploring",paycalc:"Pay Calculator",contact:"Contact Your Recruiter",scan:"Scan to contact",recruiter:"Recruiter",email:"Email",note:"Some items on your chart are broad quality-of-life or culture benefits, so those sections are explained in plain language and linked only where an official info page really helps. Component-specific items such as TRICARE Reserve Select, drill pay, and some dental options may depend on whether the person is Active Duty, Guard, or Reserve.",search:"Search benefits... (e.g. TRICARE, GI Bill, BAH, tuition)",calcTitle:"Calculate Your Base Pay",calcDesc:"Select your rank and years of service.",rank:"Select Rank",years:"Years of Service",monthly:"Monthly Base Pay",annual:"Annual Base Pay",cmpTitle:"Air Force vs. Civilian Job",cmpDesc:"Compare total Air Force compensation against a civilian salary.",civSal:"Civilian Annual Salary",afRank:"AF Rank",afYrs:"Years",vidTitle:"Watch & Learn",vidDesc:"BMT tips from JodywithaWhy, official graduation footage, and everything about Basic Training.",jody:"JodywithaWhy Channel",af:"Official AF Recruiting",qrTitle:"Section QR Codes",qrDesc:"Scan or share direct links to any benefits section.",footer:"Built for SrA Cruz. This version keeps official follow-up links where they are most useful.",dark:"Dark",light:"Light",copy:"Copy",copied:"Copied",civJob:"Civilian Job",airForce:"Air Force",salary:"Annual Salary",insurance:"Health Insurance (your cost)",edu:"Education (your cost)",net:"Net Value",basePay:"Annual Base Pay",housing:"BAH (Housing)",food:"BAS (Food)",health:"TRICARE (Free Healthcare)",tuition:"Tuition Assistance",pto:"30 days PTO",total:"Total Compensation",diff:"Total Compensation Difference"},
+es:{eyebrow:"Centro de Recursos MATTERSSS",t1:"Beneficios de la",t2:"Fuerza Aerea",desc:"Donde un beneficio necesita seguimiento, hay enlaces oficiales directos incluidos.",explore:"Explorar Beneficios",paycalc:"Calculadora de Pago",contact:"Contacta a Tu Reclutador",scan:"Escanea para contactar",recruiter:"Reclutador",email:"Correo",note:"Algunos elementos en tu tabla son beneficios amplios de calidad de vida, por lo que se explican en lenguaje sencillo. Los elementos especificos como TRICARE Reserve Select y pago de entrenamiento pueden depender de si la persona esta en Servicio Activo, Guardia o Reserva.",search:"Buscar beneficios... (ej. TRICARE, GI Bill, BAH, educacion)",calcTitle:"Calcula Tu Pago Base",calcDesc:"Selecciona tu rango y anos de servicio.",rank:"Seleccionar Rango",years:"Anos de Servicio",monthly:"Pago Base Mensual",annual:"Pago Base Anual",cmpTitle:"Fuerza Aerea vs. Trabajo Civil",cmpDesc:"Compara la compensacion total de la Fuerza Aerea con un salario civil.",civSal:"Salario Civil Anual",afRank:"Rango AF",afYrs:"Anos",vidTitle:"Mira y Aprende",vidDesc:"Consejos de preparacion para BMT de JodywithaWhy y todo sobre el Entrenamiento Basico.",jody:"Canal JodywithaWhy",af:"Reclutamiento Oficial AF",qrTitle:"Codigos QR para Secciones",qrDesc:"Escanea o comparte enlaces directos a cualquier seccion.",footer:"Hecho para SrA Cruz. Esta version mantiene los enlaces oficiales donde son mas utiles.",dark:"Oscuro",light:"Claro",copy:"Copiar",copied:"Copiado",civJob:"Trabajo Civil",airForce:"Fuerza Aerea",salary:"Salario Anual",insurance:"Seguro Medico (tu pago)",edu:"Educacion (tu pago)",net:"Valor Neto",basePay:"Pago Base Anual",housing:"BAH (Vivienda)",food:"BAS (Alimentacion)",health:"TRICARE (Salud Gratis)",tuition:"Asist. Matricula",pto:"30 dias PTO",total:"Compensacion Total",diff:"Diferencia en Compensacion Total"}};
+
+const catNames={en:{money:"Money",advancement:"Advancement",travel:"Travel",training:"Training",education:"Education",recreation:"Recreation",satisfaction:"Satisfaction",security:"Security",support:"Support"},es:{money:"Dinero",advancement:"Avance",travel:"Viajes",training:"Entrenamiento",education:"Educacion",recreation:"Recreacion",satisfaction:"Satisfaccion",security:"Seguridad",support:"Apoyo"}};
+
+// Benefits data
+const SECTIONS=[
+{id:"money",color:"from-red-500 to-red-600",items:[
+{t:"Monthly Income",ts:"Ingreso Mensual",s:"Base pay, BAH, BAS, and drill pay.",ss:"Pago base, BAH, BAS y pago de entrenamiento.",b:["Base Pay","BAH","BAS","Drill Pay"],bs:["Pago Base","BAH","BAS","Pago de Entrenamiento"],links:[["Air Force pay","https://www.airforce.com/pay-and-benefits/air-force-benefits"],["Pay calculator","https://www.airforce.com/pay-and-benefits/pay-calculator"]]},
+{t:"Pay Increases",ts:"Aumentos de Pago",s:"Annual, promotion, and time in service growth.",ss:"Aumentos anuales, por promocion y tiempo de servicio.",b:["Annual Cost of Living","Promotion Increase","Time in Service"],bs:["Costo de Vida Anual","Aumento por Promocion","Tiempo de Servicio"],links:[["Current pay","https://www.airforce.com/pay-and-benefits/air-force-benefits"]]},
+{t:"Membership Perks",ts:"Beneficios de Membresia",s:"Home loans, exchange, commissary, discounts.",ss:"Prestamos, tienda militar, comisariato, descuentos.",b:["VA Home Loans","Base Exchange","Commissary","Discounts","Clothing Allowance"],bs:["Prestamos VA","Tienda Militar","Comisariato","Descuentos","Asignacion de Ropa"],links:[["VA loans","https://www.va.gov/housing-assistance/home-loans/"],["Exchange","https://www.shopmyexchange.com/"]]}]},
+{id:"advancement",color:"from-indigo-500 to-violet-600",items:[
+{t:"Promotions",ts:"Promociones",s:"Airman, NCO, and SNCO tiers.",ss:"Niveles Airman, NCO y SNCO.",b:["Airman Tier","NCO Tier","SNCO Tier"],bs:["Nivel Airman","Nivel NCO","Nivel SNCO"],links:[["Enlisted path","https://www.airforce.com/how-to-join/process/enlisted"],["Careers","https://www.airforce.com/careers"]]},
+{t:"Scholarships",ts:"Becas y Programas",s:"LEAD, SOAR, NECP, EMDP2.",ss:"LEAD, SOAR, NECP, EMDP2.",b:["LEAD","SOAR","NECP","EMDP2"],bs:["LEAD","SOAR","NECP","EMDP2"],links:[["AFROTC","https://www.airuniversity.af.edu/Holm-Center/AFROTC/"]]},
+{t:"Enlisted Commissioning",ts:"Programas de Comisionamiento",s:"Enlisted to officer paths.",ss:"Rutas de alistado a oficial.",b:[],bs:[],links:[["Officer path","https://www.airforce.com/how-to-join/process/officer"]]}]},
+{id:"travel",color:"from-sky-500 to-blue-600",items:[
+{t:"PCS",ts:"Cambio de Estacion",s:"Bases in U.S. and overseas.",ss:"Bases en EE.UU. y extranjero.",b:["PCS","Overseas Bases","Relocation Paid"],bs:["PCS","Bases en Extranjero","Reubicacion Pagada"],links:[["PCS help","https://www.militaryonesource.mil/moving-pcs/"]]},
+{t:"TDY",ts:"Servicio Temporal",s:"Travel expenses and work travel.",ss:"Gastos de viaje y servicio temporal.",b:["TDY","Travel Expenses Paid","Work Outside Office"],bs:["TDY","Gastos de Viaje Pagados","Trabajo Fuera de Oficina"],links:[["Lifestyle","https://www.airforce.com/lifestyle"]]},
+{t:"Space-A Travel",ts:"Viajes Space-A",s:"Low-cost flights.",ss:"Vuelos de bajo costo.",b:["Space Available","Free/Low Cost Flights"],bs:["Space Available","Vuelos Gratis/Bajo Costo"],links:[["AMC travel","https://www.amc.af.mil/AMC-Travel-Site/"]]}]},
+{id:"training",color:"from-rose-500 to-pink-600",items:[
+{t:"Basic Military Training",ts:"Entrenamiento Militar Basico",s:"Foundation, discipline, confidence.",ss:"Fundamento, disciplina, confianza.",b:["4 Semester Hours","Foundation for AF","Independence & Confidence"],bs:["4 Horas Semestrales","Base para la AF","Independencia y Confianza"],links:[["BMT overview","https://www.airforce.com/training/military-training/bmt/overview"]]},
+{t:"Technical Training",ts:"Entrenamiento Tecnico",s:"Career-field instruction.",ss:"Instruccion profesional.",b:["Free Vo-Tech","College Credits","120+ Careers"],bs:["Vo-Tech Gratis","Creditos Universitarios","120+ Carreras"],links:[["Training","https://www.airforce.com/training"],["Careers","https://www.airforce.com/careers"]]},
+{t:"Upgrade Training",ts:"Entrenamiento de Mejora",s:"OJT and career growth.",ss:"OJT y crecimiento profesional.",b:["OJT All Careers","AF Funded Requirements"],bs:["OJT Todas las Carreras","Requisitos Financiados"],links:[["Training","https://www.airforce.com/training"]]}]},
+{id:"education",color:"from-fuchsia-500 to-purple-600",items:[
+{t:"Air University & CCAF",ts:"Air University y CCAF",s:"CCAF and college foundation.",ss:"CCAF y fundamento universitario.",b:["Air University","CCAF","Accredited","Associate Degree"],bs:["Air University","CCAF","Acreditado","Grado Asociado"],links:[["Air University","https://www.airuniversity.af.edu/"]]},
+{t:"Tuition Assistance",ts:"Asistencia de Matricula",s:"Up to $4500/year.",ss:"Hasta $4500/ano.",b:["$4500 Annual TA","ANG State Tuition"],bs:["$4500 TA Anual","Matricula Estatal ANG"],links:[["TA info","https://myairforcebenefits.us.af.mil/Benefit-Library/Federal-Benefits/Military-Tuition-Assistance-%28MilTA%29"]]},
+{t:"Post 9/11 GI Bill",ts:"Post 9/11 GI Bill",s:"Education, housing, books, transferable.",ss:"Educacion, vivienda, libros, transferible.",b:["Chapter 33","36 months assistance","Housing Allowance","Books & Supplies","Transfer to family"],bs:["Capitulo 33","36 meses de asistencia","Asignacion de Vivienda","Libros y Materiales","Transferir a familia"],links:[["GI Bill","https://www.va.gov/education/about-gi-bill-benefits/post-9-11/"]]},
+{t:"AF COOL",ts:"Programa AF COOL",s:"Certifications up to $4,500.",ss:"Certificaciones hasta $4,500.",b:["AF COOL","Unlimited Certs to $4,500"],bs:["AF COOL","Certificaciones Ilimitadas hasta $4,500"],links:[["AF COOL","https://afvec.us.af.mil/afvec/af-cool/resources"]]}]},
+{id:"recreation",color:"from-teal-500 to-emerald-600",items:[
+{t:"Physical Recreation",ts:"Recreacion Fisica",s:"Sports, gym, fitness classes.",ss:"Deportes, gimnasio, clases.",b:["Intramural Sports","Free Gym","Fitness Classes","WCAP"],bs:["Deportes","Gimnasio Gratis","Clases de Fitness","WCAP"],links:[["MWR","https://www.militaryonesource.mil/recreation-travel-shopping/"]]},
+{t:"Time Off",ts:"Tiempo Libre",s:"30 days PTO, work-life balance.",ss:"30 dias PTO, balance vida-trabajo.",b:["40-45 hr work week","30 days PTO","Extra Time Off"],bs:["Semana de 40-45 hrs","30 dias PTO","Tiempo Libre Adicional"],links:[["Recreation","https://www.militaryonesource.mil/recreation-travel-shopping/"]]}]},
+{id:"satisfaction",color:"from-amber-500 to-orange-600",items:[
+{t:"Recognition",ts:"Reconocimiento",s:"Awards and decorations.",ss:"Premios y condecoraciones.",b:["Awards/Decorations","Wear of Uniform"],bs:["Premios/Condecoraciones","Uso del Uniforme"],links:[["Mission","https://www.airforce.com/mission"]]},
+{t:"Service to Country",ts:"Servicio al Pais",s:"Patriotism and humanitarian work.",ss:"Patriotismo y trabajo humanitario.",b:["Service","Pride","Tradition","Humanitarian"],bs:["Servicio","Orgullo","Tradicion","Humanitario"],links:[["Why serve","https://www.airforce.com/mission"]]},
+{t:"Belonging",ts:"Pertenencia",s:"Teamwork and shared mission.",ss:"Trabajo en equipo y mision compartida.",b:["Belonging","Teamwork","New Friends"],bs:["Pertenencia","Trabajo en Equipo","Nuevos Amigos"],links:[["Lifestyle","https://www.airforce.com/lifestyle"]]}]},
+{id:"security",color:"from-cyan-500 to-blue-600",items:[
+{t:"Health Care",ts:"Atencion Medica",s:"TRICARE Prime and Reserve Select.",ss:"TRICARE Prime y Reserve Select.",b:["TRICARE Prime","TRICARE Reserve Select"],bs:["TRICARE Prime","TRICARE Reserve Select"],links:[["TRICARE","https://tricare.mil/"]]},
+{t:"Post Service",ts:"Post-Servicio",s:"Retirement and transition tools.",ss:"Retiro y herramientas de transicion.",b:["Blended Retirement","SkillBridge","Boots to Business"],bs:["Retiro Combinado","SkillBridge","Boots to Business"],links:[["Retirement","https://militarypay.defense.gov/BlendedRetirement/"],["SkillBridge","https://skillbridge.osd.mil/"]]},
+{t:"Job Security",ts:"Seguridad Laboral",s:"Stable employment, USERRA.",ss:"Empleo estable, USERRA.",b:["No Layoffs","USERRA Protection"],bs:["Sin Despidos","Proteccion USERRA"],links:[["USERRA","https://www.dol.gov/agencies/vets/programs/userra"]]}]},
+{id:"support",color:"from-emerald-500 to-green-600",items:[
+{t:"Family Services",ts:"Servicios Familiares",s:"Child care, EFMP, parental leave.",ss:"Cuidado infantil, EFMP, licencia parental.",b:["Child Dev Centers","Youth Programs","MPLP","Adoption Assistance","Military OneSource"],bs:["Centros Infantiles","Programas Juveniles","MPLP","Asistencia Adopcion","Military OneSource"],links:[["Family","https://www.militaryonesource.mil/programs/military-family-readiness-programs/"]]},
+{t:"Life Insurance",ts:"Seguro de Vida",s:"SGLI up to $500,000.",ss:"SGLI hasta $500,000.",b:["SGLI","Up to $500,000"],bs:["SGLI","Hasta $500,000"],links:[["SGLI","https://www.va.gov/life-insurance/options-eligibility/sgli/"]]}]}
+];
+
+const VIDEOS=[
+{id:"jMxODcBeh5Y",t:"3 MUST KNOW Tips for BMT",ts:"3 Consejos ESENCIALES para BMT",d:"JodywithaWhy shares three essential BMT tips.",ds:"JodywithaWhy comparte consejos esenciales para BMT."},
+{id:"j8mCrAqy_vQ",t:"BMT Graduation",ts:"Graduacion BMT",d:"Official graduation ceremony at Lackland AFB.",ds:"Ceremonia oficial de graduacion en Lackland AFB."},
+{id:"qLS7AbiFch8",t:"Make BMT a Breeze",ts:"Haz el BMT Facil",d:"JodywithaWhy on teamwork and attention to detail.",ds:"JodywithaWhy sobre trabajo en equipo y atencion al detalle."},
+{id:"jQ-96Wm4ehU",t:"Airman's Run",ts:"Carrera del Airman",d:"The iconic 1.5-mile celebratory run.",ds:"La iconica carrera de 1.5 millas."},
+{id:"zRaQyVnqv4Y",t:"BMT Prep Tips",ts:"Consejos de Preparacion",d:"Best ways to prepare for Basic Training.",ds:"Mejores formas de prepararse."},
+{id:"Z2wdnjPa-08",t:"BMT Secrets",ts:"Secretos del BMT",d:"Insider knowledge about BMT.",ds:"Conocimiento interno sobre el BMT."}
+];
+
+let lang='en',isDark=localStorage.getItem('af-dark-mode')==='true';
+
+function makeQR(text,size){const qr=qrcode(0,'M');qr.addData(text);qr.make();return qr.createSvgTag({cellSize:size||3,margin:0});}
+
+function renderAll(){
+  const t=T[lang],es=lang==='es';
+  // Hero
+  document.getElementById('hero-eyebrow').textContent=t.eyebrow;
+  document.getElementById('hero-t1').textContent=t.t1;
+  document.getElementById('hero-t2').textContent=t.t2;
+  document.getElementById('hero-desc').textContent=t.desc;
+  document.getElementById('btn-explore').textContent=t.explore;
+  document.getElementById('btn-calc').textContent=t.paycalc;
+  document.getElementById('contact-title').textContent=t.contact;
+  document.getElementById('scan-label').textContent=t.scan;
+  document.getElementById('lbl-recruiter').textContent=t.recruiter;
+  document.getElementById('lbl-email').textContent=t.email;
+  document.getElementById('note-text').textContent=t.note;
+  document.getElementById('search-input').placeholder=t.search;
+  document.getElementById('calc-title').textContent=t.calcTitle;
+  document.getElementById('calc-desc').textContent=t.calcDesc;
+  document.getElementById('lbl-rank').textContent=t.rank;
+  document.getElementById('lbl-years').textContent=t.years;
+  document.getElementById('lbl-monthly').textContent=t.monthly;
+  document.getElementById('lbl-annual').textContent=t.annual;
+  document.getElementById('cmp-title').textContent=t.cmpTitle;
+  document.getElementById('cmp-desc').textContent=t.cmpDesc;
+  document.getElementById('lbl-civ').textContent=t.civSal;
+  document.getElementById('lbl-afrank').textContent=t.afRank;
+  document.getElementById('lbl-afyrs').textContent=t.afYrs;
+  document.getElementById('vid-title').textContent=t.vidTitle;
+  document.getElementById('vid-desc').textContent=t.vidDesc;
+  document.getElementById('lnk-jody').textContent=t.jody;
+  document.getElementById('lnk-af').textContent=t.af;
+  document.getElementById('qr-title').textContent=t.qrTitle;
+  document.getElementById('qr-desc').textContent=t.qrDesc;
+  document.getElementById('footer-text').textContent=t.footer;
+  document.getElementById('lang-btn').textContent=es?'English':'Espanol';
+  document.getElementById('dark-btn').textContent=isDark?t.light:t.dark;
+
+  // Contact QR
+  document.getElementById('contact-qr').innerHTML=makeQR('mailto:Efrain.cruz_torres@us.af.mil',4);
+
+  // Nav chips
+  const navEl=document.getElementById('nav-chips');
+  navEl.innerHTML='';
+  SECTIONS.forEach(sec=>{
+    const a=document.createElement('a');a.href='#'+sec.id;a.className='chip chip-inactive';
+    a.textContent=catNames[lang][sec.id];navEl.appendChild(a);
+  });
+  const calcChip=document.createElement('a');calcChip.href='#calculator';calcChip.className='chip bg-gradient-to-r from-slate-800 to-slate-900 text-white';calcChip.textContent=es?'Calculadora':'Calculator';navEl.appendChild(calcChip);
+
+  // Sections
+  const cont=document.getElementById('sections-container');cont.innerHTML='';
+  const bgs=['from-red-50 via-white to-blue-50','from-indigo-50 via-white to-purple-50','from-sky-50 via-white to-cyan-50','from-rose-50 via-white to-pink-50','from-fuchsia-50 via-white to-violet-50','from-teal-50 via-white to-emerald-50','from-amber-50 via-white to-orange-50','from-cyan-50 via-white to-blue-50','from-emerald-50 via-white to-lime-50'];
+  SECTIONS.forEach((sec,si)=>{
+    let h=`<section id="${sec.id}" class="py-16 scroll-mt-20 bg-gradient-to-br ${bgs[si]} benefit-section"><div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">`;
+    h+=`<div class="flex items-center gap-4 mb-8"><div class="w-16 h-16 rounded-2xl bg-gradient-to-br ${sec.color} flex items-center justify-center shadow-lg"><span class="text-white text-2xl font-bold">${catNames[lang][sec.id][0]}</span></div><div><h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">${catNames[lang][sec.id]}</h2></div></div>`;
+    h+=`<div class="bg-white/70 backdrop-blur-sm rounded-2xl shadow-sm border border-white/80 overflow-hidden px-4 accordion-wrap">`;
+    sec.items.forEach((item,ii)=>{
+      const title=es?item.ts:item.t, sub=es?item.ss:item.s, bullets=es?item.bs:item.b;
+      const searchData=(item.t+' '+item.s+' '+item.b.join(' ')).toLowerCase();
+      h+=`<details ${ii===0?'open':''} class="benefit-item border-b border-slate-200/80" data-search="${searchData}">`;
+      h+=`<summary class="w-full py-5 px-2 flex items-center justify-between"><div class="flex-1 pr-4"><h4 class="font-semibold text-lg text-slate-900">${title}</h4><p class="text-sm mt-1 text-slate-500">${sub}</p></div><div class="w-8 h-8 rounded-full bg-gradient-to-br ${sec.color} flex items-center justify-center transition-transform chevron"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></div></summary>`;
+      h+=`<div class="pb-6 px-2 animate-fadeIn">`;
+      if(bullets.length){h+=`<ul class="space-y-2 mb-5">`;bullets.forEach(b=>{h+=`<li class="flex items-start gap-3 text-slate-600"><span class="text-amber-500 mt-0.5">&#9733;</span>${b}</li>`;});h+=`</ul>`;}
+      if(item.links.length){h+=`<div class="flex flex-wrap gap-2">`;item.links.forEach(l=>{h+=`<a href="${l[1]}" target="_blank" class="res-link bg-gradient-to-r ${sec.color}">${l[0]} &#8599;</a>`;});h+=`</div>`;}
+      h+=`</div></details>`;
+    });
+    h+=`</div></div></section>`;
+    cont.innerHTML+=h;
+  });
+
+  // Videos
+  const vg=document.getElementById('video-grid');vg.innerHTML='';
+  VIDEOS.forEach(v=>{
+    vg.innerHTML+=`<div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all vid-card"><div class="aspect-video"><iframe class="w-full h-full" src="https://www.youtube.com/embed/${v.id}" title="${es?v.ts:v.t}" allowfullscreen></iframe></div><div class="p-5"><h3 class="font-bold text-slate-900">${es?v.ts:v.t}</h3><p class="text-slate-500 text-sm mt-2">${es?v.ds:v.d}</p></div></div>`;
+  });
+
+  // QR codes
+  const qg=document.getElementById('qr-grid');qg.innerHTML='';
+  const base=location.origin+location.pathname;
+  const qrSections=[...SECTIONS.map(s=>({id:s.id,label:catNames[lang][s.id]})),{id:'calculator',label:es?'Calculadora':'Calculator'},{id:'compare',label:es?'Comparador':'Compare'}];
+  qrSections.forEach(s=>{
+    const url=base+'#'+s.id;
+    qg.innerHTML+=`<div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 flex flex-col items-center hover:shadow-md transition-shadow qr-card"><div class="bg-white p-2 rounded-lg mb-3">${makeQR(url,2)}</div><p class="text-slate-900 text-sm font-semibold text-center mb-2">${s.label}</p><button onclick="navigator.clipboard.writeText('${url}');this.textContent='${t.copied}';setTimeout(()=>this.textContent='${t.copy}',2000)" class="px-3 py-1.5 text-xs font-medium rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors">${t.copy}</button></div>`;
+  });
+
+  calcPay();calcCompare();
+}
 
 function calcPay(){
-  const r=document.getElementById('rank-select').value;
-  const y=parseInt(document.getElementById('years-select').value);
-  const chart=PAY[r];if(!chart)return;
-  let applicable=0;for(const k of Object.keys(chart).map(Number).sort((a,b)=>a-b)){if(y>=k)applicable=k;else break;}
-  const monthly=chart[applicable];
+  const r=document.getElementById('rank-select').value,y=parseInt(document.getElementById('years-select').value);
+  const m=getPay(r,y);
   document.getElementById('rank-title').textContent=TITLES[r]||r;
-  document.getElementById('years-label').textContent=y===0?'Less than 2 years of service':y+'+ years of service';
-  document.getElementById('monthly-pay').textContent='$'+monthly.toLocaleString('en-US',{minimumFractionDigits:2});
-  document.getElementById('annual-pay').textContent='$'+(monthly*12).toLocaleString('en-US',{minimumFractionDigits:2});
+  document.getElementById('years-label').textContent=(y===0?(lang==='es'?'Menos de 2 anos':'Less than 2 years'):y+'+ '+(lang==='es'?'anos de servicio':'years of service'));
+  document.getElementById('monthly-pay').textContent=fmtD(m);
+  document.getElementById('annual-pay').textContent=fmtD(m*12);
 }
 
-// Search
+function calcCompare(){
+  const t=T[lang],civ=Number(document.getElementById('civ-salary').value),r=document.getElementById('cmp-rank').value,y=parseInt(document.getElementById('cmp-years').value);
+  const m=getPay(r,y),annual=m*12,bah=14400,bas=5424,tricare=7200,ta=4500,pto=3000;
+  const afTotal=annual+bah+bas+tricare+ta+pto,diff=afTotal-civ;
+  const el=document.getElementById('compare-result');
+  el.innerHTML=`<div class="grid md:grid-cols-2 gap-6"><div class="bg-slate-800/50 rounded-xl p-6 border border-slate-700"><h3 class="text-lg font-bold text-white mb-4">${t.civJob}</h3><div class="space-y-3 text-sm"><div class="flex justify-between"><span class="text-slate-400">${t.salary}</span><span class="text-white font-mono">${fmt(civ)}</span></div><div class="flex justify-between"><span class="text-slate-400">${t.insurance}</span><span class="text-red-400 font-mono">-$7,200</span></div><div class="flex justify-between"><span class="text-slate-400">${t.edu}</span><span class="text-red-400 font-mono">-$4,500</span></div><div class="border-t border-slate-600 pt-3 flex justify-between"><span class="text-white font-bold">${t.net}</span><span class="text-white font-bold font-mono">${fmt(civ-11700)}</span></div></div></div><div class="bg-gradient-to-br from-emerald-900/30 to-emerald-800/20 rounded-xl p-6 border border-emerald-500/30"><h3 class="text-lg font-bold text-white mb-4">${t.airForce} (${TITLES[r]?.split(' (')[0]||r})</h3><div class="space-y-3 text-sm"><div class="flex justify-between"><span class="text-slate-300">${t.basePay}</span><span class="text-white font-mono">${fmt(annual)}</span></div><div class="flex justify-between"><span class="text-slate-300">${t.housing}</span><span class="text-emerald-400 font-mono">+${fmt(bah)}</span></div><div class="flex justify-between"><span class="text-slate-300">${t.food}</span><span class="text-emerald-400 font-mono">+${fmt(bas)}</span></div><div class="flex justify-between"><span class="text-slate-300">${t.health}</span><span class="text-emerald-400 font-mono">+${fmt(tricare)}</span></div><div class="flex justify-between"><span class="text-slate-300">${t.tuition}</span><span class="text-emerald-400 font-mono">+${fmt(ta)}</span></div><div class="flex justify-between"><span class="text-slate-300">${t.pto}</span><span class="text-emerald-400 font-mono">+${fmt(pto)}</span></div><div class="border-t border-emerald-500/30 pt-3 flex justify-between"><span class="text-white font-bold">${t.total}</span><span class="text-emerald-400 font-bold font-mono">${fmt(afTotal)}</span></div></div></div></div><div class="md:col-span-2 text-center p-5 rounded-xl bg-gradient-to-r from-emerald-500/10 to-blue-500/10 border border-emerald-500/20 mt-6"><p class="text-slate-400 text-sm mb-1">${t.diff}</p><p class="text-3xl font-bold font-mono ${diff>=0?'text-emerald-400':'text-red-400'}">${diff>=0?'+':''}${fmt(diff)}/${lang==='es'?'ano':'yr'}</p></div>`;
+}
+
 function filterBenefits(q){
-  const items=document.querySelectorAll('.benefit-item');
-  const sections=document.querySelectorAll('.benefit-section');
-  const countEl=document.getElementById('search-count');
-  if(!q.trim()){items.forEach(i=>i.style.display='');sections.forEach(s=>s.style.display='');countEl.classList.add('hidden');return;}
-  const lower=q.toLowerCase();let found=0,catCount=0;
-  sections.forEach(sec=>{
-    let sectionHas=false;
-    sec.querySelectorAll('.benefit-item').forEach(item=>{
-      const txt=(item.querySelector('h4')?.textContent||'')+' '+(item.querySelector('.text-slate-500')?.textContent||'')+' '+(item.dataset.search||'');
-      if(txt.toLowerCase().includes(lower)){item.style.display='';sectionHas=true;found++;}else{item.style.display='none';}
-    });
-    sec.style.display=sectionHas?'':'none';
-    if(sectionHas)catCount++;
-  });
-  countEl.classList.remove('hidden');
-  countEl.textContent=found===0?'No benefits found for "'+q+'"':'Found '+found+' benefit(s) in '+catCount+' category(ies)';
+  const items=document.querySelectorAll('.benefit-item'),sections=document.querySelectorAll('.benefit-section'),ce=document.getElementById('search-count');
+  if(!q.trim()){items.forEach(i=>i.style.display='');sections.forEach(s=>s.style.display='');ce.classList.add('hidden');return;}
+  const lo=q.toLowerCase();let f=0,c=0;
+  sections.forEach(sec=>{let has=false;sec.querySelectorAll('.benefit-item').forEach(item=>{const txt=(item.querySelector('h4')?.textContent||'')+' '+(item.querySelector('.text-slate-500')?.textContent||'')+' '+(item.dataset.search||'');if(txt.toLowerCase().includes(lo)){item.style.display='';has=true;f++;}else{item.style.display='none';}});sec.style.display=has?'':'none';if(has)c++;});
+  ce.classList.remove('hidden');ce.textContent=f===0?`${T[lang].noFoundFor||'No results for'} "${q}"`:`${f} result(s) in ${c} category(ies)`;
 }
 
-// Dark mode
-let isDark=localStorage.getItem('af-dark-mode')==='true';
-function applyDark(){
-  document.body.classList.toggle('dark-mode',isDark);
-  document.getElementById('dark-btn').innerHTML=isDark?'&#9728; Light':'&#127769; Dark';
-  localStorage.setItem('af-dark-mode',isDark);
-}
-function toggleDark(){isDark=!isDark;applyDark();}
-applyDark();
-calcPay();
+function toggleLang(){lang=lang==='en'?'es':'en';localStorage.setItem('af-lang',lang);renderAll();}
+function toggleDark(){isDark=!isDark;document.body.classList.toggle('dark-mode',isDark);document.getElementById('dark-btn').textContent=isDark?T[lang].light:T[lang].dark;localStorage.setItem('af-dark-mode',isDark);}
+function applyDark(){document.body.classList.toggle('dark-mode',isDark);}
+
+// Init
+lang=localStorage.getItem('af-lang')||'en';
+applyDark();renderAll();
 </script>
 </body>
 </html>
