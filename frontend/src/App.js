@@ -5,7 +5,7 @@ import {
   DollarSign, TrendingUp, Plane, Globe,
   GraduationCap, Dumbbell, Heart, Shield, Users, Calculator,
   Mail, ExternalLink, Medal, ChevronDown, Play, Star,
-  Search, X
+  Search, X, Moon, Sun
 } from "lucide-react";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
@@ -16,7 +16,7 @@ const IMG_B2 = "https://images.unsplash.com/photo-1511114130783-0662d162e457?cro
 const IMG_A10 = "https://images.unsplash.com/photo-1748529860555-cdaead1b82af?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTJ8MHwxfHNlYXJjaHwzfHxBLTEwJTIwVGh1bmRlcmJvbHQlMjBXYXJ0aG9nJTIwbWlsaXRhcnklMjBhaXJjcmFmdHxlbnwwfHx8fDE3NzYzNDQ2NjJ8MA&ixlib=rb-4.1.0&q=85";
 const IMG_F22 = "https://images.unsplash.com/photo-1691413067263-3f237f13ddcd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTF8MHwxfHNlYXJjaHwyfHxGLTIyJTIwUmFwdG9yJTIwZmlnaHRlciUyMGpldHxlbnwwfHx8fDE3NzYzNDQ2NjJ8MA&ixlib=rb-4.1.0&q=85";
 
-// Section color configs
+// Section color configs - light mode
 const sectionStyles = [
   { bg: 'bg-gradient-to-br from-red-50 via-white to-blue-50', accent: 'from-red-500 to-red-600', badge: 'bg-red-500' },
   { bg: 'bg-gradient-to-br from-indigo-50 via-white to-purple-50', accent: 'from-indigo-500 to-violet-600', badge: 'bg-indigo-500' },
@@ -27,6 +27,19 @@ const sectionStyles = [
   { bg: 'bg-gradient-to-br from-amber-50 via-white to-orange-50', accent: 'from-amber-500 to-orange-600', badge: 'bg-amber-500' },
   { bg: 'bg-gradient-to-br from-cyan-50 via-white to-blue-50', accent: 'from-cyan-500 to-blue-600', badge: 'bg-cyan-500' },
   { bg: 'bg-gradient-to-br from-emerald-50 via-white to-lime-50', accent: 'from-emerald-500 to-green-600', badge: 'bg-emerald-500' },
+];
+
+// Section color configs - dark mode
+const sectionStylesDark = [
+  { bg: 'bg-gradient-to-br from-red-950/40 via-slate-900 to-blue-950/40', accent: 'from-red-500 to-red-600' },
+  { bg: 'bg-gradient-to-br from-indigo-950/40 via-slate-900 to-purple-950/40', accent: 'from-indigo-500 to-violet-600' },
+  { bg: 'bg-gradient-to-br from-sky-950/40 via-slate-900 to-cyan-950/40', accent: 'from-sky-500 to-blue-600' },
+  { bg: 'bg-gradient-to-br from-rose-950/40 via-slate-900 to-pink-950/40', accent: 'from-rose-500 to-pink-600' },
+  { bg: 'bg-gradient-to-br from-fuchsia-950/40 via-slate-900 to-violet-950/40', accent: 'from-fuchsia-500 to-purple-600' },
+  { bg: 'bg-gradient-to-br from-teal-950/40 via-slate-900 to-emerald-950/40', accent: 'from-teal-500 to-emerald-600' },
+  { bg: 'bg-gradient-to-br from-amber-950/40 via-slate-900 to-orange-950/40', accent: 'from-amber-500 to-orange-600' },
+  { bg: 'bg-gradient-to-br from-cyan-950/40 via-slate-900 to-blue-950/40', accent: 'from-cyan-500 to-blue-600' },
+  { bg: 'bg-gradient-to-br from-emerald-950/40 via-slate-900 to-lime-950/40', accent: 'from-emerald-500 to-green-600' },
 ];
 
 // MATTERSSS Benefits Data
@@ -397,16 +410,16 @@ const benefitsData = {
 const categories = Object.values(benefitsData);
 
 // Accordion Component
-const AccordionItem = ({ item, isOpen, onToggle, accentColor }) => (
-  <div className="border-b border-slate-200/80" data-testid={`accordion-item-${item.title.toLowerCase().replace(/\s+/g, '-')}`}>
+const AccordionItem = ({ item, isOpen, onToggle, accentColor, dark }) => (
+  <div className={`border-b ${dark ? 'border-slate-700/50' : 'border-slate-200/80'}`} data-testid={`accordion-item-${item.title.toLowerCase().replace(/\s+/g, '-')}`}>
     <button
       onClick={onToggle}
-      className="w-full py-5 px-2 flex items-center justify-between text-left hover:bg-white/60 transition-colors rounded-lg"
+      className={`w-full py-5 px-2 flex items-center justify-between text-left transition-colors rounded-lg ${dark ? 'hover:bg-white/5' : 'hover:bg-white/60'}`}
       data-testid={`accordion-trigger-${item.title.toLowerCase().replace(/\s+/g, '-')}`}
     >
       <div className="flex-1 pr-4">
-        <h4 className="font-semibold text-slate-900 text-lg">{item.title}</h4>
-        <p className="text-slate-500 text-sm mt-1">{item.subtitle}</p>
+        <h4 className={`font-semibold text-lg ${dark ? 'text-slate-100' : 'text-slate-900'}`}>{item.title}</h4>
+        <p className={`text-sm mt-1 ${dark ? 'text-slate-400' : 'text-slate-500'}`}>{item.subtitle}</p>
       </div>
       <div className={`w-8 h-8 rounded-full bg-gradient-to-br ${accentColor} flex items-center justify-center transition-transform ${isOpen ? 'rotate-180' : ''}`}>
         <ChevronDown className="w-4 h-4 text-white" />
@@ -414,11 +427,11 @@ const AccordionItem = ({ item, isOpen, onToggle, accentColor }) => (
     </button>
     {isOpen && (
       <div className="pb-6 px-2 animate-fadeIn" data-testid={`accordion-content-${item.title.toLowerCase().replace(/\s+/g, '-')}`}>
-        {item.content && <p className="text-slate-600 mb-4">{item.content}</p>}
+        {item.content && <p className={`mb-4 ${dark ? 'text-slate-300' : 'text-slate-600'}`}>{item.content}</p>}
         {item.bullets.length > 0 && (
           <ul className="space-y-2 mb-5">
             {item.bullets.map((bullet, i) => (
-              <li key={i} className="flex items-start gap-3 text-slate-600">
+              <li key={i} className={`flex items-start gap-3 ${dark ? 'text-slate-300' : 'text-slate-600'}`}>
                 <Star className="w-4 h-4 text-amber-500 mt-0.5 shrink-0 fill-amber-500" />
                 <span>{bullet}</span>
               </li>
@@ -442,10 +455,11 @@ const AccordionItem = ({ item, isOpen, onToggle, accentColor }) => (
 );
 
 // Category Section Component
-const CategorySection = ({ category, index }) => {
+const CategorySection = ({ category, index, dark }) => {
   const [openItems, setOpenItems] = useState([0]);
   const Icon = category.icon;
-  const style = sectionStyles[index % sectionStyles.length];
+  const style = dark ? sectionStylesDark[index % sectionStylesDark.length] : sectionStyles[index % sectionStyles.length];
+  const accentColor = (dark ? sectionStylesDark : sectionStyles)[index % sectionStyles.length].accent;
 
   const toggleItem = (itemIndex) => {
     setOpenItems(prev => prev.includes(itemIndex) ? prev.filter(i => i !== itemIndex) : [...prev, itemIndex]);
@@ -455,17 +469,17 @@ const CategorySection = ({ category, index }) => {
     <section id={category.id} className={`py-16 scroll-mt-20 ${style.bg}`} data-testid={`section-${category.id}`}>
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-4 mb-8">
-          <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${style.accent} flex items-center justify-center shadow-lg`}>
+          <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${accentColor} flex items-center justify-center shadow-lg`}>
             <Icon className="w-7 h-7 text-white" />
           </div>
           <div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">{category.title}</h2>
-            <p className="text-slate-500 mt-1">{category.description}</p>
+            <h2 className={`text-2xl sm:text-3xl font-bold tracking-tight ${dark ? 'text-slate-100' : 'text-slate-900'}`}>{category.title}</h2>
+            <p className={`mt-1 ${dark ? 'text-slate-400' : 'text-slate-500'}`}>{category.description}</p>
           </div>
         </div>
-        <div className="bg-white/70 backdrop-blur-sm rounded-2xl shadow-sm border border-white/80 overflow-hidden px-4">
+        <div className={`backdrop-blur-sm rounded-2xl shadow-sm border overflow-hidden px-4 ${dark ? 'bg-white/5 border-white/10' : 'bg-white/70 border-white/80'}`}>
           {category.items.map((item, i) => (
-            <AccordionItem key={i} item={item} isOpen={openItems.includes(i)} onToggle={() => toggleItem(i)} accentColor={style.accent} />
+            <AccordionItem key={i} item={item} isOpen={openItems.includes(i)} onToggle={() => toggleItem(i)} accentColor={accentColor} dark={dark} />
           ))}
         </div>
       </div>
@@ -579,6 +593,14 @@ function App() {
   const [activeSection, setActiveSection] = useState('money');
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState(null);
+  const [darkMode, setDarkMode] = useState(() => {
+    const saved = localStorage.getItem('af-dark-mode');
+    return saved === 'true';
+  });
+
+  useEffect(() => {
+    localStorage.setItem('af-dark-mode', darkMode);
+  }, [darkMode]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -620,14 +642,14 @@ function App() {
 
   const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
+  const dm = darkMode; // shorthand
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white" data-testid="app-container">
-      {/* Thunderbirds Hero */}
+    <div className={`min-h-screen transition-colors duration-300 ${dm ? 'bg-slate-950' : 'bg-gradient-to-b from-blue-50 to-white'}`} data-testid="app-container">
+      {/* Hero */}
       <header className="relative min-h-[620px] flex items-center overflow-hidden" data-testid="hero-section">
         <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url('${IMG_F22}')` }} />
         <div className="absolute inset-0 bg-gradient-to-br from-blue-950/80 via-slate-900/70 to-red-950/60"></div>
-        {/* Red-white-blue stripe at bottom */}
         <div className="absolute bottom-0 left-0 right-0 h-1.5" style={{ background: 'linear-gradient(90deg, #BF0A30 0%, #BF0A30 33%, #FFFFFF 33%, #FFFFFF 66%, #002868 66%, #002868 100%)' }}></div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
@@ -711,9 +733,9 @@ function App() {
       </div>
 
       {/* Sticky Nav */}
-      <nav className="sticky top-0 z-50 bg-white/90 backdrop-blur-lg border-b border-slate-200 shadow-sm" data-testid="sticky-nav">
+      <nav className={`sticky top-0 z-50 backdrop-blur-lg border-b shadow-sm transition-colors duration-300 ${dm ? 'bg-slate-900/95 border-slate-700' : 'bg-white/90 border-slate-200'}`} data-testid="sticky-nav">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex gap-2 py-3 overflow-x-auto scrollbar-hide">
+          <div className="flex items-center gap-2 py-3 overflow-x-auto scrollbar-hide">
             {categories.map((cat, i) => {
               const Icon = cat.icon;
               const s = sectionStyles[i % sectionStyles.length];
@@ -722,7 +744,7 @@ function App() {
                   className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-all ${
                     activeSection === cat.id
                       ? `bg-gradient-to-r ${s.accent} text-white shadow-md`
-                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                      : dm ? 'bg-slate-800 text-slate-300 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                   }`}
                   data-testid={`nav-chip-${cat.id}`}
                 >
@@ -732,11 +754,22 @@ function App() {
               );
             })}
             <button onClick={() => scrollTo('calculator')}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap bg-gradient-to-r from-slate-800 to-slate-900 text-white hover:shadow-md transition-all"
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-all ${dm ? 'bg-blue-700 text-white hover:bg-blue-600' : 'bg-gradient-to-r from-slate-800 to-slate-900 text-white'} hover:shadow-md`}
               data-testid="nav-chip-calculator"
             >
               <Calculator className="w-4 h-4" />
               Calculator
+            </button>
+            {/* Dark Mode Toggle */}
+            <button
+              onClick={() => setDarkMode(!dm)}
+              className={`ml-auto inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-all ${
+                dm ? 'bg-amber-500/20 text-amber-400 hover:bg-amber-500/30' : 'bg-slate-800 text-amber-300 hover:bg-slate-700'
+              }`}
+              data-testid="dark-mode-toggle"
+            >
+              {dm ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+              {dm ? 'Light' : 'Dark'}
             </button>
           </div>
         </div>
@@ -744,7 +777,7 @@ function App() {
 
       {/* Note */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="bg-gradient-to-r from-blue-50 to-red-50 border border-blue-200/50 rounded-2xl p-6 text-slate-700 print-note" data-testid="note-section">
+        <div className={`rounded-2xl p-6 print-note transition-colors duration-300 ${dm ? 'bg-slate-800/50 border border-slate-700 text-slate-300' : 'bg-gradient-to-r from-blue-50 to-red-50 border border-blue-200/50 text-slate-700'}`} data-testid="note-section">
           <p className="text-sm leading-relaxed">
             Some items on your chart are broad quality-of-life or culture benefits, so those sections are explained in plain language and linked only where an official info page really helps.
             Component-specific items such as TRICARE Reserve Select, drill pay, and some dental options may depend on whether the person is Active Duty, Guard, or Reserve.
@@ -752,29 +785,31 @@ function App() {
         </div>
       </div>
 
-      {/* Search Bar + Print Button */}
+      {/* Search Bar */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-6 no-print" data-testid="search-print-bar">
         <div className="relative">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+          <Search className={`absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 ${dm ? 'text-slate-500' : 'text-slate-400'}`} />
           <input
             type="text"
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
             placeholder="Search benefits... (e.g. TRICARE, GI Bill, BAH, tuition)"
-            className="w-full pl-12 pr-10 py-3.5 rounded-xl bg-white border border-slate-200 shadow-sm text-slate-800 placeholder:text-slate-400 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+            className={`w-full pl-12 pr-10 py-3.5 rounded-xl shadow-sm transition-colors duration-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
+              dm ? 'bg-slate-800 border border-slate-700 text-slate-100 placeholder:text-slate-500' : 'bg-white border border-slate-200 text-slate-800 placeholder:text-slate-400'
+            }`}
             data-testid="search-input"
           />
           {searchQuery && (
             <button onClick={() => setSearchQuery('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center hover:bg-slate-200 transition-colors"
+              className={`absolute right-3 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full flex items-center justify-center transition-colors ${dm ? 'bg-slate-700 hover:bg-slate-600' : 'bg-slate-100 hover:bg-slate-200'}`}
               data-testid="search-clear-btn"
             >
-              <X className="w-4 h-4 text-slate-500" />
+              <X className={`w-4 h-4 ${dm ? 'text-slate-400' : 'text-slate-500'}`} />
             </button>
           )}
         </div>
         {searchResults !== null && (
-          <p className="mt-3 text-sm text-slate-500" data-testid="search-result-count">
+          <p className={`mt-3 text-sm ${dm ? 'text-slate-400' : 'text-slate-500'}`} data-testid="search-result-count">
             {searchResults.length === 0
               ? `No benefits found for "${searchQuery}"`
               : `Found ${searchResults.reduce((sum, r) => sum + r.items.length, 0)} benefit(s) in ${searchResults.length} category(ies)`
@@ -787,18 +822,18 @@ function App() {
       {searchResults !== null ? (
         searchResults.length > 0 ? (
           searchResults.map((cat) => (
-            <CategorySection key={cat.id} category={cat} index={cat.originalIndex} />
+            <CategorySection key={cat.id} category={cat} index={cat.originalIndex} dark={dm} />
           ))
         ) : (
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center no-print" data-testid="no-results">
-            <Search className="w-12 h-12 text-slate-300 mx-auto mb-4" />
-            <h3 className="text-xl font-bold text-slate-700">No matching benefits</h3>
-            <p className="text-slate-500 mt-2">Try a different search term like "pay", "health", "education", or "GI Bill"</p>
+            <Search className={`w-12 h-12 mx-auto mb-4 ${dm ? 'text-slate-600' : 'text-slate-300'}`} />
+            <h3 className={`text-xl font-bold ${dm ? 'text-slate-300' : 'text-slate-700'}`}>No matching benefits</h3>
+            <p className={`mt-2 ${dm ? 'text-slate-500' : 'text-slate-500'}`}>Try a different search term like "pay", "health", "education", or "GI Bill"</p>
           </div>
         )
       ) : (
         categories.map((category, index) => (
-          <CategorySection key={category.id} category={category} index={index} />
+          <CategorySection key={category.id} category={category} index={index} dark={dm} />
         ))
       )}
 
@@ -806,28 +841,28 @@ function App() {
       <PayCalculator />
 
       {/* Videos Section */}
-      <section className="py-20 bg-gradient-to-br from-amber-50 via-white to-sky-50" data-testid="videos-section">
+      <section className={`py-20 transition-colors duration-300 ${dm ? 'bg-slate-900' : 'bg-gradient-to-br from-amber-50 via-white to-sky-50'}`} data-testid="videos-section">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-red-100 to-blue-100 text-blue-800 text-sm font-semibold mb-4">
+            <div className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold mb-4 ${dm ? 'bg-blue-500/20 text-blue-300' : 'bg-gradient-to-r from-red-100 to-blue-100 text-blue-800'}`}>
               <Play className="w-4 h-4" />
               Helpful Videos
             </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Watch & Learn</h2>
-            <p className="text-slate-500 mt-2 max-w-2xl mx-auto">BMT preparation tips from JodywithaWhy, official graduation footage, and everything you need to know about Basic Training.</p>
+            <h2 className={`text-2xl sm:text-3xl font-bold tracking-tight ${dm ? 'text-slate-100' : 'text-slate-900'}`}>Watch & Learn</h2>
+            <p className={`mt-2 max-w-2xl mx-auto ${dm ? 'text-slate-400' : 'text-slate-500'}`}>BMT preparation tips from JodywithaWhy, official graduation footage, and everything you need to know about Basic Training.</p>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {videosData.map(video => (
-              <div key={video.id} className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all" data-testid={video.testId}>
+              <div key={video.id} className={`rounded-2xl shadow-lg overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all ${dm ? 'bg-slate-800 border border-slate-700' : 'bg-white'}`} data-testid={video.testId}>
                 <div className="aspect-video">
                   <iframe className="w-full h-full" src={`https://www.youtube.com/embed/${video.id}`}
                     title={video.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen
                   ></iframe>
                 </div>
                 <div className="p-5">
-                  <h3 className="font-bold text-slate-900">{video.title}</h3>
-                  <p className="text-slate-500 text-sm mt-2">{video.desc}</p>
+                  <h3 className={`font-bold ${dm ? 'text-slate-100' : 'text-slate-900'}`}>{video.title}</h3>
+                  <p className={`text-sm mt-2 ${dm ? 'text-slate-400' : 'text-slate-500'}`}>{video.desc}</p>
                 </div>
               </div>
             ))}
