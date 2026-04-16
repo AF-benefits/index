@@ -5,8 +5,9 @@ import {
   DollarSign, TrendingUp, Plane, Globe,
   GraduationCap, Dumbbell, Heart, Shield, Users, Calculator,
   Mail, ExternalLink, Medal, ChevronDown, Play, Star,
-  Search, X, Moon, Sun
+  Search, X, Moon, Sun, Languages
 } from "lucide-react";
+import { ui, categoryTranslations, itemTranslations, videoTranslations } from "@/translations";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
@@ -134,13 +135,14 @@ function itemMatchesQuery(item, query) {
 
 // --- Extracted Components ---
 
-function AccordionContent({ item, accentColor, dark }) {
+function AccordionContent({ item, accentColor, dark, lang }) {
+  const t = itemTranslations[lang]?.[item.id] || item;
   return (
     <div className="pb-6 px-2 animate-fadeIn" data-testid={`accordion-content-${item.id}`}>
-      {item.content && <p className={`mb-4 ${dark ? 'text-slate-300' : 'text-slate-600'}`}>{item.content}</p>}
-      {item.bullets.length > 0 && (
+      {t.content && <p className={`mb-4 ${dark ? 'text-slate-300' : 'text-slate-600'}`}>{t.content}</p>}
+      {t.bullets.length > 0 && (
         <ul className="space-y-2 mb-5">
-          {item.bullets.map((bullet) => (
+          {t.bullets.map((bullet) => (
             <li key={bullet} className={`flex items-start gap-3 ${dark ? 'text-slate-300' : 'text-slate-600'}`}>
               <Star className="w-4 h-4 text-amber-500 mt-0.5 shrink-0 fill-amber-500" />
               <span>{bullet}</span>
@@ -160,7 +162,8 @@ function AccordionContent({ item, accentColor, dark }) {
   );
 }
 
-function AccordionItem({ item, isOpen, onToggle, accentColor, dark }) {
+function AccordionItem({ item, isOpen, onToggle, accentColor, dark, lang }) {
+  const t = itemTranslations[lang]?.[item.id] || item;
   return (
     <div className={`border-b ${dark ? 'border-slate-700/50' : 'border-slate-200/80'}`} data-testid={`accordion-item-${item.id}`}>
       <button onClick={onToggle}
@@ -168,23 +171,24 @@ function AccordionItem({ item, isOpen, onToggle, accentColor, dark }) {
         data-testid={`accordion-trigger-${item.id}`}
       >
         <div className="flex-1 pr-4">
-          <h4 className={`font-semibold text-lg ${dark ? 'text-slate-100' : 'text-slate-900'}`}>{item.title}</h4>
-          <p className={`text-sm mt-1 ${dark ? 'text-slate-400' : 'text-slate-500'}`}>{item.subtitle}</p>
+          <h4 className={`font-semibold text-lg ${dark ? 'text-slate-100' : 'text-slate-900'}`}>{t.title}</h4>
+          <p className={`text-sm mt-1 ${dark ? 'text-slate-400' : 'text-slate-500'}`}>{t.subtitle}</p>
         </div>
         <div className={`w-8 h-8 rounded-full bg-gradient-to-br ${accentColor} flex items-center justify-center transition-transform ${isOpen ? 'rotate-180' : ''}`}>
           <ChevronDown className="w-4 h-4 text-white" />
         </div>
       </button>
-      {isOpen && <AccordionContent item={item} accentColor={accentColor} dark={dark} />}
+      {isOpen && <AccordionContent item={item} accentColor={accentColor} dark={dark} lang={lang} />}
     </div>
   );
 }
 
-function CategorySection({ category, index, dark }) {
+function CategorySection({ category, index, dark, lang }) {
   const [openItems, setOpenItems] = useState([0]);
   const Icon = category.icon;
   const style = dark ? sectionStylesDark[index % sectionStylesDark.length] : sectionStyles[index % sectionStyles.length];
   const accentColor = (dark ? sectionStylesDark : sectionStyles)[index % sectionStyles.length].accent;
+  const ct = categoryTranslations[lang]?.[category.id] || category;
   const toggleItem = useCallback((itemIndex) => {
     setOpenItems(function updateOpen(prev) { return prev.includes(itemIndex) ? prev.filter(function keep(i) { return i !== itemIndex; }) : [...prev, itemIndex]; });
   }, []);
@@ -194,13 +198,13 @@ function CategorySection({ category, index, dark }) {
         <div className="flex items-center gap-4 mb-8">
           <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${accentColor} flex items-center justify-center shadow-lg`}><Icon className="w-7 h-7 text-white" /></div>
           <div>
-            <h2 className={`text-2xl sm:text-3xl font-bold tracking-tight ${dark ? 'text-slate-100' : 'text-slate-900'}`}>{category.title}</h2>
-            <p className={`mt-1 ${dark ? 'text-slate-400' : 'text-slate-500'}`}>{category.description}</p>
+            <h2 className={`text-2xl sm:text-3xl font-bold tracking-tight ${dark ? 'text-slate-100' : 'text-slate-900'}`}>{ct.title}</h2>
+            <p className={`mt-1 ${dark ? 'text-slate-400' : 'text-slate-500'}`}>{ct.description}</p>
           </div>
         </div>
         <div className={`backdrop-blur-sm rounded-2xl shadow-sm border overflow-hidden px-4 ${dark ? 'bg-white/5 border-white/10' : 'bg-white/70 border-white/80'}`}>
           {category.items.map((item, i) => (
-            <AccordionItem key={item.id} item={item} isOpen={openItems.includes(i)} onToggle={() => toggleItem(i)} accentColor={accentColor} dark={dark} />
+            <AccordionItem key={item.id} item={item} isOpen={openItems.includes(i)} onToggle={() => toggleItem(i)} accentColor={accentColor} dark={dark} lang={lang} />
           ))}
         </div>
       </div>
@@ -208,7 +212,8 @@ function CategorySection({ category, index, dark }) {
   );
 }
 
-function PayCalculator() {
+function PayCalculator({ lang }) {
+  const t = ui[lang];
   const [rank, setRank] = useState("E-4");
   const [years, setYears] = useState(2);
   const [result, setResult] = useState(null);
@@ -234,23 +239,23 @@ function PayCalculator() {
       <div className="absolute bottom-0 right-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"></div>
       <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-red-500/20 to-blue-500/20 border border-white/10 text-white text-sm font-semibold mb-4"><Calculator className="w-4 h-4" />Pay Calculator</div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">Calculate Your Base Pay</h2>
-          <p className="text-slate-400 mt-3 max-w-2xl mx-auto">Select your rank and years of service to see your estimated compensation.</p>
+          <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-red-500/20 to-blue-500/20 border border-white/10 text-white text-sm font-semibold mb-4"><Calculator className="w-4 h-4" />{t.payCalculator}</div>
+          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">{t.calcTitle}</h2>
+          <p className="text-slate-400 mt-3 max-w-2xl mx-auto">{t.calcDesc}</p>
         </div>
         <div className="bg-white/5 backdrop-blur-lg rounded-2xl border border-white/10 p-8">
           <div className="grid md:grid-cols-2 gap-6 mb-8">
-            <div><label className="block text-slate-300 text-sm font-medium mb-2">Select Rank</label><select value={rank} onChange={e => setRank(e.target.value)} className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white focus:ring-2 focus:ring-red-500 focus:border-transparent" data-testid="rank-select"><optgroup label="Enlisted">{ranks.enlisted.map(r => <option key={r.rank} value={r.rank}>{r.rank} - {r.title}</option>)}</optgroup><optgroup label="Officers">{ranks.officers.map(r => <option key={r.rank} value={r.rank}>{r.rank} - {r.title}</option>)}</optgroup></select></div>
-            <div><label className="block text-slate-300 text-sm font-medium mb-2">Years of Service</label><select value={years} onChange={e => setYears(parseInt(e.target.value))} className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white focus:ring-2 focus:ring-red-500 focus:border-transparent" data-testid="years-select">{[0,2,3,4,6,8,10,12,14,16,18,20,22,24,26].map(y => <option key={y} value={y}>{y === 0 ? 'Less than 2 years' : `${y}+ years`}</option>)}</select></div>
+            <div><label className="block text-slate-300 text-sm font-medium mb-2">{t.selectRank}</label><select value={rank} onChange={e => setRank(e.target.value)} className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white focus:ring-2 focus:ring-red-500 focus:border-transparent" data-testid="rank-select"><optgroup label={t.enlisted}>{ranks.enlisted.map(r => <option key={r.rank} value={r.rank}>{r.rank} - {r.title}</option>)}</optgroup><optgroup label={t.officers}>{ranks.officers.map(r => <option key={r.rank} value={r.rank}>{r.rank} - {r.title}</option>)}</optgroup></select></div>
+            <div><label className="block text-slate-300 text-sm font-medium mb-2">{t.yearsOfService}</label><select value={years} onChange={e => setYears(parseInt(e.target.value))} className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white focus:ring-2 focus:ring-red-500 focus:border-transparent" data-testid="years-select">{[0,2,3,4,6,8,10,12,14,16,18,20,22,24,26].map(y => <option key={y} value={y}>{y === 0 ? t.lessThan2 : `${y}+ ${t.yearsPlus}`}</option>)}</select></div>
           </div>
           {result && (
             <div className="bg-gradient-to-br from-white/10 to-white/5 rounded-xl p-6 border border-white/10" data-testid="pay-result">
-              <div className="text-center mb-6"><p className="text-slate-400 text-sm mb-1">{result.rank_title}</p><p className="text-slate-300">{years === 0 ? 'Less than 2' : `${years}+`} years of service</p></div>
+              <div className="text-center mb-6"><p className="text-slate-400 text-sm mb-1">{result.rank_title}</p><p className="text-slate-300">{years === 0 ? t.lessThan2 : `${years}+ ${t.yrsService}`}</p></div>
               <div className="grid sm:grid-cols-2 gap-6">
-                <div className="text-center p-6 bg-gradient-to-br from-red-500/20 to-red-600/10 rounded-xl border border-red-500/20"><p className="text-slate-300 text-sm mb-2">Monthly Base Pay</p><p className="text-4xl font-bold text-red-400 font-mono" data-testid="monthly-pay">${result.monthly_base_pay.toLocaleString('en-US', { minimumFractionDigits: 2 })}</p></div>
-                <div className="text-center p-6 bg-gradient-to-br from-blue-500/20 to-blue-600/10 rounded-xl border border-blue-500/20"><p className="text-slate-300 text-sm mb-2">Annual Base Pay</p><p className="text-4xl font-bold text-blue-400 font-mono" data-testid="annual-pay">${result.annual_base_pay.toLocaleString('en-US', { minimumFractionDigits: 2 })}</p></div>
+                <div className="text-center p-6 bg-gradient-to-br from-red-500/20 to-red-600/10 rounded-xl border border-red-500/20"><p className="text-slate-300 text-sm mb-2">{t.monthlyPay}</p><p className="text-4xl font-bold text-red-400 font-mono" data-testid="monthly-pay">${result.monthly_base_pay.toLocaleString('en-US', { minimumFractionDigits: 2 })}</p></div>
+                <div className="text-center p-6 bg-gradient-to-br from-blue-500/20 to-blue-600/10 rounded-xl border border-blue-500/20"><p className="text-slate-300 text-sm mb-2">{t.annualPay}</p><p className="text-4xl font-bold text-blue-400 font-mono" data-testid="annual-pay">${result.annual_base_pay.toLocaleString('en-US', { minimumFractionDigits: 2 })}</p></div>
               </div>
-              <p className="text-slate-500 text-xs text-center mt-6">* Based on 2024 military pay tables. Actual pay may vary based on allowances (BAH, BAS) and special pay.</p>
+              <p className="text-slate-500 text-xs text-center mt-6">{t.payDisclaimer}</p>
             </div>
           )}
         </div>
@@ -259,7 +264,8 @@ function PayCalculator() {
   );
 }
 
-function HeroSection({ scrollTo }) {
+function HeroSection({ scrollTo, lang }) {
+  const t = ui[lang];
   return (
     <header className="relative min-h-[620px] flex items-center overflow-hidden" data-testid="hero-section">
       <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url('${IMG_F22}')` }} />
@@ -268,24 +274,24 @@ function HeroSection({ scrollTo }) {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div>
-            <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-amber-400/40 bg-amber-500/15 text-amber-300 text-sm font-bold mb-6 animate-float"><Plane className="w-4 h-4" />Full MATTERSSS Resource Hub</div>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">Air Force Benefits<br /><span className="bg-gradient-to-r from-red-400 via-white to-blue-400 bg-clip-text text-transparent">Official Links</span></h1>
-            <p className="text-slate-300 text-lg mt-6 max-w-xl leading-relaxed">Where a benefit really needs follow-up or requirement info, there are direct official links built in.</p>
+            <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-amber-400/40 bg-amber-500/15 text-amber-300 text-sm font-bold mb-6 animate-float"><Plane className="w-4 h-4" />{t.heroEyebrow}</div>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">{t.heroTitle1}<br /><span className="bg-gradient-to-r from-red-400 via-white to-blue-400 bg-clip-text text-transparent">{t.heroTitle2}</span></h1>
+            <p className="text-slate-300 text-lg mt-6 max-w-xl leading-relaxed">{t.heroDesc}</p>
             <div className="flex flex-wrap gap-4 mt-8">
-              <button onClick={() => scrollTo('money')} className="inline-flex items-center gap-2 px-7 py-3.5 bg-gradient-to-r from-red-600 to-red-500 text-white font-bold rounded-full hover:shadow-xl hover:shadow-red-500/30 hover:-translate-y-0.5 transition-all" data-testid="start-exploring-btn">Start Exploring</button>
-              <button onClick={() => scrollTo('calculator')} className="inline-flex items-center gap-2 px-7 py-3.5 bg-white/10 backdrop-blur border border-white/25 text-white font-bold rounded-full hover:bg-white/20 transition-all" data-testid="pay-calculator-btn"><Calculator className="w-5 h-5" />Pay Calculator</button>
+              <button onClick={() => scrollTo('money')} className="inline-flex items-center gap-2 px-7 py-3.5 bg-gradient-to-r from-red-600 to-red-500 text-white font-bold rounded-full hover:shadow-xl hover:shadow-red-500/30 hover:-translate-y-0.5 transition-all" data-testid="start-exploring-btn">{t.startExploring}</button>
+              <button onClick={() => scrollTo('calculator')} className="inline-flex items-center gap-2 px-7 py-3.5 bg-white/10 backdrop-blur border border-white/25 text-white font-bold rounded-full hover:bg-white/20 transition-all" data-testid="pay-calculator-btn"><Calculator className="w-5 h-5" />{t.payCalculator}</button>
             </div>
           </div>
           <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl p-8 shadow-2xl" data-testid="recruiter-card">
-            <h3 className="text-xl font-bold text-white mb-4">Contact Your Recruiter</h3>
+            <h3 className="text-xl font-bold text-white mb-4">{t.contactRecruiter}</h3>
             <div className="grid grid-cols-2 gap-3 mb-6">
               <div className="rounded-xl overflow-hidden h-40"><img src={IMG_CRUZ_2} alt="SrA Cruz Torres on aircraft" className="w-full h-full object-cover" /></div>
               <div className="rounded-xl overflow-hidden h-40"><img src={IMG_CRUZ_1} alt="SrA Cruz Torres in the field" className="w-full h-full object-cover" /></div>
             </div>
-            <p className="text-slate-300 text-sm mb-5">Use this page during events, briefings, school visits, or follow-up conversations.</p>
+            <p className="text-slate-300 text-sm mb-5">{t.contactDesc}</p>
             <div className="grid sm:grid-cols-2 gap-4">
-              <div className="bg-gradient-to-br from-red-500/20 to-red-600/10 border border-red-500/20 rounded-xl p-4"><p className="text-red-300 text-sm font-bold mb-2">Recruiter</p><p className="text-white font-medium">SrA Efrain Cruz</p></div>
-              <div className="bg-gradient-to-br from-blue-500/20 to-blue-600/10 border border-blue-500/20 rounded-xl p-4"><p className="text-blue-300 text-sm font-bold mb-2">Email</p><a href="mailto:Efrain.cruz_torres@us.af.mil" className="text-white font-medium hover:text-amber-300 transition-colors text-sm break-all" data-testid="recruiter-email">Efrain.cruz_torres@us.af.mil</a></div>
+              <div className="bg-gradient-to-br from-red-500/20 to-red-600/10 border border-red-500/20 rounded-xl p-4"><p className="text-red-300 text-sm font-bold mb-2">{t.recruiterLabel}</p><p className="text-white font-medium">SrA Efrain Cruz</p></div>
+              <div className="bg-gradient-to-br from-blue-500/20 to-blue-600/10 border border-blue-500/20 rounded-xl p-4"><p className="text-blue-300 text-sm font-bold mb-2">{t.emailLabel}</p><a href="mailto:Efrain.cruz_torres@us.af.mil" className="text-white font-medium hover:text-amber-300 transition-colors text-sm break-all" data-testid="recruiter-email">Efrain.cruz_torres@us.af.mil</a></div>
             </div>
           </div>
         </div>
@@ -311,39 +317,44 @@ function AircraftStrip() {
   );
 }
 
-function VideosSection({ dark }) {
+function VideosSection({ dark, lang }) {
+  const t = ui[lang];
   return (
     <section className={`py-20 transition-colors duration-300 ${dark ? 'bg-slate-900' : 'bg-gradient-to-br from-amber-50 via-white to-sky-50'}`} data-testid="videos-section">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <div className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold mb-4 ${dark ? 'bg-blue-500/20 text-blue-300' : 'bg-gradient-to-r from-red-100 to-blue-100 text-blue-800'}`}><Play className="w-4 h-4" />Helpful Videos</div>
-          <h2 className={`text-2xl sm:text-3xl font-bold tracking-tight ${dark ? 'text-slate-100' : 'text-slate-900'}`}>Watch & Learn</h2>
-          <p className={`mt-2 max-w-2xl mx-auto ${dark ? 'text-slate-400' : 'text-slate-500'}`}>BMT preparation tips from JodywithaWhy, official graduation footage, and everything you need to know about Basic Training.</p>
+          <div className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold mb-4 ${dark ? 'bg-blue-500/20 text-blue-300' : 'bg-gradient-to-r from-red-100 to-blue-100 text-blue-800'}`}><Play className="w-4 h-4" />{t.videosEyebrow}</div>
+          <h2 className={`text-2xl sm:text-3xl font-bold tracking-tight ${dark ? 'text-slate-100' : 'text-slate-900'}`}>{t.videosTitle}</h2>
+          <p className={`mt-2 max-w-2xl mx-auto ${dark ? 'text-slate-400' : 'text-slate-500'}`}>{t.videosDesc}</p>
         </div>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {videosData.map(video => (
-            <div key={video.id} className={`rounded-2xl shadow-lg overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all ${dark ? 'bg-slate-800 border border-slate-700' : 'bg-white'}`} data-testid={video.testId}>
-              <div className="aspect-video"><iframe className="w-full h-full" src={`https://www.youtube.com/embed/${video.id}`} title={video.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen></iframe></div>
-              <div className="p-5"><h3 className={`font-bold ${dark ? 'text-slate-100' : 'text-slate-900'}`}>{video.title}</h3><p className={`text-sm mt-2 ${dark ? 'text-slate-400' : 'text-slate-500'}`}>{video.desc}</p></div>
-            </div>
-          ))}
+          {videosData.map(video => {
+            const vt = videoTranslations[lang]?.[video.id] || video;
+            return (
+              <div key={video.id} className={`rounded-2xl shadow-lg overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all ${dark ? 'bg-slate-800 border border-slate-700' : 'bg-white'}`} data-testid={video.testId}>
+                <div className="aspect-video"><iframe className="w-full h-full" src={`https://www.youtube.com/embed/${video.id}`} title={vt.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen></iframe></div>
+                <div className="p-5"><h3 className={`font-bold ${dark ? 'text-slate-100' : 'text-slate-900'}`}>{vt.title}</h3><p className={`text-sm mt-2 ${dark ? 'text-slate-400' : 'text-slate-500'}`}>{vt.desc}</p></div>
+              </div>
+            );
+          })}
         </div>
         <div className="mt-12 flex flex-wrap justify-center gap-4">
-          <a href="https://www.youtube.com/c/jodywithawhy" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-7 py-3.5 bg-gradient-to-r from-red-600 to-red-500 text-white font-bold rounded-full hover:shadow-xl hover:shadow-red-500/30 hover:-translate-y-0.5 transition-all" data-testid="youtube-jody-link"><Play className="w-5 h-5" />JodywithaWhy Channel<ExternalLink className="w-4 h-4" /></a>
-          <a href="https://www.youtube.com/@USAirForceRecruiting" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-7 py-3.5 bg-gradient-to-r from-blue-700 to-blue-600 text-white font-bold rounded-full hover:shadow-xl hover:shadow-blue-500/30 hover:-translate-y-0.5 transition-all" data-testid="youtube-channel-link"><Play className="w-5 h-5" />Official AF Recruiting<ExternalLink className="w-4 h-4" /></a>
+          <a href="https://www.youtube.com/c/jodywithawhy" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-7 py-3.5 bg-gradient-to-r from-red-600 to-red-500 text-white font-bold rounded-full hover:shadow-xl hover:shadow-red-500/30 hover:-translate-y-0.5 transition-all" data-testid="youtube-jody-link"><Play className="w-5 h-5" />{t.jodyChannel}<ExternalLink className="w-4 h-4" /></a>
+          <a href="https://www.youtube.com/@USAirForceRecruiting" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-7 py-3.5 bg-gradient-to-r from-blue-700 to-blue-600 text-white font-bold rounded-full hover:shadow-xl hover:shadow-blue-500/30 hover:-translate-y-0.5 transition-all" data-testid="youtube-channel-link"><Play className="w-5 h-5" />{t.afRecruiting}<ExternalLink className="w-4 h-4" /></a>
         </div>
       </div>
     </section>
   );
 }
 
-function SiteFooter() {
+function SiteFooter({ lang }) {
+  const t = ui[lang];
   return (
     <footer className="relative overflow-hidden" data-testid="footer">
       <div className="h-1.5" style={{ background: RWB_STRIPE }}></div>
       <div className="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white py-12">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-slate-400">Built for SrA Cruz. This version adds the rest of the benefits from your MATTERSSS chart and keeps official follow-up links where they are most useful.</p>
+          <p className="text-slate-400">{t.footerText}</p>
           <div className="flex justify-center gap-6 mt-6"><a href="mailto:Efrain.cruz_torres@us.af.mil" className="text-slate-400 hover:text-red-400 transition-colors"><Mail className="w-5 h-5" /></a></div>
         </div>
       </div>
@@ -403,9 +414,17 @@ function useScrollTo() {
   }, []);
 }
 
+function useLanguage() {
+  const [lang, setLang] = useState(function initLang() { return localStorage.getItem('af-lang') || 'en'; });
+  useEffect(function persistLang() { localStorage.setItem('af-lang', lang); }, [lang]);
+  const toggle = useCallback(function toggleLang() { setLang(function flip(prev) { return prev === 'en' ? 'es' : 'en'; }); }, []);
+  return [lang, toggle];
+}
+
 // --- Extracted: Nav, SearchBar, BenefitSections ---
 
-function StickyNav({ dm, activeSection, scrollTo, toggleDarkMode }) {
+function StickyNav({ dm, activeSection, scrollTo, toggleDarkMode, lang, toggleLang }) {
+  const t = ui[lang];
   return (
     <nav className={`sticky top-0 z-50 backdrop-blur-lg border-b shadow-sm transition-colors duration-300 ${dm ? 'bg-slate-900/95 border-slate-700' : 'bg-white/90 border-slate-200'}`} data-testid="sticky-nav">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -414,36 +433,42 @@ function StickyNav({ dm, activeSection, scrollTo, toggleDarkMode }) {
             const CatIcon = cat.icon;
             const s = sectionStyles[i % sectionStyles.length];
             const isActive = activeSection === cat.id;
+            const ct = categoryTranslations[lang]?.[cat.id] || cat;
             const activeClass = `bg-gradient-to-r ${s.accent} text-white shadow-md`;
             const inactiveClass = dm ? 'bg-slate-800 text-slate-300 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200';
             return (
               <button key={cat.id} onClick={() => scrollTo(cat.id)}
                 className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-all ${isActive ? activeClass : inactiveClass}`}
                 data-testid={`nav-chip-${cat.id}`}
-              ><CatIcon className="w-4 h-4" />{cat.title}</button>
+              ><CatIcon className="w-4 h-4" />{ct.title}</button>
             );
           })}
           <button onClick={() => scrollTo('calculator')}
             className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-all ${dm ? 'bg-blue-700 text-white hover:bg-blue-600' : 'bg-gradient-to-r from-slate-800 to-slate-900 text-white'} hover:shadow-md`}
             data-testid="nav-chip-calculator"
-          ><Calculator className="w-4 h-4" />Calculator</button>
+          ><Calculator className="w-4 h-4" />{t.calculator}</button>
+          <button onClick={toggleLang}
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-all ${dm ? 'bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30' : 'bg-emerald-700 text-white hover:bg-emerald-600'}`}
+            data-testid="lang-toggle"
+          ><Languages className="w-4 h-4" />{lang === 'en' ? 'ES' : 'EN'}</button>
           <button onClick={toggleDarkMode}
-            className={`ml-auto inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-all ${dm ? 'bg-amber-500/20 text-amber-400 hover:bg-amber-500/30' : 'bg-slate-800 text-amber-300 hover:bg-slate-700'}`}
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-all ${dm ? 'bg-amber-500/20 text-amber-400 hover:bg-amber-500/30' : 'bg-slate-800 text-amber-300 hover:bg-slate-700'}`}
             data-testid="dark-mode-toggle"
-          >{dm ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}{dm ? 'Light' : 'Dark'}</button>
+          >{dm ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}{dm ? t.light : t.dark}</button>
         </div>
       </div>
     </nav>
   );
 }
 
-function SearchBar({ dm, searchQuery, setSearchQuery, searchResults }) {
+function SearchBar({ dm, searchQuery, setSearchQuery, searchResults, lang }) {
+  const t = ui[lang];
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-6 no-print" data-testid="search-print-bar">
       <div className="relative">
         <Search className={`absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 ${dm ? 'text-slate-500' : 'text-slate-400'}`} />
         <input type="text" value={searchQuery} onChange={e => setSearchQuery(e.target.value)}
-          placeholder="Search benefits... (e.g. TRICARE, GI Bill, BAH, tuition)"
+          placeholder={t.searchPlaceholder}
           className={`w-full pl-12 pr-10 py-3.5 rounded-xl shadow-sm transition-colors duration-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent ${dm ? 'bg-slate-800 border border-slate-700 text-slate-100 placeholder:text-slate-500' : 'bg-white border border-slate-200 text-slate-800 placeholder:text-slate-400'}`}
           data-testid="search-input"
         />
@@ -456,30 +481,31 @@ function SearchBar({ dm, searchQuery, setSearchQuery, searchResults }) {
       {searchResults !== null && (
         <p className={`mt-3 text-sm ${dm ? 'text-slate-400' : 'text-slate-500'}`} data-testid="search-result-count">
           {searchResults.length === 0
-            ? `No benefits found for "${searchQuery}"`
-            : `Found ${searchResults.reduce((sum, r) => sum + r.items.length, 0)} benefit(s) in ${searchResults.length} category(ies)`}
+            ? `${t.noFoundFor} "${searchQuery}"`
+            : `${t.found} ${searchResults.reduce((sum, r) => sum + r.items.length, 0)} ${t.foundBenefits} ${searchResults.length} ${t.foundCategories}`}
         </p>
       )}
     </div>
   );
 }
 
-function BenefitSections({ searchResults, dm }) {
+function BenefitSections({ searchResults, dm, lang }) {
+  const t = ui[lang];
   if (searchResults === null) {
     return categories.map((category, index) => (
-      <CategorySection key={category.id} category={category} index={index} dark={dm} />
+      <CategorySection key={category.id} category={category} index={index} dark={dm} lang={lang} />
     ));
   }
   if (searchResults.length > 0) {
     return searchResults.map(cat => (
-      <CategorySection key={cat.id} category={cat} index={cat.originalIndex} dark={dm} />
+      <CategorySection key={cat.id} category={cat} index={cat.originalIndex} dark={dm} lang={lang} />
     ));
   }
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center no-print" data-testid="no-results">
       <Search className={`w-12 h-12 mx-auto mb-4 ${dm ? 'text-slate-600' : 'text-slate-300'}`} />
-      <h3 className={`text-xl font-bold ${dm ? 'text-slate-300' : 'text-slate-700'}`}>No matching benefits</h3>
-      <p className={`mt-2 ${dm ? 'text-slate-500' : 'text-slate-500'}`}>Try a different search term like "pay", "health", "education", or "GI Bill"</p>
+      <h3 className={`text-xl font-bold ${dm ? 'text-slate-300' : 'text-slate-700'}`}>{t.noResults}</h3>
+      <p className={`mt-2 ${dm ? 'text-slate-500' : 'text-slate-500'}`}>{t.noResultsHint}</p>
     </div>
   );
 }
@@ -488,25 +514,27 @@ function BenefitSections({ searchResults, dm }) {
 
 function App() {
   const [darkMode, toggleDarkMode] = useDarkMode();
+  const [lang, toggleLang] = useLanguage();
   const activeSection = useActiveSection();
   const { searchQuery, setSearchQuery, searchResults } = useBenefitSearch();
   const scrollTo = useScrollTo();
+  const t = ui[lang];
 
   return (
     <div className={`min-h-screen transition-colors duration-300 ${darkMode ? 'bg-slate-950' : 'bg-gradient-to-b from-blue-50 to-white'}`} data-testid="app-container">
-      <HeroSection scrollTo={scrollTo} />
+      <HeroSection scrollTo={scrollTo} lang={lang} />
       <AircraftStrip />
-      <StickyNav dm={darkMode} activeSection={activeSection} scrollTo={scrollTo} toggleDarkMode={toggleDarkMode} />
+      <StickyNav dm={darkMode} activeSection={activeSection} scrollTo={scrollTo} toggleDarkMode={toggleDarkMode} lang={lang} toggleLang={toggleLang} />
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className={`rounded-2xl p-6 print-note transition-colors duration-300 ${darkMode ? 'bg-slate-800/50 border border-slate-700 text-slate-300' : 'bg-gradient-to-r from-blue-50 to-red-50 border border-blue-200/50 text-slate-700'}`} data-testid="note-section">
-          <p className="text-sm leading-relaxed">Some items on your chart are broad quality-of-life or culture benefits, so those sections are explained in plain language and linked only where an official info page really helps. Component-specific items such as TRICARE Reserve Select, drill pay, and some dental options may depend on whether the person is Active Duty, Guard, or Reserve.</p>
+          <p className="text-sm leading-relaxed">{t.noteText}</p>
         </div>
       </div>
-      <SearchBar dm={darkMode} searchQuery={searchQuery} setSearchQuery={setSearchQuery} searchResults={searchResults} />
-      <BenefitSections searchResults={searchResults} dm={darkMode} />
-      <PayCalculator />
-      <VideosSection dark={darkMode} />
-      <SiteFooter />
+      <SearchBar dm={darkMode} searchQuery={searchQuery} setSearchQuery={setSearchQuery} searchResults={searchResults} lang={lang} />
+      <BenefitSections searchResults={searchResults} dm={darkMode} lang={lang} />
+      <PayCalculator lang={lang} />
+      <VideosSection dark={darkMode} lang={lang} />
+      <SiteFooter lang={lang} />
     </div>
   );
 }
