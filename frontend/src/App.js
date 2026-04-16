@@ -5,8 +5,9 @@ import {
   DollarSign, TrendingUp, Plane, Globe,
   GraduationCap, Dumbbell, Heart, Shield, Users, Calculator,
   Mail, ExternalLink, Medal, ChevronDown, Play, Star,
-  Search, X, Moon, Sun, Languages
+  Search, X, Moon, Sun, Languages, QrCode, BarChart3, Copy, Check
 } from "lucide-react";
+import { QRCodeSVG } from "qrcode.react";
 import { ui, categoryTranslations, itemTranslations, videoTranslations } from "@/translations";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
@@ -15,9 +16,6 @@ const API = `${BACKEND_URL}/api`;
 const IMG_B2 = "https://images.unsplash.com/photo-1511114130783-0662d162e457?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzOTB8MHwxfHNlYXJjaHwxfHxCLTIlMjBTcGlyaXQlMjBzdGVhbHRoJTIwYm9tYmVyJTIwZmx5aW5nfGVufDB8fHx8MTc3NjM0NDY2Mnww&ixlib=rb-4.1.0&q=85";
 const IMG_A10 = "https://images.unsplash.com/photo-1748529860555-cdaead1b82af?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTJ8MHwxfHNlYXJjaHwzfHxBLTEwJTIwVGh1bmRlcmJvbHQlMjBXYXJ0aG9nJTIwbWlsaXRhcnklMjBhaXJjcmFmdHxlbnwwfHx8fDE3NzYzNDQ2NjJ8MA&ixlib=rb-4.1.0&q=85";
 const IMG_F22 = "https://images.unsplash.com/photo-1691413067263-3f237f13ddcd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTF8MHwxfHNlYXJjaHwyfHxGLTIyJTIwUmFwdG9yJTIwZmlnaHRlciUyMGpldHxlbnwwfHx8fDE3NzYzNDQ2NjJ8MA&ixlib=rb-4.1.0&q=85";
-
-const IMG_CRUZ_1 = "https://customer-assets.emergentagent.com/job_af-benefits-hub/artifacts/c1gt7e87_IMG_8137.jpeg";
-const IMG_CRUZ_2 = "https://customer-assets.emergentagent.com/job_af-benefits-hub/artifacts/3yghyqid_IMG_8136.jpeg";
 
 const sectionStyles = [
   { bg: 'bg-gradient-to-br from-red-50 via-white to-blue-50', accent: 'from-red-500 to-red-600' },
@@ -284,11 +282,12 @@ function HeroSection({ scrollTo, lang }) {
           </div>
           <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl p-8 shadow-2xl" data-testid="recruiter-card">
             <h3 className="text-xl font-bold text-white mb-4">{t.contactRecruiter}</h3>
-            <div className="grid grid-cols-2 gap-3 mb-6">
-              <div className="rounded-xl overflow-hidden h-40"><img src={IMG_CRUZ_2} alt="SrA Cruz Torres on aircraft" className="w-full h-full object-cover" /></div>
-              <div className="rounded-xl overflow-hidden h-40"><img src={IMG_CRUZ_1} alt="SrA Cruz Torres in the field" className="w-full h-full object-cover" /></div>
+            <div className="flex justify-center mb-6">
+              <div className="bg-white rounded-xl p-3">
+                <QRCodeSVG value="mailto:Efrain.cruz_torres@us.af.mil" size={140} level="M" />
+              </div>
             </div>
-            <p className="text-slate-300 text-sm mb-5">{t.contactDesc}</p>
+            <p className="text-slate-400 text-xs text-center mb-5">{lang === 'es' ? 'Escanea para contactar' : 'Scan to contact'}</p>
             <div className="grid sm:grid-cols-2 gap-4">
               <div className="bg-gradient-to-br from-red-500/20 to-red-600/10 border border-red-500/20 rounded-xl p-4"><p className="text-red-300 text-sm font-bold mb-2">{t.recruiterLabel}</p><p className="text-white font-medium">SrA Efrain Cruz</p></div>
               <div className="bg-gradient-to-br from-blue-500/20 to-blue-600/10 border border-blue-500/20 rounded-xl p-4"><p className="text-blue-300 text-sm font-bold mb-2">{t.emailLabel}</p><a href="mailto:Efrain.cruz_torres@us.af.mil" className="text-white font-medium hover:text-amber-300 transition-colors text-sm break-all" data-testid="recruiter-email">Efrain.cruz_torres@us.af.mil</a></div>
@@ -341,6 +340,130 @@ function VideosSection({ dark, lang }) {
         <div className="mt-12 flex flex-wrap justify-center gap-4">
           <a href="https://www.youtube.com/c/jodywithawhy" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-7 py-3.5 bg-gradient-to-r from-red-600 to-red-500 text-white font-bold rounded-full hover:shadow-xl hover:shadow-red-500/30 hover:-translate-y-0.5 transition-all" data-testid="youtube-jody-link"><Play className="w-5 h-5" />{t.jodyChannel}<ExternalLink className="w-4 h-4" /></a>
           <a href="https://www.youtube.com/@USAirForceRecruiting" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-7 py-3.5 bg-gradient-to-r from-blue-700 to-blue-600 text-white font-bold rounded-full hover:shadow-xl hover:shadow-blue-500/30 hover:-translate-y-0.5 transition-all" data-testid="youtube-channel-link"><Play className="w-5 h-5" />{t.afRecruiting}<ExternalLink className="w-4 h-4" /></a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function CompareCalculator({ lang }) {
+  const isEs = lang === 'es';
+  const [civSalary, setCivSalary] = useState(35000);
+  const [rank, setRank] = useState("E-4");
+  const [years, setYears] = useState(2);
+  const [afData, setAfData] = useState(null);
+  const [ranks, setRanks] = useState({ enlisted: [], officers: [] });
+  const isMounted = useRef(true);
+  useEffect(() => { isMounted.current = true; return () => { isMounted.current = false; }; }, []);
+  useEffect(function fetchRanks() {
+    axios.get(`${API}/ranks`).then(function ok(res) { if (isMounted.current) setRanks(res.data); }).catch(function er(e) { logError("cmpRanks", e); });
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(function fetchPay() {
+    axios.post(`${API}/calculate-pay`, { rank, years_of_service: years }).then(function ok(res) { if (isMounted.current) setAfData(res.data); }).catch(function er(e) { logError("cmpPay", e); });
+  }, [rank, years]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const bah = 1200; const bas = 452;
+  const afTotal = afData ? (afData.monthly_base_pay + bah + bas) * 12 : 0;
+  const tricare = 7200; const tuition = 4500; const leave = 3000;
+  const afTotalComp = afTotal + tricare + tuition + leave;
+  const diff = afTotalComp - civSalary;
+
+  const fmt = (n) => '$' + Math.round(n).toLocaleString('en-US');
+
+  return (
+    <section id="compare" className="py-20 bg-gradient-to-br from-indigo-950 via-slate-900 to-blue-950 scroll-mt-20 relative overflow-hidden" data-testid="compare-calculator">
+      <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl"></div>
+      <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-12">
+          <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-emerald-500/20 to-blue-500/20 border border-white/10 text-white text-sm font-semibold mb-4"><BarChart3 className="w-4 h-4" />{isEs ? 'Comparador de Beneficios' : 'Benefits Comparison'}</div>
+          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">{isEs ? 'Fuerza Aerea vs. Trabajo Civil' : 'Air Force vs. Civilian Job'}</h2>
+          <p className="text-slate-400 mt-3 max-w-2xl mx-auto">{isEs ? 'Compara la compensacion total de la Fuerza Aerea con un salario civil.' : 'Compare total Air Force compensation against a civilian salary.'}</p>
+        </div>
+        <div className="bg-white/5 backdrop-blur-lg rounded-2xl border border-white/10 p-8">
+          <div className="grid md:grid-cols-3 gap-6 mb-8">
+            <div><label className="block text-slate-300 text-sm font-medium mb-2">{isEs ? 'Salario Civil Anual' : 'Civilian Annual Salary'}</label><input type="number" value={civSalary} onChange={e => setCivSalary(Number(e.target.value))} className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white focus:ring-2 focus:ring-emerald-500 focus:border-transparent" data-testid="civ-salary-input" /></div>
+            <div><label className="block text-slate-300 text-sm font-medium mb-2">{isEs ? 'Rango AF' : 'AF Rank'}</label><select value={rank} onChange={e => setRank(e.target.value)} className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white focus:ring-2 focus:ring-emerald-500 focus:border-transparent" data-testid="cmp-rank-select"><optgroup label={isEs ? 'Alistados' : 'Enlisted'}>{ranks.enlisted.map(r => <option key={r.rank} value={r.rank}>{r.rank} - {r.title}</option>)}</optgroup><optgroup label={isEs ? 'Oficiales' : 'Officers'}>{ranks.officers.map(r => <option key={r.rank} value={r.rank}>{r.rank} - {r.title}</option>)}</optgroup></select></div>
+            <div><label className="block text-slate-300 text-sm font-medium mb-2">{isEs ? 'Anos de Servicio' : 'Years of Service'}</label><select value={years} onChange={e => setYears(parseInt(e.target.value))} className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white focus:ring-2 focus:ring-emerald-500 focus:border-transparent" data-testid="cmp-years-select">{[0,2,4,6,8,10,12,16,20].map(y => <option key={y} value={y}>{y === 0 ? (isEs ? 'Menos de 2' : 'Less than 2') : `${y}+`}</option>)}</select></div>
+          </div>
+          {afData && (
+            <div className="grid md:grid-cols-2 gap-6" data-testid="compare-results">
+              <div className="bg-slate-800/50 rounded-xl p-6 border border-slate-700">
+                <h3 className="text-lg font-bold text-white mb-4">{isEs ? 'Trabajo Civil' : 'Civilian Job'}</h3>
+                <div className="space-y-3 text-sm">
+                  <div className="flex justify-between"><span className="text-slate-400">{isEs ? 'Salario Anual' : 'Annual Salary'}</span><span className="text-white font-mono">{fmt(civSalary)}</span></div>
+                  <div className="flex justify-between"><span className="text-slate-400">{isEs ? 'Seguro Medico (tu pago)' : 'Health Insurance (your cost)'}</span><span className="text-red-400 font-mono">-{fmt(7200)}</span></div>
+                  <div className="flex justify-between"><span className="text-slate-400">{isEs ? 'Educacion (tu pago)' : 'Education (your cost)'}</span><span className="text-red-400 font-mono">-{fmt(4500)}</span></div>
+                  <div className="border-t border-slate-600 pt-3 flex justify-between"><span className="text-white font-bold">{isEs ? 'Valor Neto' : 'Net Value'}</span><span className="text-white font-bold font-mono">{fmt(civSalary - 11700)}</span></div>
+                </div>
+              </div>
+              <div className="bg-gradient-to-br from-emerald-900/30 to-emerald-800/20 rounded-xl p-6 border border-emerald-500/30">
+                <h3 className="text-lg font-bold text-white mb-4">{isEs ? 'Fuerza Aerea' : 'Air Force'} ({afData.rank_title.split(' (')[0]})</h3>
+                <div className="space-y-3 text-sm">
+                  <div className="flex justify-between"><span className="text-slate-300">{isEs ? 'Pago Base Anual' : 'Annual Base Pay'}</span><span className="text-white font-mono">{fmt(afData.annual_base_pay)}</span></div>
+                  <div className="flex justify-between"><span className="text-slate-300">BAH ({isEs ? 'Vivienda' : 'Housing'})</span><span className="text-emerald-400 font-mono">+{fmt(bah * 12)}</span></div>
+                  <div className="flex justify-between"><span className="text-slate-300">BAS ({isEs ? 'Alimentacion' : 'Food'})</span><span className="text-emerald-400 font-mono">+{fmt(bas * 12)}</span></div>
+                  <div className="flex justify-between"><span className="text-slate-300">TRICARE ({isEs ? 'Salud Gratis' : 'Free Healthcare'})</span><span className="text-emerald-400 font-mono">+{fmt(tricare)}</span></div>
+                  <div className="flex justify-between"><span className="text-slate-300">{isEs ? 'Asist. Matricula' : 'Tuition Assistance'}</span><span className="text-emerald-400 font-mono">+{fmt(tuition)}</span></div>
+                  <div className="flex justify-between"><span className="text-slate-300">30 {isEs ? 'dias PTO' : 'days PTO'}</span><span className="text-emerald-400 font-mono">+{fmt(leave)}</span></div>
+                  <div className="border-t border-emerald-500/30 pt-3 flex justify-between"><span className="text-white font-bold">{isEs ? 'Compensacion Total' : 'Total Compensation'}</span><span className="text-emerald-400 font-bold font-mono">{fmt(afTotalComp)}</span></div>
+                </div>
+              </div>
+              <div className="md:col-span-2 text-center p-5 rounded-xl bg-gradient-to-r from-emerald-500/10 to-blue-500/10 border border-emerald-500/20">
+                <p className="text-slate-400 text-sm mb-1">{isEs ? 'Diferencia en Compensacion Total' : 'Total Compensation Difference'}</p>
+                <p className={`text-3xl font-bold font-mono ${diff >= 0 ? 'text-emerald-400' : 'text-red-400'}`} data-testid="compare-diff">{diff >= 0 ? '+' : ''}{fmt(diff)}/{isEs ? 'ano' : 'yr'}</p>
+                <p className="text-slate-500 text-xs mt-2">{isEs ? '* BAH promedio estimado. El valor real varia por ubicacion.' : '* Estimated avg BAH. Actual varies by location.'}</p>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function QRDeepLinks({ lang }) {
+  const isEs = lang === 'es';
+  const [copied, setCopied] = useState(null);
+  const baseUrl = window.location.origin + window.location.pathname;
+
+  const sections = useMemo(() => [
+    ...categories.map(cat => {
+      const ct = categoryTranslations[lang]?.[cat.id] || cat;
+      return { id: cat.id, label: ct.title, url: `${baseUrl}#${cat.id}` };
+    }),
+    { id: 'calculator', label: isEs ? 'Calculadora' : 'Calculator', url: `${baseUrl}#calculator` },
+    { id: 'compare', label: isEs ? 'Comparador' : 'Compare', url: `${baseUrl}#compare` },
+  ], [baseUrl, lang, isEs]);
+
+  const handleCopy = useCallback((url, id) => {
+    navigator.clipboard.writeText(url);
+    setCopied(id);
+    setTimeout(() => setCopied(null), 2000);
+  }, []);
+
+  return (
+    <section className="py-20 bg-gradient-to-br from-violet-50 via-white to-blue-50" data-testid="qr-section">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-12">
+          <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-violet-100 to-blue-100 text-violet-800 text-sm font-semibold mb-4"><QrCode className="w-4 h-4" />{isEs ? 'Codigos QR' : 'QR Codes'}</div>
+          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">{isEs ? 'Codigos QR para Secciones' : 'Section QR Codes'}</h2>
+          <p className="text-slate-500 mt-2 max-w-2xl mx-auto">{isEs ? 'Escanea o comparte enlaces directos a cualquier seccion de beneficios.' : 'Scan or share direct links to any benefits section.'}</p>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+          {sections.map(sec => (
+            <div key={sec.id} className="bg-white rounded-xl shadow-sm border border-slate-200 p-4 flex flex-col items-center hover:shadow-md transition-shadow" data-testid={`qr-${sec.id}`}>
+              <div className="bg-white p-2 rounded-lg mb-3">
+                <QRCodeSVG value={sec.url} size={100} level="M" />
+              </div>
+              <p className="text-slate-900 text-sm font-semibold text-center mb-2">{sec.label}</p>
+              <button onClick={() => handleCopy(sec.url, sec.id)}
+                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors"
+                data-testid={`copy-${sec.id}`}
+              >
+                {copied === sec.id ? <><Check className="w-3 h-3 text-emerald-500" />{isEs ? 'Copiado' : 'Copied'}</> : <><Copy className="w-3 h-3" />{isEs ? 'Copiar' : 'Copy Link'}</>}
+              </button>
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -533,7 +656,9 @@ function App() {
       <SearchBar dm={darkMode} searchQuery={searchQuery} setSearchQuery={setSearchQuery} searchResults={searchResults} lang={lang} />
       <BenefitSections searchResults={searchResults} dm={darkMode} lang={lang} />
       <PayCalculator lang={lang} />
+      <CompareCalculator lang={lang} />
       <VideosSection dark={darkMode} lang={lang} />
+      <QRDeepLinks lang={lang} />
       <SiteFooter lang={lang} />
     </div>
   );
